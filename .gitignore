@@ -5,6 +5,11 @@ public
 prof
 tsconfig.tsbuildinfo
 .obsidian
+.claudian
+.agents
+.claude
+.copilot
+.opencode
 .quartz-cache
 private/
 .replit

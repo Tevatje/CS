@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculus & Differentiaalvergelijkingen Studio</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --chart-1: #2563eb;
+      --chart-2: #10b981;
+      --chart-3: #8b5cf6;
+      --chart-4: #f59e0b;
+      --chart-5: #ef4444;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0f172a;
+        --card: #1e293b;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --border: #334155;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --chart-1: #60a5fa;
+        --chart-2: #34d399;
+        --chart-3: #a78bfa;
+        --chart-4: #fbbf24;
+        --chart-5: #f87171;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tab-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .sub-btn[data-active="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    .math-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto p-3 sm:p-5 space-y-4 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight">Calculus & Differentiaalvergelijkingen Studio</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">
+          Visueel begrijpen + examenstappenplannen oefenen (op maat van Calculus Semester 1)
+        </p>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)] shrink-0">
+                <a href="/CS/wiskunde/" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 no-underline">
+          ← Terug naar CS
+        </a>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          Live interactief
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" data-tab="dv1" data-active="true">
+        1. Raaklijnenveld & 1e Orde DV
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" data-tab="dv2" data-active="false">
+        2. 2e Orde DV & Resonantie
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" data-tab="trainer" data-active="false">
+        3. DV-Oefentrainer (Examen)
+      </button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] transition cursor-pointer" data-tab="calc" data-active="false">
+        4. Calculus Lab (Limiet, f', ∫)
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: RAAKLIJNENVELD & 1E ORDE DV                        -->
+    <!-- ========================================================= -->
+    <section id="panel-dv1" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Canvas Card -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-semibold">Raaklijnenveld & Beginvoorwaarde (BVW)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Klik of sleep ergens op de grafiek om een ander beginpunt (x₀, y₀) te kiezen.</p>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none">
+              <input id="dv1-family" type="checkbox" checked class="accent-[var(--primary)]" />
+              Toon krommenfamilie (C)
+            </label>
+          </div>
+
+          <div class="flex flex-wrap gap-2 items-center">
+            <label class="text-xs font-medium text-[var(--muted-foreground)]" for="dv1-preset">Cursusvoorbeeld:</label>
+            <select id="dv1-preset" class="text-xs sm:text-sm rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 flex-1 min-w-[200px]">
+              <option value="cubic">dy/dx = 3x²  (Basis: direct integreren)</option>
+              <option value="sep_exp">dx/dt = 4xt  (Scheidbaar — Voorbeeld 1 syllabus)</option>
+              <option value="decay">dy/dt = -2y  (Exponentieel verval — scheidbaar & homogeen)</option>
+              <option value="both" selected>dy/dt = t(1 - y)  (Scheidbaar én 1e orde lineair — lesvoorbeeld)</option>
+              <option value="lin_int">x·dy/dx + 2y = 5x³  (1e orde lineair — Voorbeeld 2 syllabus)</option>
+              <option value="logistic">dy/dx = y(1 - y/2)  (Niet-lineair scheidbaar — logistisch)</option>
+            </select>
+          </div>
+
+          <div class="w-full rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--background)]">
+            <canvas id="canvas-dv1" class="w-full h-[340px] sm:h-[390px] cursor-crosshair"></canvas>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-0.5 inline-block bg-[var(--chart-1)]"></span> Unieke oplossing door BVW
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)]">
+                <span class="w-3 h-0.5 inline-block bg-[var(--chart-2)] opacity-60"></span> Familie (andere C)
+              </span>
+            </div>
+            <div id="dv1-point-badge" class="math-chip px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              BVW: y(0.0) = 2.0
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-step Card -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h3 class="text-sm sm:text-base font-semibold">Examenstappenplan (live ingevuld)</h3>
+            <span id="dv1-type-tag" class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] font-medium">1e orde lineair</span>
+          </div>
+          <div id="dv1-steps" class="space-y-2.5 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: 2E ORDE DV, OSCILLATOR & RESONANTIE                -->
+    <!-- ========================================================= -->
+    <section id="panel-dv2" class="hidden space-y-4">
+      <!-- Preset Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Kies een klassiek geval uit de cursus:</span>
+          <div class="flex items-center gap-2">
+            <button id="dv2-play" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+              ▶ Animeer veer-massa
+            </button>
+            <button id="dv2-reset-t" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">
+              Reset t=0
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="dv2-presets">
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="resonance">🔥 Resonantie: x'' + 4x = 3cos(2t)</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="beats">Zweving (geen res.): x'' + 4x = 3cos(3t)</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="underdamped">Gedempt (D&lt;0): x'' + 0.8x' + 4x = 0</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="critical">Kritisch (D=0): x'' + 4x' + 4x = 0</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="overdamped">Overgedempt (D&gt;0): x'' + 5x' + 4x = 0</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="exp_res">Exp. resonantie: x'' + 2x' - 3x = 4e^(-3t)</button>
+          <button class="dv2-preset-btn text-xs px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-p="poly_c0">Veelterm (c=0): x'' + 4x' = 3 - 4t</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Controls + Visual -->
+        <div class="lg:col-span-7 space-y-4 min-w-0">
+          <!-- Sliders Card -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+              <div id="dv2-eq-display" class="math-chip text-sm sm:text-base font-bold">x'' + 4x = 3 cos(2t)</div>
+              <span id="dv2-disc-badge" class="text-xs px-2.5 py-0.5 rounded-full font-medium border border-[var(--border)]">D = -16 (D &lt; 0)</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <label class="space-y-1">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">a (bij x'')</span><span id="val-a" class="math-chip font-semibold">1</span></div>
+                <input id="sl-a" type="range" min="0.5" max="4" step="0.5" value="1" class="w-full accent-[var(--primary)]" />
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">b (demping, bij x')</span><span id="val-b" class="math-chip font-semibold">0</span></div>
+                <input id="sl-b" type="range" min="-4" max="8" step="0.2" value="0" class="w-full accent-[var(--primary)]" />
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">c (veer, bij x)</span><span id="val-c" class="math-chip font-semibold">4</span></div>
+                <input id="sl-c" type="range" min="-6" max="12" step="0.5" value="4" class="w-full accent-[var(--primary)]" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--border)] text-xs">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-[var(--muted-foreground)]">Rechterlid f(t):</span>
+                  <select id="dv2-ftype" class="text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2 py-1">
+                    <option value="zero">0 (Homogeen)</option>
+                    <option value="cos" selected>k · cos(ωt)</option>
+                    <option value="exp">k · e^(st)</option>
+                    <option value="poly">B₀ + B₁·t</option>
+                  </select>
+                </div>
+                <div id="dv2-fparams" class="grid grid-cols-2 gap-2">
+                  <label class="space-y-1">
+                    <div class="flex justify-between"><span id="lbl-fp1" class="text-[var(--muted-foreground)]">k</span><span id="val-fp1" class="math-chip">3</span></div>
+                    <input id="sl-fp1" type="range" min="-6" max="6" step="0.5" value="3" class="w-full accent-[var(--primary)]" />
+                  </label>
+                  <label class="space-y-1">
+                    <div class="flex justify-between"><span id="lbl-fp2" class="text-[var(--muted-foreground)]">ω</span><span id="val-fp2" class="math-chip">2</span></div>
+                    <input id="sl-fp2" type="range" min="-5" max="5" step="0.25" value="2" class="w-full accent-[var(--primary)]" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <span class="font-medium text-[var(--muted-foreground)] block">Beginvoorwaarden (veranderen enkel c₁, c₂ in xₕ!):</span>
+                <div class="grid grid-cols-2 gap-2">
+                  <label class="space-y-1">
+                    <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">x(0)</span><span id="val-x0" class="math-chip">1</span></div>
+                    <input id="sl-x0" type="range" min="-4" max="4" step="0.5" value="1" class="w-full accent-[var(--primary)]" />
+                  </label>
+                  <label class="space-y-1">
+                    <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">x'(0)</span><span id="val-v0" class="math-chip">0</span></div>
+                    <input id="sl-v0" type="range" min="-4" max="4" step="0.5" value="0" class="w-full accent-[var(--primary)]" />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plot + Spring Card -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                  <input id="chk-xt" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span class="w-3 h-0.5 inline-block bg-[var(--chart-1)]"></span>
+                  <strong>x(t) = xₕ + xₚ</strong>
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--muted-foreground)]">
+                  <input id="chk-xh" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span class="w-3 h-0.5 inline-block bg-[var(--chart-2)]"></span>
+                  xₕ(t) (vrij)
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--muted-foreground)]">
+                  <input id="chk-xp" type="checkbox" checked class="accent-[var(--primary)]" />
+                  <span class="w-3 h-0.5 inline-block bg-[var(--chart-4)]"></span>
+                  xₚ(t) (gedwongen)
+                </label>
+              </div>
+              <span id="dv2-t-readout" class="math-chip text-[var(--muted-foreground)]">t = 0.00 s</span>
+            </div>
+
+            <div class="grid grid-cols-12 gap-2">
+              <div class="col-span-3 sm:col-span-2 rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+                <canvas id="canvas-spring" class="w-full h-[290px]"></canvas>
+              </div>
+              <div class="col-span-9 sm:col-span-10 rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+                <canvas id="canvas-dv2" class="w-full h-[290px]"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytical Solution Breakdown -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h3 class="text-sm sm:text-base font-semibold border-b border-[var(--border)] pb-2">Live Analyse & Resonantie-check</h3>
+
+          <div id="dv2-resonance-alert" class="hidden rounded-lg p-3 border border-[var(--warning)] bg-[var(--background)] text-xs space-y-1">
+            <div class="font-bold text-[var(--warning)]">⚠ OVERLAP / RESONANTIE GEDETECTEERD!</div>
+            <div id="dv2-resonance-msg" class="text-[var(--foreground)]"></div>
+          </div>
+
+          <div id="dv2-analysis" class="space-y-3 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: DV-OEFENTRAINER (EXAMEN)                           -->
+    <!-- ========================================================= -->
+    <section id="panel-trainer" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div class="flex flex-wrap gap-2">
+            <button class="sub-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-qmode="xp" data-active="true">
+              A. Kies het juiste voorstel xₚ(t) (Resonantie-drill!)
+            </button>
+            <button class="sub-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-qmode="classify" data-active="false">
+              B. Classificatie & Oplosmethode
+            </button>
+          </div>
+          <div id="quiz-score" class="math-chip text-xs px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">
+            Score: 0 / 0
+          </div>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: CALCULUS LAB (LIMIET, AFGELEIDE, INTEGRAAL)        -->
+    <!-- ========================================================= -->
+    <section id="panel-calc" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3">
+          <button class="calc-sub-btn sub-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmode="eps" data-active="true">
+            A. Limieten & ε-δ Definitie
+          </button>
+          <button class="calc-sub-btn sub-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmode="deriv" data-active="false">
+            B. Raaklijn, f'(x) & f''(x)
+          </button>
+          <button class="calc-sub-btn sub-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] cursor-pointer" data-cmode="riemann" data-active="false">
+            C. Riemannsommen & Integraal
+          </button>
+        </div>
+
+        <!-- Subpanel A: Epsilon-Delta -->
+        <div id="calc-eps" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 space-y-3 min-w-0">
+            <div class="flex flex-wrap gap-3 items-center text-xs">
+              <select id="eps-func" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+                <option value="lin">f(x) = 2x - 1  rond x₀ = 2 (L = 3) — continu</option>
+                <option value="hole">f(x) = (x² - 1)/(x - 1)  rond x₀ = 1 (L = 2) — perforatie!</option>
+                <option value="jump">Sprongfunctie rond x₀ = 0 — limiet bestaat NIET!</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <label class="space-y-1">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Foutmarge ε (op y-as)</span><span id="val-eps" class="math-chip font-bold">0.80</span></div>
+                <input id="sl-eps" type="range" min="0.15" max="1.6" step="0.05" value="0.80" class="w-full accent-[var(--primary)]" />
+              </label>
+              <label class="space-y-1">
+                <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Jouw gekozen δ (op x-as)</span><span id="val-delta" class="math-chip font-bold">0.35</span></div>
+                <input id="sl-delta" type="range" min="0.05" max="1.5" step="0.05" value="0.35" class="w-full accent-[var(--primary)]" />
+              </label>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+              <canvas id="canvas-eps" class="w-full h-[320px]"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-xs sm:text-sm">
+            <div id="eps-status" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]"></div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5 text-xs text-[var(--muted-foreground)]">
+              <p class="font-semibold text-[var(--foreground)]">Zo lees je het plaatje:</p>
+              <p>• De horizontale band is <strong>L ± ε</strong> (jouw gewenste nauwkeurigheid op de y-as).</p>
+              <p>• De verticale band is <strong>x₀ ± δ</strong> (zonder x₀ zelf!).</p>
+              <p>• Je δ is <strong>geldig</strong> zodra het hele stukje grafiek binnen de verticale band ook netjes binnen de horizontale band blijft.</p>
+              <p>• Test de <em>sprongfunctie</em>: maak ε = 0.5 — hoe klein je δ ook kiest, de grafiek springt ALTIJD uit de band!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel B: f, f', f'' -->
+        <div id="calc-deriv" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 space-y-3 min-w-0">
+            <div class="flex flex-wrap gap-3 items-center text-xs">
+              <select id="deriv-func" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+                <option value="cubic">f(x) = ⅓x³ - x  (2 extrema + 1 buigpunt in 0)</option>
+                <option value="quartic">f(x) = ¼x⁴ - x²  (3 extrema + 2 buigpunten)</option>
+                <option value="x4">f(x) = ¼x⁴  (Valkuil: f''(0)=0 maar GEEN buigpunt!)</option>
+              </select>
+              <label class="flex items-center gap-2 flex-1 min-w-[180px]">
+                <span class="text-[var(--muted-foreground)]">Punt x₀:</span>
+                <input id="sl-dx0" type="range" min="-2.4" max="2.4" step="0.05" value="0.6" class="flex-1 accent-[var(--primary)]" />
+                <span id="val-dx0" class="math-chip font-bold w-12 text-right">0.60</span>
+              </label>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+              <canvas id="canvas-deriv" class="w-full h-[350px]"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-xs sm:text-sm">
+            <div id="deriv-readout" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2"></div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] space-y-1">
+              <p class="font-semibold text-[var(--foreground)]">Koppeling grafiek ↔ afgeleiden:</p>
+              <p>• <strong>f'(x₀) &gt; 0</strong>: grafiek stijgt (groene raaklijn).</p>
+              <p>• <strong>f'(x₀) = 0</strong>: horizontale raaklijn (kritisch punt).</p>
+              <p>• <strong>f''(x₀) &gt; 0</strong>: concaaf boven (∪), raaklijn ligt onder de kromme.</p>
+              <p>• <strong>f''(x₀) &lt; 0</strong>: concaaf onder (∩), raaklijn ligt boven de kromme.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subpanel C: Riemann Sums -->
+        <div id="calc-riemann" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 space-y-3 min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <select id="riem-func" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+                <option value="parabola">f(x) = 1 - x² op [0, 1] (positief)</option>
+                <option value="signed">f(x) = x² - 1 op [0, 2] (onder & boven x-as!)</option>
+                <option value="sin2">f(x) = sin²(x) op [0, π] (lesvoorbeeld)</option>
+              </select>
+              <select id="riem-rule" class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5">
+                <option value="mid">Middelpuntsregel</option>
+                <option value="left">Linker-eindpunt</option>
+                <option value="right">Rechter-eindpunt</option>
+                <option value="lower">Ondersom (min per strook)</option>
+                <option value="upper">Bovensom (max per strook)</option>
+              </select>
+              <label class="flex items-center gap-2">
+                <span class="text-[var(--muted-foreground)]">n =</span>
+                <input id="sl-rn" type="range" min="2" max="60" step="1" value="8" class="flex-1 accent-[var(--primary)]" />
+                <span id="val-rn" class="math-chip font-bold w-6 text-right">8</span>
+              </label>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+              <canvas id="canvas-riemann" class="w-full h-[320px]"></canvas>
+            </div>
+          </div>
+          <div class="lg:col-span-4 space-y-3 text-xs sm:text-sm">
+            <div id="riem-readout" class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-2"></div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] space-y-1">
+              <p class="font-semibold text-[var(--foreground)]">Let op het verschil (Examenvraag!):</p>
+              <p>• De <strong>bepaalde integraal</strong> telt stukken onder de x-as (rood) <em>negatief</em> mee.</p>
+              <p>• De <strong>totale geometrische oppervlakte</strong> neemt de absolute waarde van elk stuk: splits op bij de nulpunten!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // THEME & CANVAS HELPERS
+    // =========================================================================
+    function getThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const pick = (v, fb) => (s.getPropertyValue(v) || '').trim() || fb;
+      return {
+        bg: pick('--background', '#ffffff'),
+        card: pick('--card', '#f8fafc'),
+        fg: pick('--foreground', '#0f172a'),
+        muted: pick('--muted-foreground', '#64748b'),
+        border: pick('--border', '#cbd5e1'),
+        primary: pick('--primary', '#2563eb'),
+        c1: pick('--chart-1', '#2563eb'),
+        c2: pick('--chart-2', '#10b981'),
+        c3: pick('--chart-3', '#8b5cf6'),
+        c4: pick('--chart-4', '#f59e0b'),
+        c5: pick('--chart-5', '#ef4444'),
+        success: pick('--success', '#16a34a'),
+        warning: pick('--warning', '#d97706'),
+        error: pick('--error', '#dc2626')
+      };
+    }
+
+    function setupCanvas(canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(100, Math.round(rect.width));
+      const h = Math.max(100, Math.round(rect.height));
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { ctx, w, h };
+    }
+
+    function fmt(n, digits = 2) {
+      if (!isFinite(n)) return '∞';
+      const v = Math.abs(n) < 1e-9 ? 0 : n;
+      return Number(v.toFixed(digits)).toString();
+    }
+
+    function fmtSigned(n, digits = 2) {
+      const v = Math.abs(n) < 1e-9 ? 0 : n;
+      return (v >= 0 ? '+ ' : '- ') + fmt(Math.abs(v), digits);
+    }
+
+    // =========================================================================
+    // MAIN TABS & SUBTABS
+    // =========================================================================
+    let activeTab = 'dv1';
+    let activeCalcTab = 'eps';
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.dataset.active = (b === btn));
+        ['dv1', 'dv2', 'trainer', 'calc'].forEach(id => {
+          document.getElementById('panel-' + id).classList.toggle('hidden', id !== activeTab);
+        });
+        redrawAll();
+      });
+    });
+
+    document.querySelectorAll('.calc-sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCalcTab = btn.dataset.cmode;
+        document.querySelectorAll('.calc-sub-btn').forEach(b => b.dataset.active = (b === btn));
+        ['eps', 'deriv', 'riemann'].forEach(id => {
+          document.getElementById('calc-' + id).classList.toggle('hidden', id !== activeCalcTab);
+        });
+        redrawAll();
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: SLOPE FIELD & 1ST-ORDER ODE
+    // =========================================================================
+    const dv1Presets = {
+      cubic: {
+        name: "dy/dx = 3x²",
+        tag: "1e orde · Direct integreren",
+        xVar: "x", yVar: "y",
+        domain: [-2.5, 2.5, -4, 4],
+        init: [1, -1],
+        slope: (x, y) => 3 * x * x,
+        exactC: (x0, y0) => y0 - x0 * x0 * x0,
+        exactY: (x, C) => x * x * x + C,
+        familyCs: [-3, -2, -1, 0, 1, 2],
+        steps: (x0, y0, C) => [
+          ["1. Classificatie", "Gewone 1e orde DV (afh. y, onafh. x), lineair inhomogeen én direct integreerbaar."],
+          ["2. Direct integreren", "y(x) = ∫ 3x² dx = x³ + C"],
+          ["3. Algemene oplossing", "y(x) = x³ + C  (familie van evenwijdige derdegraadskrommen)"],
+          ["4. Randvoorwaarde invullen", `y(${fmt(x0)}) = ${fmt(y0)}  ⇒  (${fmt(x0)})³ + C = ${fmt(y0)}  ⇒  C = ${fmt(C)}`],
+          ["5. Totale oplossing", `y(x) = x³ ${fmtSigned(C)}`]
+        ]
+      },
+      sep_exp: {
+        name: "dx/dt = 4xt",
+        tag: "1e orde · Scheidbaar",
+        xVar: "t", yVar: "x",
+        domain: [-1.5, 1.5, -5, 5],
+        init: [0, 1],
+        slope: (t, x) => 4 * x * t,
+        exactC: (t0, x0) => x0 * Math.exp(-2 * t0 * t0),
+        exactY: (t, A) => A * Math.exp(2 * t * t),
+        familyCs: [-2, -1, -0.4, 0.4, 1, 2],
+        steps: (t0, x0, A) => [
+          ["1. Classificatie", "Gewone 1e orde DV (afh. x, onafh. t), scheidbaar (en ook lineair homogeen)."],
+          ["2. Variabelen scheiden", "(1/x) dx = 4t dt"],
+          ["3. Beide leden integreren", "∫ (1/x) dx = ∫ 4t dt  ⇒  ln|x| = 2t² + C"],
+          ["4. Oplossen naar x(t)", "x(t) = e^(2t² + C) = A·e^(2t²)  (Let op: e^C wordt een FACTOR A!)"],
+          ["5. Beginvoorwaarde & Eindantwoord", `x(${fmt(t0)}) = ${fmt(x0)}  ⇒  A = ${fmt(A)}  ⇒  x(t) = ${fmt(A)}·e^(2t²)`]
+        ]
+      },
+      decay: {
+        name: "dy/dt = -2y",
+        tag: "1e orde · Scheidbaar & Homogeen",
+        xVar: "t", yVar: "y",
+        domain: [-0.5, 3.0, -3.5, 4.5],
+        init: [0, 3],
+        slope: (t, y) => -2 * y,
+        exactC: (t0, y0) => y0 * Math.exp(2 * t0),
+        exactY: (t, C) => C * Math.exp(-2 * t),
+        familyCs: [-3, -1.5, 1, 2, 3, 4],
+        steps: (t0, y0, C) => [
+          ["1. Classificatie", "Gewone 1e orde DV (afh. y, onafh. t), scheidbaar én lineair homogeen (y' + 2y = 0)."],
+          ["2. Scheiden & integreren", "∫ (dy/y) = ∫ -2 dt  ⇒  ln|y| = -2t + C₀"],
+          ["3. Algemene oplossing", "y(t) = C·e^(-2t)  (exponentieel verval naar 0)"],
+          ["4. Beginvoorwaarde", `y(${fmt(t0)}) = ${fmt(y0)}  ⇒  C = ${fmt(y0)}·e^(${fmt(2*t0)}) = ${fmt(C)}`],
+          ["5. Totale oplossing", `y(t) = ${fmt(C)}·e^(-2t)`]
+        ]
+      },
+      both: {
+        name: "dy/dt = t(1 - y)",
+        tag: "1e orde · Scheidbaar & Lineair",
+        xVar: "t", yVar: "y",
+        domain: [-2.5, 2.5, -2.5, 4.0],
+        init: [0, 2],
+        slope: (t, y) => t * (1 - y),
+        exactC: (t0, y0) => (y0 - 1) * Math.exp(0.5 * t0 * t0),
+        exactY: (t, C) => 1 + C * Math.exp(-0.5 * t * t),
+        familyCs: [-2.5, -1, 0, 1, 2, 3],
+        steps: (t0, y0, C) => [
+          ["1. Classificatie", "Gewone 1e orde, lineair inhomogeen (y' + t·y = t) én scheidbaar!"],
+          ["2. Standaardvorm", "dy/dt + t·y = t   ⇒   p(t) = t,  r(t) = t"],
+          ["3. Integrerende factor g(t)", "g(t) = e^(∫ t dt) = e^(t²/2)  ⇒  homogeen: yₕ(t) = C·e^(-t²/2)"],
+          ["4. Volledige DV oplossen", "d/dt (y·e^(t²/2)) = t·e^(t²/2)  ⇒  y·e^(t²/2) = e^(t²/2) + C  ⇒  y(t) = 1 + C·e^(-t²/2)"],
+          ["5. BVW & Eindantwoord", `y(${fmt(t0)}) = ${fmt(y0)}  ⇒  C = ${fmt(C)}  ⇒  y(t) = 1 ${fmtSigned(C)}·e^(-t²/2)`]
+        ]
+      },
+      lin_int: {
+        name: "x·dy/dx + 2y = 5x³  (x > 0)",
+        tag: "1e orde · Lineair (Integrerende factor)",
+        xVar: "x", yVar: "y",
+        domain: [0.25, 2.6, -4, 12],
+        init: [2, 3],
+        slope: (x, y) => 5 * x * x - (2 * y) / x,
+        exactC: (x0, y0) => (y0 - x0 * x0 * x0) * x0 * x0,
+        exactY: (x, C) => x * x * x + C / (x * x),
+        familyCs: [-20, -10, -4, 0, 4, 10],
+        steps: (x0, y0, C) => [
+          ["1. Classificatie", "Gewone 1e orde, lineair, inhomogeen (afh. y, onafh. x). NIET scheidbaar!"],
+          ["2. Standaardvorm (delen door x!)", "dy/dx + (2/x)·y = 5x²   ⇒   p(x) = 2/x,  r(x) = 5x²"],
+          ["3. Integrerende factor g(x)", "ln g = ∫ (2/x) dx = 2 ln x = ln(x²)  ⇒  g(x) = x²  (yₕ = C/x²)"],
+          ["4. Volledige DV (× x²)", "d/dx (x²·y) = 5x⁴  ⇒  x²·y = x⁵ + C  ⇒  y(x) = x³ + C/x²"],
+          ["5. RVW & Eindantwoord", `y(${fmt(x0)}) = ${fmt(y0)}  ⇒  C = ${fmt(C)}  ⇒  y(x) = x³ ${fmtSigned(C)}/x²`]
+        ]
+      },
+      logistic: {
+        name: "dy/dx = y(1 - y/2)",
+        tag: "1e orde · Niet-lineair scheidbaar",
+        xVar: "x", yVar: "y",
+        domain: [-2, 5, -1, 3.5],
+        init: [0, 0.4],
+        slope: (x, y) => y * (1 - y / 2),
+        exactC: (x0, y0) => {
+          if (Math.abs(y0) < 1e-6) return 0;
+          if (Math.abs(y0 - 2) < 1e-6) return Infinity;
+          return (y0 / (2 - y0)) * Math.exp(-x0);
+        },
+        exactY: (x, K) => {
+          if (K === 0) return 0;
+          if (!isFinite(K)) return 2;
+          const ex = K * Math.exp(x);
+          const d = 1 + ex;
+          if (Math.abs(d) < 1e-4) return NaN;
+          return (2 * ex) / d;
+        },
+        familyCs: [0.05, 0.25, 1, 3, -4],
+        steps: (x0, y0, K) => [
+          ["1. Classificatie", "Gewone 1e orde, NIET-LINEAIR (y²-term!), homogeen: n.v.t., wel scheidbaar."],
+          ["2. Evenwichtsoplossingen", "y' = 0 voor y = 0 en y = 2 (zie horizontale pijltjes in het veld!)."],
+          ["3. Scheiden & integreren", "∫ dy / [y(1 - y/2)] = ∫ dx  (via breuksplitsing: 1/y + 1/(2 - y))"],
+          ["4. Algemene oplossing", "y(x) = 2K·e^x / (1 + K·e^x) — S-vormige groeicurve naar draagkracht y = 2."],
+          ["5. Beginpunt", `Door (${fmt(x0)}, ${fmt(y0)}): alle oplossingen met y₀ > 0 naderen horizontaal naar y = 2.`]
+        ]
+      }
+    };
+
+    let dv1Key = 'both';
+    let dv1Point = [...dv1Presets[dv1Key].init];
+    let dv1Dragging = false;
+
+    function drawDV1() {
+      const canvas = document.getElementById('canvas-dv1');
+      if (!canvas || activeTab !== 'dv1') return;
+      const { ctx, w, h } = setupCanvas(canvas);
+      const col = getThemeColors();
+      const pr = dv1Presets[dv1Key];
+      const [xmin, xmax, ymin, ymax] = pr.domain;
+
+      const pad = { l: 42, r: 16, t: 16, b: 32 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const toX = x => pad.l + ((x - xmin) / (xmax - xmin)) * pw;
+      const toY = y => pad.t + ((ymax - y) / (ymax - ymin)) * ph;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle grid & axes
+      ctx.strokeStyle = col.border;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.45;
+      for (let gx = Math.ceil(xmin); gx <= Math.floor(xmax); gx++) {
+        const px = toX(gx);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      }
+      for (let gy = Math.ceil(ymin); gy <= Math.floor(ymax); gy++) {
+        const py = toY(gy);
+        ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(w - pad.r, py); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      // Main axes (x=0, y=0)
+      ctx.strokeStyle = col.muted;
+      ctx.lineWidth = 1.3;
+      if (xmin <= 0 && xmax >= 0) {
+        const ax = toX(0);
+        ctx.beginPath(); ctx.moveTo(ax, pad.t); ctx.lineTo(ax, h - pad.b); ctx.stroke();
+      }
+      if (ymin <= 0 && ymax >= 0) {
+        const ay = toY(0);
+        ctx.beginPath(); ctx.moveTo(pad.l, ay); ctx.lineTo(w - pad.r, ay); ctx.stroke();
+      }
+
+      // Slope field segments
+      const nx = 21, ny = 15;
+      const dx = (xmax - xmin) / nx;
+      const dy = (ymax - ymin) / ny;
+      const segLen = Math.min(pw / nx, ph / ny) * 0.38;
+      ctx.strokeStyle = col.muted;
+      ctx.lineWidth = 1.2;
+      ctx.globalAlpha = 0.65;
+      for (let i = 0; i <= nx; i++) {
+        for (let j = 0; j <= ny; j++) {
+          const x = xmin + i * dx;
+          const y = ymin + j * dy;
+          const m = pr.slope(x, y);
+          if (!isFinite(m)) continue;
+          // Screen-space angle accounts for axis scaling
+          const sx = pw / (xmax - xmin);
+          const sy = ph / (ymax - ymin);
+          const ang = Math.atan2(-m * sy, sx);
+          const cx = toX(x), cy = toY(y);
+          const vx = Math.cos(ang) * segLen;
+          const vy = Math.sin(ang) * segLen;
+          ctx.beginPath();
+          ctx.moveTo(cx - vx, cy - vy);
+          ctx.lineTo(cx + vx, cy + vy);
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1;
+
+      // Helper to plot an exact curve inside clip area
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(pad.l, pad.t, pw, ph);
+      ctx.clip();
+
+      function plotCurve(Cval, color, width, alpha, dashed) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.globalAlpha = alpha;
+        ctx.setLineDash(dashed ? [5, 4] : []);
+        ctx.beginPath();
+        const N = 260;
+        let started = false;
+        let prevY = null;
+        for (let k = 0; k <= N; k++) {
+          const x = xmin + (k / N) * (xmax - xmin);
+          const y = pr.exactY(x, Cval);
+          if (!isFinite(y) || Math.abs(y) > 50 || (prevY !== null && Math.abs(y - prevY) > (ymax - ymin) * 0.6)) {
+            started = false;
+            prevY = null;
+            continue;
+          }
+          const px = toX(x), py = toY(y);
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+          prevY = y;
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+      }
+
+      // Family curves
+      if (document.getElementById('dv1-family').checked) {
+        pr.familyCs.forEach(cVal => plotCurve(cVal, col.c2, 1.4, 0.45, true));
+      }
+
+      // Selected curve
+      const C = pr.exactC(dv1Point[0], dv1Point[1]);
+      plotCurve(C, col.c1, 3, 1, false);
+
+      // Selected point marker + tangent line segment
+      const px0 = toX(dv1Point[0]);
+      const py0 = toY(dv1Point[1]);
+      ctx.fillStyle = col.c5;
+      ctx.beginPath(); ctx.arc(px0, py0, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = col.bg;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      // Axis labels
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      for (let gx = Math.ceil(xmin); gx <= Math.floor(xmax); gx++) {
+        ctx.fillText(String(gx), toX(gx), h - 10);
+      }
+      ctx.textAlign = 'right';
+      const yStep = (ymax - ymin) > 10 ? 2 : 1;
+      for (let gy = Math.ceil(ymin); gy <= Math.floor(ymax); gy += yStep) {
+        ctx.fillText(String(gy), pad.l - 6, toY(gy) + 4);
+      }
+      ctx.textAlign = 'right';
+      ctx.fillStyle = col.fg;
+      ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText(pr.xVar, w - pad.r, h - 10);
+      ctx.textAlign = 'left';
+      ctx.fillText(pr.yVar, pad.l + 6, pad.t + 12);
+
+      // Update UI readout & steps
+      document.getElementById('dv1-type-tag').textContent = pr.tag;
+      document.getElementById('dv1-point-badge').textContent =
+        `BVW: ${pr.yVar}(${fmt(dv1Point[0])}) = ${fmt(dv1Point[1])}`;
+      const stepsEl = document.getElementById('dv1-steps');
+      stepsEl.innerHTML = pr.steps(dv1Point[0], dv1Point[1], C).map(([title, body]) => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-xs text-[var(--primary)]">${title}</div>
+          <div class="math-chip text-xs mt-0.5 break-words">${body}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateDV1FromPointer(e) {
+      const canvas = document.getElementById('canvas-dv1');
+      const rect = canvas.getBoundingClientRect();
+      const pr = dv1Presets[dv1Key];
+      const [xmin, xmax, ymin, ymax] = pr.domain;
+      const pad = { l: 42, r: 16, t: 16, b: 32 };
+      const pw = rect.width - pad.l - pad.r;
+      const ph = rect.height - pad.t - pad.b;
+      const mx = Math.max(pad.l, Math.min(rect.width - pad.r, e.clientX - rect.left));
+      const my = Math.max(pad.t, Math.min(rect.height - pad.b, e.clientY - rect.top));
+      let x = xmin + ((mx - pad.l) / pw) * (xmax - xmin);
+      let y = ymax - ((my - pad.t) / ph) * (ymax - ymin);
+      if (dv1Key === 'lin_int') x = Math.max(0.35, x);
+      dv1Point = [Math.round(x * 20) / 20, Math.round(y * 20) / 20];
+      drawDV1();
+    }
+
+    const cDV1 = document.getElementById('canvas-dv1');
+    cDV1.addEventListener('pointerdown', e => { dv1Dragging = true; cDV1.setPointerCapture(e.pointerId); updateDV1FromPointer(e); });
+    cDV1.addEventListener('pointermove', e => { if (dv1Dragging) updateDV1FromPointer(e); });
+    cDV1.addEventListener('pointerup', () => { dv1Dragging = false; });
+    document.getElementById('dv1-preset').addEventListener('change', e => {
+      dv1Key = e.target.value;
+      dv1Point = [...dv1Presets[dv1Key].init];
+      drawDV1();
+    });
+    document.getElementById('dv1-family').addEventListener('change', drawDV1);
+
+    // =========================================================================
+    // TAB 2: 2ND-ORDER LINEAR ODE & RESONANCE
+    // =========================================================================
+    let dv2AnimPlaying = false;
+    let dv2AnimT = 0;
+    let dv2RafId = null;
+    let dv2LastTs = null;
+
+    function getDV2Params() {
+      return {
+        a: parseFloat(document.getElementById('sl-a').value),
+        b: parseFloat(document.getElementById('sl-b').value),
+        c: parseFloat(document.getElementById('sl-c').value),
+        ftype: document.getElementById('dv2-ftype').value,
+        fp1: parseFloat(document.getElementById('sl-fp1').value),
+        fp2: parseFloat(document.getElementById('sl-fp2').value),
+        x0: parseFloat(document.getElementById('sl-x0').value),
+        v0: parseFloat(document.getElementById('sl-v0').value)
+      };
+    }
+
+    function solveDV2Analytical(p) {
+      const { a, b, c, ftype, fp1, fp2, x0, v0 } = p;
+      const D = b * b - 4 * a * c;
+      const eps = 1e-4;
+
+      // 1. Particular solution xp(t), xp'(t), and resonance metadata
+      let xp = t => 0, xp0 = 0, xpv0 = 0;
+      let resonant = false, resMsg = '', ansatz = 'xₚ(t) = 0 (homogeen)', xpFormula = '0';
+
+      if (ftype === 'cos') {
+        const k = fp1, w = Math.abs(fp2) < 0.05 ? 0.25 : Math.abs(fp2);
+        const realPart = c - a * w * w;
+        const imagPart = b * w;
+        const det = realPart * realPart + imagPart * imagPart;
+        if (det < 0.02) {
+          resonant = true;
+          resMsg = `De aandrijffrequentie ω = ${fmt(w)} valt exact samen met de ongedempte eigenfrequentie β = √(c/a) = ${fmt(Math.sqrt(Math.max(0, c/a)))} (en b = 0)! Omdat cos(${fmt(w)}t) al in xₕ(t) zit, moet het voorstel met t vermenigvuldigd worden. Zie hoe de amplitude lineair groeit!`;
+          const B = k / (2 * a * w);
+          ansatz = `t · (A cos(${fmt(w)}t) + B sin(${fmt(w)}t))`;
+          xpFormula = `${fmt(B)}·t·sin(${fmt(w)}t)`;
+          xp = t => B * t * Math.sin(w * t);
+          xp0 = 0; xpv0 = 0;
+        } else {
+          const A = (k * realPart) / det;
+          const B = (k * imagPart) / det;
+          ansatz = `A cos(${fmt(w)}t) + B sin(${fmt(w)}t)`;
+          xpFormula = `${fmt(A)} cos(${fmt(w)}t) ${fmtSigned(B)} sin(${fmt(w)}t)`;
+          xp = t => A * Math.cos(w * t) + B * Math.sin(w * t);
+          xp0 = A; xpv0 = B * w;
+        }
+      } else if (ftype === 'exp') {
+        const k = fp1, s = fp2;
+        const Ps = a * s * s + b * s + c;
+        const dPs = 2 * a * s + b;
+        if (Math.abs(Ps) > 0.03) {
+          const A = k / Ps;
+          ansatz = `A·e^(${fmt(s)}t)`;
+          xpFormula = `${fmt(A)}·e^(${fmt(s)}t)`;
+          xp = t => A * Math.exp(s * t);
+          xp0 = A; xpv0 = A * s;
+        } else if (Math.abs(dPs) > 0.03) {
+          resonant = true;
+          resMsg = `De exponent s = ${fmt(s)} is een enkelvoudig nulpunt van am² + bm + c = 0! Daarom zit e^(${fmt(s)}t) al in xₕ(t) en gebruiken we A·t·e^(${fmt(s)}t).`;
+          const A = k / dPs;
+          ansatz = `A·t·e^(${fmt(s)}t)`;
+          xpFormula = `${fmt(A)}·t·e^(${fmt(s)}t)`;
+          xp = t => A * t * Math.exp(s * t);
+          xp0 = 0; xpv0 = A;
+        } else {
+          resonant = true;
+          resMsg = `De exponent s = ${fmt(s)} is een DUBBEL nulpunt (D = 0)! Zowel e^(st) als t·e^(st) zitten in xₕ(t), dus het voorstel wordt A·t²·e^(${fmt(s)}t).`;
+          const A = k / (2 * a);
+          ansatz = `A·t²·e^(${fmt(s)}t)`;
+          xpFormula = `${fmt(A)}·t²·e^(${fmt(s)}t)`;
+          xp = t => A * t * t * Math.exp(s * t);
+          xp0 = 0; xpv0 = 0;
+        }
+      } else if (ftype === 'poly') {
+        const B0 = fp1, B1 = fp2;
+        if (Math.abs(c) > 0.05) {
+          const A1 = B1 / c;
+          const A0 = (B0 - b * A1) / c;
+          ansatz = `A₀ + A₁·t  (want c ≠ 0)`;
+          xpFormula = `${fmt(A0)} ${fmtSigned(A1)}·t`;
+          xp = t => A0 + A1 * t;
+          xp0 = A0; xpv0 = A1;
+        } else if (Math.abs(b) > 0.05) {
+          resonant = true;
+          resMsg = `Omdat c = 0 (en b ≠ 0), is m = 0 een enkelvoudig nulpunt en zit de constante c₁ al in xₕ(t)! Daarom vermenigvuldigen we (A₀ + A₁t) met t.`;
+          const A1 = B1 / (2 * b);
+          const A0 = (B0 - 2 * a * A1) / b;
+          ansatz = `t·(A₀ + A₁·t) = A₀t + A₁t²`;
+          xpFormula = `${fmt(A0)}·t ${fmtSigned(A1)}·t²`;
+          xp = t => A0 * t + A1 * t * t;
+          xp0 = 0; xpv0 = A0;
+        } else {
+          resonant = true;
+          resMsg = `Omdat c = 0 én b = 0, is m = 0 een dubbel nulpunt (xₕ = c₁ + c₂t). Het voorstel krijgt een factor t² (of je integreert gewoon 2× rechtstreeks!).`;
+          const A0 = B0 / (2 * a), A1 = B1 / (6 * a);
+          ansatz = `t²·(A₀ + A₁·t) = A₀t² + A₁t³`;
+          xpFormula = `${fmt(A0)}·t² ${fmtSigned(A1)}·t³`;
+          xp = t => A0 * t * t + A1 * t * t * t;
+          xp0 = 0; xpv0 = 0;
+        }
+      }
+
+      // 2. Homogeneous solution xh(t) matching h0 = x0 - xp(0), h1 = v0 - xp'(0)
+      const h0 = x0 - xp0;
+      const h1 = v0 - xpv0;
+      let xh, xhGeneral, xhSpecific, rootsText, regimeText;
+
+      if (D > eps) {
+        const sq = Math.sqrt(D);
+        const m1 = (-b + sq) / (2 * a);
+        const m2 = (-b - sq) / (2 * a);
+        const c1 = (h1 - m2 * h0) / (m1 - m2);
+        const c2 = h0 - c1;
+        xh = t => c1 * Math.exp(m1 * t) + c2 * Math.exp(m2 * t);
+        rootsText = `m₁ = ${fmt(m1)},  m₂ = ${fmt(m2)} (2 reële wortels)`;
+        regimeText = (m1 <= 0 && m2 <= 0) ? 'Overgedempt (D > 0)' : 'Exponentieel groeiend (D > 0)';
+        xhGeneral = `c₁·e^(${fmt(m1)}t) + c₂·e^(${fmt(m2)}t)`;
+        xhSpecific = `${fmt(c1)}·e^(${fmt(m1)}t) ${fmtSigned(c2)}·e^(${fmt(m2)}t)`;
+      } else if (Math.abs(D) <= eps) {
+        const m = -b / (2 * a);
+        const c1 = h0;
+        const c2 = h1 - m * h0;
+        xh = t => (c1 + c2 * t) * Math.exp(m * t);
+        rootsText = `m = ${fmt(m)} (dubbele wortel)`;
+        regimeText = 'Kritisch gedempt (D = 0)';
+        xhGeneral = `(c₁ + c₂·t)·e^(${fmt(m)}t)`;
+        xhSpecific = `(${fmt(c1)} ${fmtSigned(c2)}·t)·e^(${fmt(m)}t)`;
+      } else {
+        const alpha = -b / (2 * a);
+        const beta = Math.sqrt(-D) / (2 * a);
+        const c1 = h0;
+        const c2 = (h1 - alpha * h0) / beta;
+        xh = t => Math.exp(alpha * t) * (c1 * Math.cos(beta * t) + c2 * Math.sin(beta * t));
+        rootsText = `m = ${fmt(alpha)} ± ${fmt(beta)}i  (α=${fmt(alpha)}, β=${fmt(beta)})`;
+        regimeText = Math.abs(alpha) < 1e-3 ? 'Ongedempte trilling (D < 0, α = 0)' : (alpha < 0 ? 'Gedempte trilling (D < 0)' : 'Instabiele trilling (α > 0)');
+        const expPart = Math.abs(alpha) < 1e-3 ? '' : `e^(${fmt(alpha)}t)·`;
+        xhGeneral = `${expPart}(c₁ cos(${fmt(beta)}t) + c₂ sin(${fmt(beta)}t))`;
+        xhSpecific = `${expPart}(${fmt(c1)} cos(${fmt(beta)}t) ${fmtSigned(c2)} sin(${fmt(beta)}t))`;
+      }
+
+      return {
+        D, rootsText, regimeText, resonant, resMsg, ansatz, xpFormula,
+        xhGeneral, xhSpecific, xh, xp, x: t => xh(t) + xp(t)
+      };
+    }
+
+    function updateDV2Labels() {
+      const p = getDV2Params();
+      document.getElementById('val-a').textContent = fmt(p.a, 1);
+      document.getElementById('val-b').textContent = fmt(p.b, 1);
+      document.getElementById('val-c').textContent = fmt(p.c, 1);
+      document.getElementById('val-x0').textContent = fmt(p.x0, 1);
+      document.getElementById('val-v0').textContent = fmt(p.v0, 1);
+
+      const fpWrap = document.getElementById('dv2-fparams');
+      if (p.ftype === 'zero') {
+        fpWrap.classList.add('opacity-40', 'pointer-events-none');
+      } else {
+        fpWrap.classList.remove('opacity-40', 'pointer-events-none');
+      }
+      if (p.ftype === 'cos') {
+        document.getElementById('lbl-fp1').textContent = 'k (amplitude)';
+        document.getElementById('lbl-fp2').textContent = 'ω (frequentie)';
+      } else if (p.ftype === 'exp') {
+        document.getElementById('lbl-fp1').textContent = 'k';
+        document.getElementById('lbl-fp2').textContent = 's (exponent)';
+      } else if (p.ftype === 'poly') {
+        document.getElementById('lbl-fp1').textContent = 'B₀ (constante)';
+        document.getElementById('lbl-fp2').textContent = 'B₁ (bij t)';
+      }
+      document.getElementById('val-fp1').textContent = fmt(p.fp1, 2);
+      document.getElementById('val-fp2').textContent = fmt(p.fp2, 2);
+    }
+
+    function drawDV2() {
+      if (activeTab !== 'dv2') return;
+      updateDV2Labels();
+      const p = getDV2Params();
+      const sol = solveDV2Analytical(p);
+      const col = getThemeColors();
+
+      // Equation text
+      let fStr = '0';
+      if (p.ftype === 'cos') fStr = `${fmt(p.fp1)}·cos(${fmt(Math.abs(p.fp2) < 0.05 ? 0.25 : Math.abs(p.fp2))}t)`;
+      if (p.ftype === 'exp') fStr = `${fmt(p.fp1)}·e^(${fmt(p.fp2)}t)`;
+      if (p.ftype === 'poly') fStr = `${fmt(p.fp1)} ${fmtSigned(p.fp2)}t`;
+      document.getElementById('dv2-eq-display').textContent =
+        `${fmt(p.a,1)}x'' ${fmtSigned(p.b,1)}x' ${fmtSigned(p.c,1)}x = ${fStr}`;
+      document.getElementById('dv2-disc-badge').textContent = `D = ${fmt(sol.D, 1)} · ${sol.regimeText}`;
+
+      // Resonance alert
+      const alertBox = document.getElementById('dv2-resonance-alert');
+      if (sol.resonant) {
+        alertBox.classList.remove('hidden');
+        document.getElementById('dv2-resonance-msg').textContent = sol.resMsg;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      // Analysis cards
+      document.getElementById('dv2-analysis').innerHTML = `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-semibold text-[var(--primary)]">1. Karakteristieke vergelijking</div>
+          <div class="math-chip text-xs mt-0.5">${fmt(p.a,1)}m² ${fmtSigned(p.b,1)}m ${fmtSigned(p.c,1)} = 0  ⇒  D = ${fmt(sol.D,2)}</div>
+          <div class="math-chip text-xs text-[var(--muted-foreground)] mt-0.5">${sol.rootsText}</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-semibold text-[var(--chart-2)]">2. Homogene oplossing xₕ(t)</div>
+          <div class="math-chip text-xs mt-0.5">Algemeen: ${sol.xhGeneral}</div>
+          <div class="math-chip text-xs text-[var(--muted-foreground)] mt-0.5">Met BVW: ${sol.xhSpecific}</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-semibold text-[var(--chart-4)]">3. Particuliere oplossing xₚ(t)</div>
+          <div class="math-chip text-xs mt-0.5">Voorstel: ${sol.ansatz}</div>
+          <div class="math-chip text-xs text-[var(--muted-foreground)] mt-0.5">Berekend: xₚ(t) = ${sol.xpFormula}</div>
+        </div>
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-semibold text-[var(--chart-1)]">4. Totale oplossing x(t) = xₕ(t) + xₚ(t)</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Let op: versleep x(0) en x'(0) hiernaast — je ziet dat de oranje lijn xₚ(t) <strong>niet beweegt</strong>! Beginvoorwaarden bepalen enkel c₁ en c₂ in xₕ(t).
+          </div>
+        </div>
+      `;
+
+      // Plot graph x(t)
+      const canvas = document.getElementById('canvas-dv2');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const tMax = 10;
+      const N = 350;
+      const showXt = document.getElementById('chk-xt').checked;
+      const showXh = document.getElementById('chk-xh').checked;
+      const showXp = document.getElementById('chk-xp').checked;
+
+      // Sample curves & autoscale cleanly (capped so exponential blowup stays readable)
+      const ts = [], xs = [], xhs = [], xps = [];
+      let yAbsMax = 2.5;
+      for (let i = 0; i <= N; i++) {
+        const t = (i / N) * tMax;
+        const vxh = sol.xh(t), vxp = sol.xp(t), vx = vxh + vxp;
+        ts.push(t); xhs.push(vxh); xps.push(vxp); xs.push(vx);
+        if (t <= 6) {
+          if (showXt && isFinite(vx)) yAbsMax = Math.max(yAbsMax, Math.min(18, Math.abs(vx)));
+          if (showXh && isFinite(vxh)) yAbsMax = Math.max(yAbsMax, Math.min(18, Math.abs(vxh)));
+          if (showXp && isFinite(vxp)) yAbsMax = Math.max(yAbsMax, Math.min(18, Math.abs(vxp)));
+        }
+      }
+      yAbsMax = Math.ceil(yAbsMax * 1.15);
+
+      const pad = { l: 42, r: 14, t: 16, b: 28 };
+      const pw = w - pad.l - pad.r;
+      const ph = h - pad.t - pad.b;
+      const toX = t => pad.l + (t / tMax) * pw;
+      const toY = v => pad.t + ((yAbsMax - v) / (2 * yAbsMax)) * ph;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = col.border;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.45;
+      for (let gt = 0; gt <= tMax; gt += 2) {
+        const px = toX(gt);
+        ctx.beginPath(); ctx.moveTo(px, pad.t); ctx.lineTo(px, h - pad.b); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(yAbsMax / 2)); ctx.lineTo(w - pad.r, toY(yAbsMax / 2)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(-yAbsMax / 2)); ctx.lineTo(w - pad.r, toY(-yAbsMax / 2)); ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // Zero line
+      ctx.strokeStyle = col.muted;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath(); ctx.rect(pad.l, pad.t, pw, ph); ctx.clip();
+
+      function drawSeries(arr, color, width, dash) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i <= N; i++) {
+          const v = arr[i];
+          if (!isFinite(v) || Math.abs(v) > yAbsMax * 4) { started = false; continue; }
+          const px = toX(ts[i]), py = toY(v);
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      if (showXh) drawSeries(xhs, col.c2, 1.8, [5, 4]);
+      if (showXp) drawSeries(xps, col.c4, 1.8, [3, 3]);
+      if (showXt) drawSeries(xs, col.c1, 2.8, []);
+
+      // Current time marker
+      const curT = dv2AnimT % tMax;
+      const curX = sol.x(curT);
+      const markerX = toX(curT);
+      ctx.strokeStyle = col.c5;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(markerX, pad.t); ctx.lineTo(markerX, h - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+      if (isFinite(curX) && Math.abs(curX) <= yAbsMax * 1.1) {
+        ctx.fillStyle = col.c5;
+        ctx.beginPath(); ctx.arc(markerX, toY(curX), 5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+
+      // Labels
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      for (let gt = 0; gt <= tMax; gt += 2) ctx.fillText(gt + 's', toX(gt), h - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(fmt(yAbsMax, 0), pad.l - 6, pad.t + 10);
+      ctx.fillText('0', pad.l - 6, toY(0) + 4);
+      ctx.fillText('-' + fmt(yAbsMax, 0), pad.l - 6, h - pad.b);
+
+      // Draw spring-mass animation on left canvas
+      document.getElementById('dv2-t-readout').textContent = `t = ${curT.toFixed(2)} s`;
+      drawSpringMass(curX, yAbsMax, col);
+    }
+
+    function drawSpringMass(xVal, yAbsMax, col) {
+      const canvas = document.getElementById('canvas-spring');
+      const { ctx, w, h } = setupCanvas(canvas);
+      ctx.clearRect(0, 0, w, h);
+
+      const clamped = Math.max(-yAbsMax, Math.min(yAbsMax, isFinite(xVal) ? xVal : 0));
+      const padT = 22, padB = 26;
+      const cy = padT + ((yAbsMax - clamped) / (2 * yAbsMax)) * (h - padT - padB);
+      const eqY = padT + 0.5 * (h - padT - padB);
+      const cx = w / 2;
+
+      // Ceiling
+      ctx.fillStyle = col.muted;
+      ctx.fillRect(cx - 24, 8, 48, 6);
+
+      // Equilibrium dashed line
+      ctx.strokeStyle = col.border;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(6, eqY); ctx.lineTo(w - 6, eqY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Spring coils
+      const coils = 10;
+      const topY = 14;
+      const botY = Math.max(topY + 24, cy - 14);
+      const stepY = (botY - topY) / coils;
+      ctx.strokeStyle = col.fg;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      for (let i = 0; i < coils; i++) {
+        const y1 = topY + (i + 0.25) * stepY;
+        const y2 = topY + (i + 0.75) * stepY;
+        const amp = Math.min(14, w * 0.22);
+        ctx.lineTo(cx - amp, y1);
+        ctx.lineTo(cx + amp, y2);
+      }
+      ctx.lineTo(cx, botY);
+      ctx.stroke();
+
+      // Mass block
+      const bw = Math.min(36, w * 0.55), bh = 28;
+      ctx.fillStyle = col.c1;
+      ctx.beginPath();
+      ctx.roundRect(cx - bw / 2, botY, bw, bh, 6);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('m', cx, botY + 18);
+
+      ctx.fillStyle = col.muted;
+      ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+      ctx.fillText('x=' + fmt(xVal, 1), cx, h - 8);
+    }
+
+    function stepDV2Anim(ts) {
+      if (!dv2AnimPlaying) return;
+      if (dv2LastTs !== null) {
+        dv2AnimT = (dv2AnimT + (ts - dv2LastTs) / 1000) % 10;
+      }
+      dv2LastTs = ts;
+      drawDV2();
+      dv2RafId = requestAnimationFrame(stepDV2Anim);
+    }
+
+    document.getElementById('dv2-play').addEventListener('click', () => {
+      dv2AnimPlaying = !dv2AnimPlaying;
+      document.getElementById('dv2-play').textContent = dv2AnimPlaying ? '⏸ Pauzeer' : '▶ Animeer veer-massa';
+      if (dv2AnimPlaying) { dv2LastTs = null; dv2RafId = requestAnimationFrame(stepDV2Anim); }
+      else if (dv2RafId) cancelAnimationFrame(dv2RafId);
+    });
+    document.getElementById('dv2-reset-t').addEventListener('click', () => {
+      dv2AnimT = 0; drawDV2();
+    });
+
+    ['sl-a', 'sl-b', 'sl-c', 'dv2-ftype', 'sl-fp1', 'sl-fp2', 'sl-x0', 'sl-v0', 'chk-xt', 'chk-xh', 'chk-xp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawDV2);
+      document.getElementById(id).addEventListener('change', drawDV2);
+    });
+
+    const dv2PresetMap = {
+      resonance:   { a: 1, b: 0,   c: 4, ftype: 'cos',  fp1: 3, fp2: 2,  x0: 0, v0: 0 },
+      beats:       { a: 1, b: 0,   c: 4, ftype: 'cos',  fp1: 3, fp2: 3,  x0: 0, v0: 0 },
+      underdamped: { a: 1, b: 0.8, c: 4, ftype: 'zero', fp1: 0, fp2: 0,  x0: 2, v0: 0 },
+      critical:    { a: 1, b: 4,   c: 4, ftype: 'zero', fp1: 0, fp2: 0,  x0: 2, v0: 3 },
+      overdamped:  { a: 1, b: 5,   c: 4, ftype: 'zero', fp1: 0, fp2: 0,  x0: 2, v0: 0 },
+      exp_res:     { a: 1, b: 2,   c: -3, ftype: 'exp', fp1: 4, fp2: -3, x0: 1, v0: 0 },
+      poly_c0:     { a: 1, b: 4,   c: 0, ftype: 'poly', fp1: 3, fp2: -4, x0: 0, v0: 0 }
+    };
+    document.querySelectorAll('.dv2-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cfg = dv2PresetMap[btn.dataset.p];
+        document.getElementById('sl-a').value = cfg.a;
+        document.getElementById('sl-b').value = cfg.b;
+        document.getElementById('sl-c').value = cfg.c;
+        document.getElementById('dv2-ftype').value = cfg.ftype;
+        document.getElementById('sl-fp1').value = cfg.fp1;
+        document.getElementById('sl-fp2').value = cfg.fp2;
+        document.getElementById('sl-x0').value = cfg.x0;
+        document.getElementById('sl-v0').value = cfg.v0;
+        dv2AnimT = 0;
+        drawDV2();
+      });
+    });
+
+    // =========================================================================
+    // TAB 3: INTERACTIVE DV QUIZ TRAINER
+    // =========================================================================
+    const xpQuestions = [
+      {
+        dv: "2x'' - 4x' - 6x = 35 e^(2t)",
+        xh: "xₕ(t) = c₁ e^(-t) + c₂ e^(3t)",
+        options: ["A e^(2t)", "A t e^(2t)", "A t² e^(2t)", "(A + Bt) e^(2t)"],
+        correct: 0,
+        why: "s = 2 is GEEN nulpunt van 2m² - 4m - 6 = 0 (wortels zijn -1 en 3). Er is geen overlap met xₕ(t), dus A e^(2t) volstaat!"
+      },
+      {
+        dv: "x'' + x' - 2x = 3 e^(-2t)",
+        xh: "xₕ(t) = c₁ e^(-2t) + c₂ e^t",
+        options: ["A e^(-2t)", "A t e^(-2t)", "A t² e^(-2t)", "A e^(-2t) + B e^t"],
+        correct: 1,
+        why: "s = -2 is een ENKELVOUDIGE wortel (e^(-2t) zit al in xₕ). Vermenigvuldig het basisvoorstel met t → A t e^(-2t)!"
+      },
+      {
+        dv: "x'' - 6x' + 9x = e^(3t)",
+        xh: "xₕ(t) = c₁ e^(3t) + c₂ t e^(3t)",
+        options: ["A e^(3t)", "A t e^(3t)", "A t² e^(3t)", "A t³ e^(3t)"],
+        correct: 2,
+        why: "m = 3 is een DUBBELE wortel (D = 0): zowel e^(3t) als t e^(3t) zitten al in xₕ(t)! Daarom moet je naar A t² e^(3t)."
+      },
+      {
+        dv: "2x'' - 4x' - 6x = 3 cos(2t)",
+        xh: "xₕ(t) = c₁ e^(-t) + c₂ e^(3t)",
+        options: ["A cos(2t)", "A cos(2t) + B sin(2t)", "t(A cos(2t) + B sin(2t))", "A sin(2t)"],
+        correct: 1,
+        why: "Geen overlap met xₕ, maar omdat de afgeleide van cos een sin geeft, MOET je altijd zowel cos(2t) als sin(2t) opnemen!"
+      },
+      {
+        dv: "x'' + 25x = 10 sin(5t)",
+        xh: "xₕ(t) = c₁ cos(5t) + c₂ sin(5t)",
+        options: ["A cos(5t) + B sin(5t)", "A t sin(5t)", "A t cos(5t) + B t sin(5t)", "A t² sin(5t)"],
+        correct: 2,
+        why: "RESONANTIE! sin(5t) en cos(5t) zitten al in xₕ(t). Vermenigvuldig het volledige (cos + sin)-voorstel met t!"
+      },
+      {
+        dv: "x'' + 6x' + 13x = 4 e^(-3t) cos(2t)",
+        xh: "xₕ(t) = e^(-3t)(c₁ cos(2t) + c₂ sin(2t))",
+        options: [
+          "e^(-3t)(A cos(2t) + B sin(2t))",
+          "A t e^(-3t) cos(2t)",
+          "t e^(-3t)(A cos(2t) + B sin(2t))",
+          "t² e^(-3t)(A cos(2t) + B sin(2t))"
+        ],
+        correct: 2,
+        why: "Exacte overlap tussen f(t) en xₕ(t)! Dus het volledige goniometrisch-exponentiële blok wordt met t vermenigvuldigd."
+      },
+      {
+        dv: "x'' + 4x' = 3 - 4t",
+        xh: "xₕ(t) = c₁ + c₂ e^(-4t)",
+        options: ["A₀ + A₁ t", "A₀ t + A₁ t²", "A₀ t² + A₁ t³", "A₁ t"],
+        correct: 1,
+        why: "Let op: c = 0 en b = 4 ≠ 0! Daardoor is m = 0 een enkelvoudige wortel en zit de constante c₁ al in xₕ. Vermenigvuldig (A₀ + A₁t) met t → A₀t + A₁t²."
+      },
+      {
+        dv: "x'' + 2x' - 3x = 4 e^(-3t) + sin(2t)",
+        xh: "xₕ(t) = c₁ e^t + c₂ e^(-3t)",
+        options: [
+          "A e^(-3t) + B cos(2t) + C sin(2t)",
+          "A t e^(-3t) + B cos(2t) + C sin(2t)",
+          "A t e^(-3t) + t(B cos(2t) + C sin(2t))",
+          "A t² e^(-3t) + B sin(2t)"
+        ],
+        correct: 1,
+        why: "Check elke term APART! Voor 4e^(-3t) is er overlap met c₂e^(-3t) → A t e^(-3t). Voor sin(2t) is er GEEN overlap → B cos(2t) + C sin(2t)."
+      }
+    ];
+
+    const classifyQuestions = [
+      {
+        dv: "x · dy/dx + 2y = 5x³",
+        prompt: "Welk type DV is dit en welke methode kies je?",
+        options: [
+          "1e orde, lineair, inhomogeen → Standaardvorm + Integrerende factor g(x)",
+          "1e orde, scheidbaar → Variabelen scheiden",
+          "1e orde, niet-lineair → Niet oplosbaar in Sem 1",
+          "2e orde, constante coëfficiënten → Karakteristieke vergelijking"
+        ],
+        correct: 0,
+        why: "y en dy/dx staan enkel tot de 1e macht (dus lineair), rechterlid 5x³ ≠ 0 (inhomogeen). Eerst delen door x tot y' + (2/x)y = 5x², dan g(x) = x²."
+      },
+      {
+        dv: "t · (dx/dt)³ = e^t",
+        prompt: "Wat is de juiste classificatie?",
+        options: [
+          "3e orde, lineair, inhomogeen",
+          "1e orde, niet-lineair, homogeen: n.v.t.",
+          "1e orde, lineair, inhomogeen",
+          "3e orde, niet-lineair, inhomogeen"
+        ],
+        correct: 1,
+        why: "Valkuil! (dx/dt)³ is een 1e afgeleide tot de 3e macht → ORDE = 1, maar NIET-LINEAIR! En voor niet-lineaire DV's is (in)homogeen n.v.t."
+      },
+      {
+        dv: "dx/dt = 4xt",
+        prompt: "Welke oplosmethode is het snelst en correct?",
+        options: [
+          "Karakteristieke vergelijking am² + bm + c = 0",
+          "Scheiden van variabelen: (1/x) dx = 4t dt",
+          "Particuliere oplossing proberen: xₚ = A t",
+          "Niet op te lossen omdat x en t vermenigvuldigd zijn"
+        ],
+        correct: 1,
+        why: "x en t staan als product, dus perfect scheidbaar: ∫(1/x)dx = ∫4t dt ⇒ ln|x| = 2t² + C ⇒ x(t) = A e^(2t²)."
+      },
+      {
+        dv: "20 (dy/dx) + sin(y) · x = e^x",
+        prompt: "Is deze DV lineair of niet-lineair?",
+        options: [
+          "Lineair, want y' staat tot de 1e macht",
+          "Lineair, want e^x hangt enkel van x af",
+          "Niet-lineair, want de afhankelijke variabele y staat binnen sin(y)",
+          "Niet-lineair, want er staat e^x in het rechterlid"
+        ],
+        correct: 2,
+        why: "Functies van de onafhankelijke variabele x (zoals e^x of sin(x)) mogen wél, maar sin(y) is een niet-lineaire functie van de afhankelijke variabele y!"
+      },
+      {
+        dv: "x' = t(2 - x)",
+        prompt: "Is deze 1e orde DV homogeen of inhomogeen?",
+        options: [
+          "Homogeen, want x is vermenigvuldigd met t",
+          "Inhomogeen, want in standaardvorm staat er x' + tx = 2t (rechterlid ≠ 0)",
+          "Niet-lineair, dus n.v.t.",
+          "2e orde, dus karakteristieke vergelijking"
+        ],
+        correct: 1,
+        why: "Werk altijd eerst de haakjes uit en breng alle x-termen naar links: x' + t·x = 2t. Rechts blijft 2t ≠ 0 staan → lineair en INHOMOGEEN (en ook scheidbaar!)."
+      },
+      {
+        dv: "x'' + 2x' - 3x = 4e^(-3t)   met x(0)=1, x'(0)=0",
+        prompt: "Wanneer vul je de beginvoorwaarden x(0)=1 en x'(0)=0 in?",
+        options: [
+          "Meteen nadat je xₕ(t) gevonden hebt, nog vóór je xₚ(t) zoekt",
+          "Tijdens het zoeken van A in xₚ(t)",
+          "PAS op het einde, in de volledige oplossing x(t) = xₕ(t) + xₚ(t)",
+          "Dat maakt wiskundig niets uit"
+        ],
+        correct: 2,
+        why: "Een van de grootste examenvallen! De beginvoorwaarden gelden voor de TOTALE oplossing x(t) = xₕ(t) + xₚ(t), nooit voor xₕ(t) apart!"
+      }
+    ];
+
+    let qMode = 'xp', qIdx = 0, qCorrect = 0, qTotal = 0, qAnswered = false;
+
+    function renderQuiz() {
+      const list = qMode === 'xp' ? xpQuestions : classifyQuestions;
+      const item = list[qIdx % list.length];
+      document.getElementById('quiz-score').textContent = `Score: ${qCorrect} / ${qTotal}`;
+
+      const cont = document.getElementById('quiz-container');
+      cont.innerHTML = `
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <span>Vraag ${(qIdx % list.length) + 1} van ${list.length}</span>
+            <span>${qMode === 'xp' ? 'Kies het juiste voorstel xₚ(t)' : 'Classificatie & Aanpak'}</span>
+          </div>
+          <div class="math-chip text-base sm:text-lg font-bold">${item.dv}</div>
+          ${item.xh ? `<div class="math-chip text-xs sm:text-sm text-[var(--primary)]">Gegeven homogeen deel: ${item.xh}</div>` : `<div class="text-xs sm:text-sm text-[var(--muted-foreground)]">${item.prompt}</div>`}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button data-idx="${idx}" class="quiz-opt text-left p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer math-chip text-xs sm:text-sm">
+              <span class="font-bold mr-2">${String.fromCharCode(65 + idx)}.</span>${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden p-3.5 rounded-lg border text-xs sm:text-sm space-y-2"></div>
+        <div class="flex justify-end">
+          <button id="quiz-next" class="hidden px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+            Volgende vraag →
+          </button>
+        </div>
+      `;
+      qAnswered = false;
+
+      cont.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (qAnswered) return;
+          qAnswered = true;
+          const chosen = parseInt(btn.dataset.idx, 10);
+          qTotal++;
+          const ok = chosen === item.correct;
+          if (ok) qCorrect++;
+          document.getElementById('quiz-score').textContent = `Score: ${qCorrect} / ${qTotal}`;
+
+          cont.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            b.classList.remove('hover:border-[var(--primary)]');
+            if (i === item.correct) {
+              b.style.borderColor = 'var(--success)';
+              b.style.boxShadow = 'inset 0 0 0 1px var(--success)';
+            } else if (i === chosen && !ok) {
+              b.style.borderColor = 'var(--error)';
+              b.style.boxShadow = 'inset 0 0 0 1px var(--error)';
+            }
+          });
+
+          const fb = document.getElementById('quiz-feedback');
+          fb.classList.remove('hidden');
+          fb.style.borderColor = ok ? 'var(--success)' : 'var(--error)';
+          fb.innerHTML = `
+            <div class="font-bold" style="color:${ok ? 'var(--success)' : 'var(--error)'}">
+              ${ok ? '✓ Juist!' : '✗ Nog niet helemaal — let op de regel:'}
+            </div>
+            <div>${item.why}</div>
+          `;
+          document.getElementById('quiz-next').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('quiz-next').addEventListener('click', () => {
+        qIdx++;
+        renderQuiz();
+      });
+    }
+
+    document.querySelectorAll('[data-qmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qMode = btn.dataset.qmode;
+        qIdx = 0;
+        document.querySelectorAll('[data-qmode]').forEach(b => b.dataset.active = (b === btn));
+        renderQuiz();
+      });
+    });
+
+    // =========================================================================
+    // TAB 4: CALCULUS LAB (EPS-DELTA, DERIVATIVES, RIEMANN)
+    // =========================================================================
+    function drawEpsDelta() {
+      if (activeTab !== 'calc' || activeCalcTab !== 'eps') return;
+      const canvas = document.getElementById('canvas-eps');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const col = getThemeColors();
+
+      const mode = document.getElementById('eps-func').value;
+      const eps = parseFloat(document.getElementById('sl-eps').value);
+      const delta = parseFloat(document.getElementById('sl-delta').value);
+      document.getElementById('val-eps').textContent = eps.toFixed(2);
+      document.getElementById('val-delta').textContent = delta.toFixed(2);
+
+      let x0 = 2, L = 3, xmin = 0, xmax = 4, ymin = -0.5, ymax = 6.5;
+      let fn = x => 2 * x - 1;
+      let hasHole = false, isJump = false;
+      if (mode === 'hole') {
+        x0 = 1; L = 2; xmin = -1; xmax = 3; ymin = -0.5; ymax = 4.5;
+        fn = x => x + 1; hasHole = true;
+      } else if (mode === 'jump') {
+        x0 = 0; L = 1; xmin = -2; xmax = 2; ymin = -1.5; ymax = 3;
+        fn = x => (x < 0 ? 0 : 2); isJump = true;
+      }
+
+      // Check condition numerically on (x0 - delta, x0 + delta) \ {x0}
+      let valid = true;
+      for (let i = 1; i <= 120; i++) {
+        const s = (i / 120) * delta;
+        if (Math.abs(fn(x0 + s) - L) >= eps || Math.abs(fn(x0 - s) - L) >= eps) {
+          valid = false; break;
+        }
+      }
+
+      const pad = { l: 42, r: 16, t: 16, b: 30 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = x => pad.l + ((x - xmin) / (xmax - xmin)) * pw;
+      const toY = y => pad.t + ((ymax - y) / (ymax - ymin)) * ph;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Epsilon horizontal band
+      ctx.fillStyle = col.c2;
+      ctx.globalAlpha = 0.14;
+      ctx.fillRect(pad.l, toY(L + eps), pw, toY(L - eps) - toY(L + eps));
+
+      // Delta vertical band
+      ctx.fillStyle = valid ? col.success : col.error;
+      ctx.globalAlpha = 0.14;
+      ctx.fillRect(toX(x0 - delta), pad.t, toX(x0 + delta) - toX(x0 - delta), ph);
+      ctx.globalAlpha = 1;
+
+      // Band edges
+      ctx.strokeStyle = col.c2; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      [L + eps, L - eps].forEach(yv => {
+        ctx.beginPath(); ctx.moveTo(pad.l, toY(yv)); ctx.lineTo(w - pad.r, toY(yv)); ctx.stroke();
+      });
+      ctx.strokeStyle = valid ? col.success : col.error;
+      [x0 - delta, x0 + delta].forEach(xv => {
+        ctx.beginPath(); ctx.moveTo(toX(xv), pad.t); ctx.lineTo(toX(xv), h - pad.b); ctx.stroke();
+      });
+      ctx.setLineDash([]);
+
+      // Axes
+      ctx.strokeStyle = col.muted; ctx.lineWidth = 1;
+      if (ymin <= 0 && ymax >= 0) { ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke(); }
+      if (xmin <= 0 && xmax >= 0) { ctx.beginPath(); ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), h - pad.b); ctx.stroke(); }
+
+      // Plot function
+      ctx.strokeStyle = col.c1; ctx.lineWidth = 2.6;
+      if (isJump) {
+        ctx.beginPath(); ctx.moveTo(toX(xmin), toY(0)); ctx.lineTo(toX(0), toY(0)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(toX(0), toY(2)); ctx.lineTo(toX(xmax), toY(2)); ctx.stroke();
+        ctx.fillStyle = col.bg; ctx.strokeStyle = col.c1; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(toX(0), toY(0), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = col.c1;
+        ctx.beginPath(); ctx.arc(toX(0), toY(2), 5, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(toX(xmin), toY(fn(xmin)));
+        ctx.lineTo(toX(xmax), toY(fn(xmax)));
+        ctx.stroke();
+        if (hasHole) {
+          ctx.fillStyle = col.bg; ctx.strokeStyle = col.c1; ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(toX(x0), toY(L), 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.fillStyle = col.c1;
+          ctx.beginPath(); ctx.arc(toX(x0), toY(L), 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = col.fg; ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`x₀=${x0}`, toX(x0), h - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText(`L=${L}`, pad.l - 6, toY(L) + 4);
+
+      const st = document.getElementById('eps-status');
+      const maxDelta = mode === 'lin' ? eps / 2 : (mode === 'hole' ? eps : 0);
+      st.style.borderColor = valid ? 'var(--success)' : 'var(--error)';
+      st.innerHTML = valid
+        ? `<div class="font-bold text-[var(--success)]">✓ Geldige δ gevonden!</div>
+           <div class="text-xs mt-1">Voor elke x in ]${fmt(x0-delta)}, ${fmt(x0+delta)}[ (met x ≠ ${x0}) blijft f(x) binnen L ± ε.${mode !== 'jump' ? ` Maximaal toegelaten: δ ≤ ${fmt(maxDelta)}.` : ''}</div>`
+        : `<div class="font-bold text-[var(--error)]">✗ δ is te groot (of limiet bestaat niet)!</div>
+           <div class="text-xs mt-1">${isJump ? 'Voor deze sprongfunctie bestaat er voor ε ≤ 1 GEEN enkele δ > 0 die werkt → de limiet bestaat niet!' : `Verklein δ tot hoogstens ${fmt(maxDelta)} zodat de grafiek binnen de groene band blijft.`}</div>`;
+    }
+
+    function drawDerivLab() {
+      if (activeTab !== 'calc' || activeCalcTab !== 'deriv') return;
+      const canvas = document.getElementById('canvas-deriv');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const col = getThemeColors();
+
+      const kind = document.getElementById('deriv-func').value;
+      const x0 = parseFloat(document.getElementById('sl-dx0').value);
+      document.getElementById('val-dx0').textContent = x0.toFixed(2);
+
+      let f, df, d2f, label;
+      if (kind === 'cubic') {
+        f = x => (x*x*x)/3 - x; df = x => x*x - 1; d2f = x => 2*x; label = "f(x) = ⅓x³ - x";
+      } else if (kind === 'quartic') {
+        f = x => (x**4)/4 - x*x; df = x => x**3 - 2*x; d2f = x => 3*x*x - 2; label = "f(x) = ¼x⁴ - x²";
+      } else {
+        f = x => (x**4)/4; df = x => x**3; d2f = x => 3*x*x; label = "f(x) = ¼x⁴";
+      }
+
+      const xmin = -2.6, xmax = 2.6;
+      const pad = { l: 38, r: 16, t: 16, b: 26 };
+      const pw = w - pad.l - pad.r;
+      const midY = h * 0.52;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Top panel: f(x) + tangent
+      const topH = midY - pad.t - 12;
+      const toX = x => pad.l + ((x - xmin) / (xmax - xmin)) * pw;
+      const toY1 = y => pad.t + ((2.6 - y) / 5.2) * topH;
+
+      // Bottom panel: f'(x) and f''(x)
+      const botTop = midY + 10;
+      const botH = h - pad.b - botTop;
+      const toY2 = y => botTop + ((4.5 - y) / 9) * botH;
+
+      // Axes
+      ctx.strokeStyle = col.border; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY1(0)); ctx.lineTo(w - pad.r, toY1(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(pad.l, toY2(0)); ctx.lineTo(w - pad.r, toY2(0)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(toX(0), pad.t); ctx.lineTo(toX(0), h - pad.b); ctx.stroke();
+
+      // Vertical tracker line at x0
+      ctx.strokeStyle = col.muted; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(toX(x0), pad.t); ctx.lineTo(toX(x0), h - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+
+      function plotFn(fn, yMap, topClip, clipH, color, lw) {
+        ctx.save();
+        ctx.beginPath(); ctx.rect(pad.l, topClip, pw, clipH); ctx.clip();
+        ctx.strokeStyle = color; ctx.lineWidth = lw;
+        ctx.beginPath();
+        for (let i = 0; i <= 200; i++) {
+          const x = xmin + (i / 200) * (xmax - xmin);
+          const px = toX(x), py = yMap(fn(x));
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      plotFn(f, toY1, pad.t, topH, col.c1, 2.6);
+      plotFn(df, toY2, botTop, botH, col.c2, 2.2);
+      plotFn(d2f, toY2, botTop, botH, col.c4, 1.8);
+
+      // Tangent line on top panel
+      const y0 = f(x0), m0 = df(x0), dd0 = d2f(x0);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(pad.l, pad.t, pw, topH); ctx.clip();
+      ctx.strokeStyle = Math.abs(m0) < 0.08 ? col.c4 : (m0 > 0 ? col.success : col.error);
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(toX(x0 - 0.9), toY1(y0 - m0 * 0.9));
+      ctx.lineTo(toX(x0 + 0.9), toY1(y0 + m0 * 0.9));
+      ctx.stroke();
+      ctx.fillStyle = col.c5;
+      ctx.beginPath(); ctx.arc(toX(x0), toY1(y0), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+
+      // Dots on bottom panel
+      ctx.fillStyle = col.c2; ctx.beginPath(); ctx.arc(toX(x0), Math.max(botTop, Math.min(botTop + botH, toY2(m0))), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = col.c4; ctx.beginPath(); ctx.arc(toX(x0), Math.max(botTop, Math.min(botTop + botH, toY2(dd0))), 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Panel headers
+      ctx.font = 'bold 12px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillStyle = col.c1; ctx.fillText(label + ' + raaklijn', pad.l + 6, pad.t + 13);
+      ctx.fillStyle = col.c2; ctx.fillText("f'(x) (groen)", pad.l + 6, botTop + 13);
+      ctx.fillStyle = col.c4; ctx.fillText("f''(x) (oranje)", pad.l + 96, botTop + 13);
+
+      const mono = Math.abs(m0) < 0.06 ? 'Horizontale raaklijn (kritisch punt!)' : (m0 > 0 ? 'Stijgend (f\' > 0)' : 'Dalend (f\' < 0)');
+      const conc = Math.abs(dd0) < 0.08 ? 'f\'\' ≈ 0 (mogelijk buigpunt — check tekenwissel!)' : (dd0 > 0 ? 'Concaaf boven ∪ (f\'\' > 0)' : 'Concaaf onder ∩ (f\'\' < 0)');
+
+      document.getElementById('deriv-readout').innerHTML = `
+        <div class="font-semibold text-xs uppercase text-[var(--muted-foreground)]">Analyse in x₀ = ${fmt(x0)}</div>
+        <div class="math-chip text-xs">f(${fmt(x0)}) = ${fmt(y0)}</div>
+        <div class="math-chip text-xs" style="color:var(--chart-2)">f'(${fmt(x0)}) = ${fmt(m0)}  →  ${mono}</div>
+        <div class="math-chip text-xs" style="color:var(--chart-4)">f''(${fmt(x0)}) = ${fmt(dd0)}  →  ${conc}</div>
+      `;
+    }
+
+    function drawRiemann() {
+      if (activeTab !== 'calc' || activeCalcTab !== 'riemann') return;
+      const canvas = document.getElementById('canvas-riemann');
+      const { ctx, w, h } = setupCanvas(canvas);
+      const col = getThemeColors();
+
+      const kind = document.getElementById('riem-func').value;
+      const rule = document.getElementById('riem-rule').value;
+      const n = parseInt(document.getElementById('sl-rn').value, 10);
+      document.getElementById('val-rn').textContent = n;
+
+      let a = 0, b = 1, ymin = -0.2, ymax = 1.25, f, exact, absArea, fName;
+      if (kind === 'parabola') {
+        a = 0; b = 1; ymin = -0.2; ymax = 1.25; f = x => 1 - x*x; exact = 2/3; absArea = 2/3; fName = '1 - x² op [0, 1]';
+      } else if (kind === 'signed') {
+        a = 0; b = 2; ymin = -1.3; ymax = 3.3; f = x => x*x - 1; exact = 2/3; absArea = 2; fName = 'x² - 1 op [0, 2]';
+      } else {
+        a = 0; b = Math.PI; ymin = -0.2; ymax = 1.25; f = x => Math.sin(x)**2; exact = Math.PI/2; absArea = Math.PI/2; fName = 'sin²(x) op [0, π]';
+      }
+
+      const pad = { l: 42, r: 16, t: 18, b: 30 };
+      const pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const toX = x => pad.l + ((x - a) / (b - a)) * pw;
+      const toY = y => pad.t + ((ymax - y) / (ymax - ymin)) * ph;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Compute rectangles
+      const dx = (b - a) / n;
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const xl = a + i * dx, xr = xl + dx;
+        let yVal;
+        if (rule === 'left') yVal = f(xl);
+        else if (rule === 'right') yVal = f(xr);
+        else if (rule === 'mid') yVal = f((xl + xr) / 2);
+        else {
+          let mn = Infinity, mx = -Infinity;
+          for (let k = 0; k <= 12; k++) {
+            const v = f(xl + (k / 12) * dx);
+            if (v < mn) mn = v;
+            if (v > mx) mx = v;
+          }
+          yVal = rule === 'lower' ? mn : mx;
+        }
+        sum += yVal * dx;
+        const x1 = toX(xl), x2 = toX(xr);
+        const y0 = toY(0), y1 = toY(yVal);
+        ctx.fillStyle = yVal >= 0 ? col.c1 : col.c5;
+        ctx.globalAlpha = 0.28;
+        ctx.fillRect(x1, Math.min(y0, y1), x2 - x1, Math.abs(y1 - y0));
+        ctx.globalAlpha = 0.8;
+        ctx.strokeStyle = yVal >= 0 ? col.c1 : col.c5;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x1, Math.min(y0, y1), x2 - x1, Math.abs(y1 - y0));
+      }
+      ctx.globalAlpha = 1;
+
+      // x-axis
+      ctx.strokeStyle = col.muted; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(pad.l, toY(0)); ctx.lineTo(w - pad.r, toY(0)); ctx.stroke();
+
+      // Exact curve
+      ctx.strokeStyle = col.fg; ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = a + (i / 200) * (b - a);
+        const px = toX(x), py = toY(f(x));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = col.muted; ctx.font = '12px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(fmt(a, 1), toX(a), h - 8);
+      ctx.fillText(fmt(b, 2), toX(b), h - 8);
+      ctx.textAlign = 'right';
+      ctx.fillText('0', pad.l - 6, toY(0) + 4);
+      ctx.fillText(fmt(ymax, 1), pad.l - 6, pad.t + 10);
+
+      document.getElementById('riem-readout').innerHTML = `
+        <div class="font-semibold text-xs uppercase text-[var(--muted-foreground)]">${fName} (n = ${n})</div>
+        <div class="math-chip text-xs">Riemannsom Sₙ = <strong>${sum.toFixed(4)}</strong></div>
+        <div class="math-chip text-xs text-[var(--primary)]">Exacte integraal ∫ f(x)dx = <strong>${exact.toFixed(4)}</strong></div>
+        <div class="math-chip text-xs text-[var(--muted-foreground)]">Fout |Sₙ - ∫| = ${Math.abs(sum - exact).toFixed(4)}</div>
+        ${kind === 'signed' ? `<div class="math-chip text-xs text-[var(--warning)] pt-1 border-t border-[var(--border)]">Totale oppervlakte (met |·|): <strong>${absArea.toFixed(4)}</strong> (want stuk op [0,1] ligt onder x-as!)</div>` : ''}
+      `;
+    }
+
+    ['eps-func', 'sl-eps', 'sl-delta'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawEpsDelta);
+      document.getElementById(id).addEventListener('change', drawEpsDelta);
+    });
+    ['deriv-func', 'sl-dx0'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawDerivLab);
+      document.getElementById(id).addEventListener('change', drawDerivLab);
+    });
+    ['riem-func', 'riem-rule', 'sl-rn'].forEach(id => {
+      document.getElementById(id).addEventListener('input', drawRiemann);
+      document.getElementById(id).addEventListener('change', drawRiemann);
+    });
+
+    function redrawAll() {
+      drawDV1();
+      drawDV2();
+      drawEpsDelta();
+      drawDerivLab();
+      drawRiemann();
+    }
+
+    window.addEventListener('themechange', redrawAll);
+    window.addEventListener('resize', redrawAll);
+
+    // Initial render
+    renderQuiz();
+    redrawAll();
+  </script>
+</body>
+</html>

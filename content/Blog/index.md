@@ -5,8 +5,6 @@ tags:
   - blog
 ---
 
-Welkom op mijn **Blog** — een plek voor artikels, inzichten tijdens mijn studies Computer Science & Artificial Intelligence, en experimenten buiten de hoorcolleges om.
+Welkom op mijn **Blog**, een plek voor artikels en inzichten tijdens mijn studies in AI aan de VUB, en daarbuiten ook nog extra coole dingen zoals projecten :)
 
-Alle posts hieronder worden automatisch gesorteerd van **nieuwste naar oudste** (en zijn ook beschikbaar via de ingebouwde [RSS-feed](https://tevatje.github.io/CS/index.xml)).
 
----
