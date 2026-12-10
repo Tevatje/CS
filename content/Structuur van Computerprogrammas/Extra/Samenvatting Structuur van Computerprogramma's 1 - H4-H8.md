@@ -1,10 +1,10 @@
 ---
 title: "Samenvatting Structuur van Computerprogramma's 1 — hoofdstukken 4–8"
 tags:
-  - programmeren
-  - scheme
-  - racket
-  - samenvatting
+ - programmeren
+ - scheme
+ - racket
+ - samenvatting
 ---
 
 ## Overzicht
@@ -341,19 +341,19 @@ Belangrijke gevolgen:
 (begin
   (display "Hallo")
   (newline)
-  42)
+ 42)
 ```
 
 `begin` verschijnt vaak in de takken van `if`, `cond`, procedures en lussen. Sommige constructies hebben een impliciete `begin`, zoals `define`, `let`, `cond` en `do`.
 
 ### Functioneel versus imperatief
 
-| Functioneel | Imperatief |
+|Functioneel |Imperatief |
 |---|---|
-| berekent waarden via expressies | voert instructies uit |
-| vermijdt meestal mutatie | gebruikt veranderende toestand |
-| referentiële transparantie | volgorde en bijwerkingen zijn belangrijk |
-| vaak recursieve stijl | vaak iteratieve stijl |
+|berekent waarden via expressies |voert instructies uit |
+|vermijdt meestal mutatie |gebruikt veranderende toestand |
+|referentiële transparantie |volgorde en bijwerkingen zijn belangrijk |
+|vaak recursieve stijl |vaak iteratieve stijl |
 
 Beide paradigma's zijn Turing-equivalent, maar ze leiden tot andere ontwerpkeuzes.
 

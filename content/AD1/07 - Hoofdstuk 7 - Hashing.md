@@ -3,19 +3,19 @@ title: "Hoofdstuk 7: Hashing"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 hoofdstuk: 7
 tags:
-  - AD1
-  - H7
-  - hashing
-  - funneling
-  - clustering
-  - tombstones
-  - dictionary
+ - AD1
+ - H7
+ - hashing
+ - funneling
+ - clustering
+ - tombstones
+ - dictionary
 aliases:
-  - Hoofdstuk 7
-  - Hashing
+ - Hoofdstuk 7
+ - Hashing
 ---
 
-Vorige: [[06 - Hoofdstuk 6 - Bomen]] | [[00 - Voorblad & Studiestrategie|Voorblad]] | Volgende: [[08 - Woordenlijst (Glossary)]]
+Vorige: [[06 - Hoofdstuk 6 - Bomen]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[08 - Woordenlijst (Glossary)]]
 
 ---
 
@@ -31,8 +31,8 @@ Een vector is eigenlijk een $O(1)$ dictionary voor gehele indices. Een **hashfun
 $$\text{idx} = h(k) \bmod M$$
 - **Collision (Botsing)**: treedt op als $h(k_1) \bmod M = h(k_2) \bmod M$ voor $k_1 \neq k_2$.
 - **Load factor ($\alpha$)**: vulgraad van een hashtabel met $n$ elementen en tabelgrootte $M$:
-  $$\alpha = \frac{n}{M} \quad (\text{hashtabel is } 100\alpha\% \text{ vol})$$
-  *Vuistregel*: hou **$\alpha < 0.75$**. Vergroten van $M$ vereist het **herhashen van alle sleutels**, want de locaties hangen af van $M$!
+ $$\alpha = \frac{n}{M} \quad (\text{hashtabel is } 100\alpha\% \text{ vol})$$
+ *Vuistregel*: hou **$\alpha < 0.75$**. Vergroten van $M$ vereist het **herhashen van alle sleutels**, want de locaties hangen af van $M$!
 
 ### Het Funneling Fenomeen
 > **Definitie (Funneling):** Het fenomeen waarbij een deelverzameling van de sleutels steeds in slechts een klein deel van de tabel terechtkomt, terwijl andere tabel-locaties nooit bezocht worden.
@@ -51,10 +51,10 @@ Elke index in de vector bevat een **gelinkte lijst** (*bucket*) van `(key . val)
 - **`insert!`**: zoek in bucket (met `next!` mutator-idiom); update bestaand paar met `set-car!` of plak nieuwe node op het einde.
 - **`delete!`**: zoek in bucket en koppel de node weg via `(next! prev (cdr next))`.
 - **Eigenschappen**:
-  - **$\alpha > 1$ is mogelijk** (tabel geraakt nooit vol; nooit volledig herhashen nodig).
-  - Average-case (bij uniforme spreiding): **$O(1 + \alpha)$** (gemiddelde bucketlengte = $\alpha$).
-  - Worst-case: **$O(n)$** (alles op één bucket).
-  - *Nadeel*: geheugen voor lijstpointers; als lijsten te groot worden weegt ombouwen naar AVL niet op tegen simpelweg $M$ vergroten.
+ - **$\alpha > 1$ is mogelijk** (tabel geraakt nooit vol; nooit volledig herhashen nodig).
+ - Average-case (bij uniforme spreiding): **$O(1 + \alpha)$** (gemiddelde bucketlengte = $\alpha$).
+ - Worst-case: **$O(n)$** (alles op één bucket).
+ - *Nadeel*: geheugen voor lijstpointers; als lijsten te groot worden weegt ombouwen naar AVL niet op tegen simpelweg $M$ vergroten.
 
 ---
 
@@ -64,9 +64,9 @@ Alle associaties staan rechtstreeks in de tabelvector zelf ($\implies \mathbf{\a
 #### Verwijderen in OA: Het Tombstone-probleem (`'deleted`)
 Je mag een verwijderd vakje **NOOIT zomaar op `'empty` zetten**: als sleutel $k_2$ ooit voorbij $k_0$ gerehasht werd en je zet $k_0$ op `'empty`, stopt `find` voor $k_2$ vroegtijdig en vind je $k_2$ niet meer!
 - **Oplossing 1 — Tombstone (`'deleted`)**:
-  - **`delete!`**: zet de gevonden sleutel op `'deleted`.
-  - **`find`**: gaat **door** bij `'deleted`, stopt enkel bij `'empty` (`#f`) of match.
-  - **`insert!`**: behandelt zowel `'empty` als `'deleted` als een vrij vakje! *(Nadeel: veel verwijderingen vervuilen de tabel met tombstones waardoor probe sequences lang blijven en performantie niet meer enkel van $\alpha$ afhangt $\implies$ periodiek $O(n)$ opschonen).*
+ - **`delete!`**: zet de gevonden sleutel op `'deleted`.
+ - **`find`**: gaat **door** bij `'deleted`, stopt enkel bij `'empty` (`#f`) of match.
+ - **`insert!`**: behandelt zowel `'empty` als `'deleted` als een vrij vakje! *(Nadeel: veel verwijderingen vervuilen de tabel met tombstones waardoor probe sequences lang blijven en performantie niet meer enkel van $\alpha$ afhangt $\implies$ periodiek $O(n)$ opschonen).*
 - **Oplossing 2 — Proper Deletion (`storage-move`)**: *Enkel mogelijk bij Linear Probing met $c = 1$!* Schuift opeenvolgende elementen in de probe sequence naar links op, **tenzij** hun eigen `home` circulair tussen `prev` en `next` ligt (dan horen ze bij een andere probe sequence en moeten ze blijven staan).
 
 #### Clustering: Primary vs. Secondary
@@ -77,10 +77,10 @@ Je mag een verwijderd vakje **NOOIT zomaar op `'empty` zetten**: als sleutel $k_
 
 #### De 3 Open Addressing Methoden
 
-| Methode | Probe-formule ($i = 1, 2, 3, \dots$) | Voorwaarde op $M$ / constanten | Primary Clustering? | Secondary Clustering? |
+|Methode |Probe-formule ($i = 1, 2, 3, \dots$) |Voorwaarde op $M$ / constanten |Primary Clustering? |Secondary Clustering? |
 | :--- | :--- | :--- | :---: | :---: |
 | **Linear Probing** | $h'(k, i) = (h(k) + i \cdot c) \bmod M$ | $\gcd(c, M) = 1$ (relatief priem, meestal $c=1$) | **Ja** | **Ja** |
-| **Quadratic Probing** | $h'(k, i) = (h(k) + c_1 i + c_2 i^2) \bmod M$ *(met $c_1=0, c_2=1$: telkens volgende oneven getal $+1,+3,+5,+7\dots$ optellen!)* | Bv. $c_1=0, c_2=1$ en $M$ priem van de vorm $4k+3$ | **Nee** *(verschillende stapgrootte bij $i \neq j$)* | **Ja** |
+| **Quadratic Probing** | $h'(k, i) = (h(k) + c_1 i + c_2 i^2) \bmod M$ *(met $c_1=0, c_2=1$: telkens volgende oneven getal $+1,+3,+5,+7\dots$ optellen!)* |Bv. $c_1=0, c_2=1$ en $M$ priem van de vorm $4k+3$ | **Nee** *(verschillende stapgrootte bij $i \neq j$)* | **Ja** |
 | **Double Rehashing** | $h'(k, i) = (h_1(k) + i \cdot h_2(k)) \bmod M$ | $\gcd(h_2(k), M) = 1$ (bv. $M$ priem en $h_2 < M$, of $M=2^m$ en $h_2$ oneven) | **Nee** | **Nee** *(stapgrootte $h_2(k)$ hangt af van $k$)* |
 
 ---
@@ -88,7 +88,7 @@ Je mag een verwijderd vakje **NOOIT zomaar op `'empty` zetten**: als sleutel $k_
 ### Performantie van Hashing (Verwacht aantal Probes)
 *(Opmerking: `delete!` is een succesvolle opzoeking; `insert!` is een onsuccesvolle opzoeking).*
 
-| Strategie | Succesvolle opzoeking | Onsuccesvolle opzoeking (`insert!`) |
+|Strategie |Succesvolle opzoeking |Onsuccesvolle opzoeking (`insert!`) |
 | :--- | :---: | :---: |
 | **Linear Probing** | $\frac{1}{2}\left(1 + \frac{1}{1-\alpha}\right)$ | $\frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)$ |
 | **Double / Quadratic Rehashing** | $-\frac{1}{\alpha} \ln(1 - \alpha)$ | $\frac{1}{1 - \alpha}$ |
@@ -125,4 +125,4 @@ Een **perfecte hashfunctie** garandeert $h(k) = h(k') \implies k = k'$ (géén b
 
 ---
 
-[[06 - Hoofdstuk 6 - Bomen|⬅️ Hoofdstuk 6]] | [[08 - Woordenlijst (Glossary)|Woordenlijst ➡️]]
+[[06 - Hoofdstuk 6 - Bomen|← Hoofdstuk 6]] | [[08 - Woordenlijst (Glossary)|Woordenlijst →]]

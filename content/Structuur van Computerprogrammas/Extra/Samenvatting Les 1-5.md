@@ -5,14 +5,14 @@ type: samenvatting
 lessen: 1-5
 datum: 2026-10-03
 tags:
-  - structuur-van-computerprogrammas
-  - unief
-  - samenvatting
-  - scheme
-  - evaluator
-  - scope
-  - recursie
-  - sicp
+ - structuur-van-computerprogrammas
+ - unief
+ - samenvatting
+ - scheme
+ - evaluator
+ - scope
+ - recursie
+ - sicp
 ---
 
 > [!abstract] Les 1 – 5 in één oogopslag
@@ -33,7 +33,7 @@ flowchart LR
 > - [[Les 3 24-09-2026|Les 3]]: ingebouwde procedures, predicaten, substitutie- vs omgevingsmodel
 > - [[Les 3 24-09-2026 deel 2|Les 3 (deel 2)]]: scope, procedurele abstractie, strings
 > - [[Les 4 (29-09-2026) - Structuur van Computerprogramma's|Les 4]]: types, Racket vs R5RS, libraries, afbeeldingen
-> - [[Les 4 deel 2 H3  29-09-2026 Complexe procedures|Les 4 (deel 2)]]: `cond`/`else`, lokale definities, recursie, Newton
+> - [[Les 4 deel 2 H3 29-09-2026 Complexe procedures|Les 4 (deel 2)]]: `cond`/`else`, lokale definities, recursie, Newton
 > - [[Les 5 1-10-2026|Les 5]]: blokstructuur, vrije/gebonden variabelen, scoping
 > - [[Les 5 1-10-2026 deel 2|Les 5 (deel 2)]]: recursie vs iteratie, profiling
 
@@ -41,21 +41,21 @@ flowchart LR
 
 ## 1. Het vak in een notendop
 
-| Wat | Details |
+|Wat |Details |
 | --- | --- |
-| Studielast | 255 uur in totaal, reken op **± 8 uur zelfstudie per week** |
-| Opbouw | Strikt **incrementeel**: elk concept bouwt voort op het vorige |
-| Materiaal | 12 hoofdstukken (slides op Canvas) + handboek **SICP**. De slides alleen volstaan niet! |
-| Taal | **Scheme** (R5RS) in **DrRacket** |
-| Hulpmiddelen | **Geen AI** gebruiken |
+|Studielast |255 uur in totaal, reken op **± 8 uur zelfstudie per week** |
+|Opbouw |Strikt **incrementeel**: elk concept bouwt voort op het vorige |
+|Materiaal |12 hoofdstukken (slides op Canvas) + handboek **SICP**. De slides alleen volstaan niet! |
+|Taal | **Scheme** (R5RS) in **DrRacket** |
+|Hulpmiddelen | **Geen AI** gebruiken |
 
 **Evaluatie**
 
-| Onderdeel | Vorm | Gewicht |
+|Onderdeel |Vorm |Gewicht |
 | --- | --- | --- |
-| Eindexamen | Schriftelijk, 3 uur, programmeren **op papier**; formularium beschikbaar | de rest |
-| Tussentijdse evaluatie (week 7) | Doel: minstens 10/20 | 20% (1BA), enkel als het beter is dan je examen |
-| WPO-oefeningen op Dodona | Regelmatig werken, hoeft niet meteen perfect | 5% |
+|Eindexamen |Schriftelijk, 3 uur, programmeren **op papier**; formularium beschikbaar |de rest |
+|Tussentijdse evaluatie (week 7) |Doel: minstens 10/20 |20% (1BA), enkel als het beter is dan je examen |
+|WPO-oefeningen op Dodona |Regelmatig werken, hoeft niet meteen perfect |5% |
 
 > [!tip] Tips van de lesgever
 > - Woorden die **paars** staan op de slides moet je kennen → zie de [[#Begrippenlijst]].
@@ -76,16 +76,16 @@ Elk programma steunt op twee bouwstenen:
 
 **SICP** (*Structure and Interpretation of Computer Programs*, MIT) is "de bijbel van CS": 5 hoofdstukken, waarvan 3 over **structuur** en 2 over **interpretatie**.
 
-| | Compiler | Interpreter (= evaluator) |
+| |Compiler |Interpreter (= evaluator) |
 | --- | --- | --- |
-| Werkwijze | Vertaalt de broncode vooraf in één keer naar machinecode | Voert het programma stap voor stap uit, als een tolk |
-| Voorbeeld | C | Scheme in DrRacket, Python |
+|Werkwijze |Vertaalt de broncode vooraf in één keer naar machinecode |Voert het programma stap voor stap uit, als een tolk |
+|Voorbeeld |C |Scheme in DrRacket, Python |
 
-| | R5RS | Racket |
+| |R5RS |Racket |
 | --- | --- | --- |
-| Wat | De standaard van Scheme | Moderne afstammeling van Scheme |
-| Voordeel | Klein en eenvoudig om mee te leren | *Batteries included*: veel extra functionaliteit |
-| Library laden | `(#%require ...)` | `(require ...)` |
+|Wat |De standaard van Scheme |Moderne afstammeling van Scheme |
+|Voordeel |Klein en eenvoudig om mee te leren | *Batteries included*: veel extra functionaliteit |
+|Library laden | `(#%require ...)` | `(require ...)` |
 
 > [!quote] "A Programmable Programming Language" (*Communications of the ACM*, 2018)
 > De concepten zijn zo sterk uitgedacht dat je nadien vlot andere talen leert: een compacte, maar bijzonder krachtige taal.
@@ -94,20 +94,20 @@ Elk programma steunt op twee bouwstenen:
 
 ## 3. Syntax: S-expressies
 
-| Syntax | Semantiek |
+|Syntax |Semantiek |
 | --- | --- |
-| De **schrijfregels** van de taal: hoe je correct schrijft | De **betekenis**: wat het programma doet |
-| Verschilt sterk per taal; de computer is uiterst strikt | Moet zinvol zijn |
+|De **schrijfregels** van de taal: hoe je correct schrijft |De **betekenis**: wat het programma doet |
+|Verschilt sterk per taal; de computer is uiterst strikt |Moet zinvol zijn |
 
 > [!important] De enige twee syntaxregels van Scheme
 > 1. Een **atomaire uitdrukking** (ondeelbaar: `42`, `"hallo"`, `x`) is een geldige S-expressie.
 > 2. Een **lijst van geldige S-expressies tussen haakjes** `( … )` is zelf ook een geldige S-expressie: een **samengestelde uitdrukking**.
 
-| Notatie | Operator staat… | Voorbeeld | Waar? |
+|Notatie |Operator staat… |Voorbeeld |Waar? |
 | --- | --- | --- | --- |
-| Infix | tussen de operanden | `3 + 4` | wiskunde, de meeste talen (vraagt voorrangsregels) |
-| **Prefix** | vooraan | `(+ 3 4)` | **Scheme** |
-| Postfix | achteraan | `3 4 +` | PostScript (printertaal) |
+|Infix |tussen de operanden | `3 + 4` |wiskunde, de meeste talen (vraagt voorrangsregels) |
+| **Prefix** |vooraan | `(+ 3 4)` | **Scheme** |
+|Postfix |achteraan | `3 4 +` |PostScript (printertaal) |
 
 ```scheme
 (+ 1 2 3 4 5)        ; → 15  (+ aanvaardt willekeurig veel argumenten)
@@ -131,9 +131,9 @@ Elk programma steunt op twee bouwstenen:
 
 ```scheme
 (define appel 5)    ; bindt de naam appel aan 5
-appel               ; → 5
+appel ; → 5
 (* appel 2)         ; → 10
-peer                ; → fout: peer is niet gedefinieerd
+peer ; → fout: peer is niet gedefinieerd
 ```
 
 > [!important] Evaluator 1.0: de drie regels
@@ -144,22 +144,22 @@ peer                ; → fout: peer is niet gedefinieerd
 ```mermaid
 flowchart TD
     start(["Expressie"]) --> q1{"Wat voor expressie?"}
-    q1 -->|"getal, string, boolean"| r1["Evalueert naar zichzelf"]
-    q1 -->|"variabele"| r2["Opzoeken in de omgeving"]
-    q1 -->|"( ... )"| q2{"Special form?"}
-    q2 -->|"ja: define, if, cond"| r3["Eigen evaluatieregel"]
-    q2 -->|"nee"| r4["1 · evalueer de operator<br/>2 · evalueer de operanden<br/>3 · pas toe"]
+    q1 -->|"getal, string, boolean"|r1["Evalueert naar zichzelf"]
+    q1 -->|"variabele"|r2["Opzoeken in de omgeving"]
+    q1 -->|"( ... )"|q2{"Special form?"}
+    q2 -->|"ja: define, if, cond"|r3["Eigen evaluatieregel"]
+    q2 -->|"nee"|r4["1 · evalueer de operator<br/>2 · evalueer de operanden<br/>3 · pas toe"]
 ```
 
 > [!warning] Special forms breken de regels
 > Een **special form** heeft een eigen evaluatieregel. Scheme heeft er een dertigtal; tot nu toe zagen we `define`, `if` en `cond`.
 > Waarom? Bij `(define appel 5)` mag `appel` niet eerst geëvalueerd worden, want die naam bestaat nog niet. Bij `if` mag maar één van de twee takken uitgerekend worden.
 
-| Foutmelding | Betekenis |
+|Foutmelding |Betekenis |
 | --- | --- |
-| `cannot reference an identifier before its definition` | Je gebruikt een naam die (nog) niet in de omgeving staat |
-| `bad syntax` | Een special form (bv. `define`, `if`) is verkeerd opgebouwd |
-| `read-syntax: unexpected …` | Je haakjes kloppen niet (bv. een sluithaakje te veel) |
+| `cannot reference an identifier before its definition` |Je gebruikt een naam die (nog) niet in de omgeving staat |
+| `bad syntax` |Een special form (bv. `define`, `if`) is verkeerd opgebouwd |
+| `read-syntax: unexpected …` |Je haakjes kloppen niet (bv. een sluithaakje te veel) |
 
 ---
 
@@ -167,14 +167,14 @@ flowchart TD
 
 Iedere waarde heeft een **type**, en het type bepaalt welke bewerkingen je erop mag doen. Een **predicaat** test een waarde en geeft **altijd** `#t` of `#f` terug (de naam eindigt op `?`).
 
-| Type | Voorbeeld | Predicaat |
+|Type |Voorbeeld |Predicaat |
 | --- | --- | --- |
-| Getal | `42`, `3.14` | `number?`, `real?`, `integer?` |
-| Boolean | `#t`, `#f` | `boolean?` |
-| String | `"hallo"` | `string?` |
-| Karakter | `#\a` | `char?` |
-| Procedure | `+`, `sqrt` | `procedure?` |
-| Afbeelding (2htdp/image) | `(circle 10 "solid" "red")` | `image?` |
+|Getal | `42`, `3.14` | `number?`, `real?`, `integer?` |
+|Boolean | `#t`, `#f` | `boolean?` |
+|String | `"hallo"` | `string?` |
+|Karakter | `#\a` | `char?` |
+|Procedure | `+`, `sqrt` | `procedure?` |
+|Afbeelding (2htdp/image) | `(circle 10 "solid" "red")` | `image?` |
 
 > [!warning] Alles is waar, behalve `#f`
 > In Scheme is élke waarde *truthy* (ook `0` en `""`), behalve de boolean `#f`.
@@ -182,16 +182,16 @@ Iedere waarde heeft een **type**, en het type bepaalt welke bewerkingen je erop 
 - **Relationele operatoren** `=`, `<`, `>`, `<=`, `>=` nemen 2 of meer getallen en geven een boolean: `(< 1 2 3)` → `#t`.
 - **Logische connectieven** `and`, `or`, `not` rekenen met booleans.
 
-| Procedure | Betekenis | Voorbeeld |
+|Procedure |Betekenis |Voorbeeld |
 | --- | --- | --- |
-| `sqrt`, `abs` | wortel, absolute waarde | `(abs -7)` → `7` |
-| `cos`, `sin`, `asin` | goniometrie (`asin` = boogsinus) | `(asin 1)` → `1.5707…` |
-| `log` | 1 argument: natuurlijke log; 2 argumenten: het 2e is het grondtal | `(log 100 10)` → `2.0` |
-| `expt` | macht | `(expt 2 10)` → `1024` |
-| `quotient` | gehele deling ("div") | `(quotient 17 5)` → `3` |
-| `remainder`, `modulo` | rest bij deling ("mod") | `(modulo 17 5)` → `2` |
-| `gcd`, `lcm` | ggd, kgv | `(gcd 12 18)` → `6` |
-| `max`, `min` | grootste, kleinste | `(max 3 9 4)` → `9` |
+| `sqrt`, `abs` |wortel, absolute waarde | `(abs -7)` → `7` |
+| `cos`, `sin`, `asin` |goniometrie (`asin` = boogsinus) | `(asin 1)` → `1.5707…` |
+| `log` |1 argument: natuurlijke log; 2 argumenten: het 2e is het grondtal | `(log 100 10)` → `2.0` |
+| `expt` |macht | `(expt 2 10)` → `1024` |
+| `quotient` |gehele deling ("div") | `(quotient 17 5)` → `3` |
+| `remainder`, `modulo` |rest bij deling ("mod") | `(modulo 17 5)` → `2` |
+| `gcd`, `lcm` |ggd, kgv | `(gcd 12 18)` → `6` |
+| `max`, `min` |grootste, kleinste | `(max 3 9 4)` → `9` |
 
 > [!info] Ariteit
 > Het aantal argumenten dat een procedure verwacht: unair (1), binair (2), ternair (3), … Sommige procedures hebben een **variabele ariteit**, zoals `+`, `max` en `min`.
@@ -210,7 +210,7 @@ Iedere waarde heeft een **type**, en het type bepaalt welke bewerkingen je erop 
 
 ## 6. Eigen procedures
 
-| Vorm | Doel |
+|Vorm |Doel |
 | --- | --- |
 | `(define naam expressie)` | **variabele**: bindt een naam aan een waarde |
 | `(define (naam parameters) body)` | **procedure**: bindt een naam aan een procedure |
@@ -227,23 +227,23 @@ Iedere waarde heeft een **type**, en het type bepaalt welke bewerkingen je erop 
 
 ### Twee modellen om een oproep te begrijpen
 
-| | Substitutiemodel | Omgevingsmodel |
+| |Substitutiemodel |Omgevingsmodel |
 | --- | --- | --- |
-| Idee | Reken de argumenten uit en vervang de formele parameters in de body | Elke oproep legt een **nieuw, tijdelijk blad** op de omgeving met de bindingen formele → actuele parameters |
-| Kwaliteit | Eenvoudig, maar niet volledig accuraat | Veel juister en krachtiger |
-| Na afloop | – | Het tijdelijke blad verdwijnt zodra de procedure klaar is |
+|Idee |Reken de argumenten uit en vervang de formele parameters in de body |Elke oproep legt een **nieuw, tijdelijk blad** op de omgeving met de bindingen formele → actuele parameters |
+|Kwaliteit |Eenvoudig, maar niet volledig accuraat |Veel juister en krachtiger |
+|Na afloop | – |Het tijdelijke blad verdwijnt zodra de procedure klaar is |
 
 ```text
 Substitutiemodel:
 (kwadraat (+ 2 3))
-→ (kwadraat 5)     ; 1. reken de argumenten uit
-→ (* 5 5)          ; 2. vervang x door 5 in de body
-→ 25               ; 3. reken verder
+→ (kwadraat 5) ; 1. reken de argumenten uit
+→ (* 5 5) ; 2. vervang x door 5 in de body
+→ 25 ; 3. reken verder
 ```
 
 ```mermaid
 flowchart BT
-    blad["Tijdelijk blad voor (kwadraat 5)<br/>x → 5"] -->|"zoekt verder in"| glob["Globale omgeving<br/>kwadraat → procedure<br/>+, *, sqrt, … → ingebouwd"]
+    blad["Tijdelijk blad voor (kwadraat 5)<br/>x → 5"] -->|"zoekt verder in"|glob["Globale omgeving<br/>kwadraat → procedure<br/>+, *, sqrt, … → ingebouwd"]
 ```
 
 > [!tip] Procedurele abstractie
@@ -302,7 +302,7 @@ Definieer hulpprocedures en hulpvariabelen **lokaal**, binnen de procedure die z
 > [!example] Voorbeeld
 > ```scheme
 > (define (f x)
->   (* x y))
+> (* x y))
 > ```
 > - `x` is **gebonden**: het is een formele parameter van `f`.
 > - `y` (en ook `*`) zijn **vrij**: `f` bindt ze niet zelf, dus hun betekenis moet uit een omliggende scope komen. Bestaat `y` nergens, dan krijg je een `undefined`-fout.
@@ -315,12 +315,12 @@ Definieer hulpprocedures en hulpvariabelen **lokaal**, binnen de procedure die z
 
 Geneste procedures vormen geneste **blokken** (scope levels). Binnen een blok zie je alles uit de omliggende blokken. Je zoekt een variabele op **van binnen naar buiten**, tot in de globale omgeving.
 
-| | Lexicale (statische) scope | Dynamische scope |
+| |Lexicale (statische) scope |Dynamische scope |
 | --- | --- | --- |
-| Betekenis hangt af van… | **waar** de variabele in de code staat | de **volgorde van oproepen** tijdens het uitvoeren |
-| Opzoeken | "omhoog lezen" in de code | "achterstevoren lezen" in de reeks opgeroepen procedures |
-| Analogie | een woord opzoeken in één specifiek woordenboek | – |
-| Scheme? | **Ja** | Nee |
+|Betekenis hangt af van… | **waar** de variabele in de code staat |de **volgorde van oproepen** tijdens het uitvoeren |
+|Opzoeken | "omhoog lezen" in de code | "achterstevoren lezen" in de reeks opgeroepen procedures |
+|Analogie |een woord opzoeken in één specifiek woordenboek | – |
+|Scheme? | **Ja** |Nee |
 
 ```scheme
 (define x 10)
@@ -336,7 +336,7 @@ Geneste procedures vormen geneste **blokken** (scope levels). Binnen een blok zi
 > ```scheme
 > (define x 10)
 > (define (verdubbel x) (* 2 x))
-> (verdubbel 3)   ; → 6: de lokale x (3) verbergt de globale x (10)
+> (verdubbel 3) ; → 6: de lokale x (3) verbergt de globale x (10)
 > ```
 
 ---
@@ -400,14 +400,14 @@ Het proces **zwelt eerst op** (afdalen en uitgestelde bewerkingen opstapelen) en
 24
 ```
 
-| | Recursief proces | Iteratief proces |
+| |Recursief proces |Iteratief proces |
 | --- | --- | --- |
-| Uitgestelde bewerkingen | Ja: de computer moet onthouden wat nog moet gebeuren | Nee |
-| Toestand | Verspreid over alle wachtende oproepen | Volledig in een vaste set **toestandsvariabelen** (bv. teller + resultaat) |
-| Backtracken | Ja, na het bereiken van de basisclausule | Nee |
-| Geheugen | Groeit mee: $\mathcal{O}(n)$ | Constant: $\mathcal{O}(1)$ |
-| Aantal stappen | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ |
-| Oude omgevingen | Moeten bewaard blijven | Kunnen meteen weg (*garbage collection*) |
+|Uitgestelde bewerkingen |Ja: de computer moet onthouden wat nog moet gebeuren |Nee |
+|Toestand |Verspreid over alle wachtende oproepen |Volledig in een vaste set **toestandsvariabelen** (bv. teller + resultaat) |
+|Backtracken |Ja, na het bereiken van de basisclausule |Nee |
+|Geheugen |Groeit mee: $\mathcal{O}(n)$ |Constant: $\mathcal{O}(1)$ |
+|Aantal stappen | $\mathcal{O}(n)$ | $\mathcal{O}(n)$ |
+|Oude omgevingen |Moeten bewaard blijven |Kunnen meteen weg (*garbage collection*) |
 
 > [!tip] Staartrecursie
 > Is de recursieve oproep de **allerlaatste stap** (daarna moet er niets meer mee gebeuren), dan spreken we van **staartrecursie**. Scheme voert zo'n procedure uit als een iteratief proces met constant geheugen.
@@ -440,15 +440,15 @@ Soms kan je een antwoord niet exact berekenen, dus **benader** je het (*numerica
 
 Voorbeeld: $\sqrt{144}$
 
-| Stap | Gok $g$ | $144 / g$ | Nieuwe gok (gemiddelde) |
+|Stap |Gok $g$ | $144 / g$ |Nieuwe gok (gemiddelde) |
 | --- | --- | --- | --- |
-| 1 | 1 | 144 | 72.5 |
-| 2 | 72.5 | 1.9862 | 37.2431 |
-| 3 | 37.2431 | 3.8665 | 20.5548 |
-| 4 | 20.5548 | 7.0057 | 13.7802 |
-| 5 | 13.7802 | 10.4498 | 12.1150 |
-| 6 | 12.1150 | 11.8861 | 12.0005 |
-| 7 | 12.0005 | 11.9995 | **12.0000** (goed genoeg) |
+|1 |1 |144 |72.5 |
+|2 |72.5 |1.9862 |37.2431 |
+|3 |37.2431 |3.8665 |20.5548 |
+|4 |20.5548 |7.0057 |13.7802 |
+|5 |13.7802 |10.4498 |12.1150 |
+|6 |12.1150 |11.8861 |12.0005 |
+|7 |12.0005 |11.9995 | **12.0000** (goed genoeg) |
 
 ```scheme
 (define (wortel x)
@@ -504,12 +504,12 @@ Combineer afbeeldingen met o.a. `beside`, `above` en `overlay`.
 
 **Invoer en uitvoer**
 
-| Procedure | Ariteit | Doet |
+|Procedure |Ariteit |Doet |
 | --- | --- | --- |
-| `(display x)` | 1 | Toont `x` op het scherm |
-| `(newline)` | 0 | Nieuwe regel in de uitvoer |
-| `(read)` | 0 | Vraagt input aan de gebruiker |
-| `(random n)` | 1 | Willekeurig geheel getal van 0 tot n (n zelf niet inbegrepen) |
+| `(display x)` |1 |Toont `x` op het scherm |
+| `(newline)` |0 |Nieuwe regel in de uitvoer |
+| `(read)` |0 |Vraagt input aan de gebruiker |
+| `(random n)` |1 |Willekeurig geheel getal van 0 tot n (n zelf niet inbegrepen) |
 
 ---
 
@@ -528,40 +528,40 @@ Combineer afbeeldingen met o.a. `beside`, `above` en `overlay`.
 
 ## Begrippenlijst
 
-| Begrip                     | Betekenis                                                                              |
+|Begrip |Betekenis |
 | -------------------------- | -------------------------------------------------------------------------------------- |
-| Actuele parameter          | De waarde die je bij een oproep meegeeft, bv. `5` in `(kwadraat 5)`                    |
-| Ariteit                    | Aantal argumenten dat een procedure verwacht (soms variabel)                           |
-| Atomaire uitdrukking       | Ondeelbare expressie: getal, string, boolean, variabele                                |
-| Basisclausule              | Het stopgeval van een recursieve definitie                                             |
-| Binding                    | Koppeling tussen een naam en een waarde in de omgeving                                 |
-| Blokstructuur              | Lokale definities nesten binnen een procedure                                          |
-| Compiler                   | Vertaalt broncode vooraf volledig naar machinecode                                     |
-| Dynamische scope           | Betekenis van een variabele hangt af van de volgorde van oproepen                      |
-| Evaluator (interpreter)    | Programma dat code stap voor stap uitvoert                                             |
-| Formele parameter          | De parameternaam in de definitie, bv. `x` in `(define (kwadraat x) …)`                 |
-| Gebonden variabele         | Variabele die door de procedure zelf gebonden wordt (formele parameter)                |
-| Globale omgeving           | De basisomgeving met alle ingebouwde en globale definities                             |
-| Inductieclausule           | De stap waarin een definitie naar zichzelf verwijst met een kleinere invoer            |
-| Iteratief proces           | Proces zonder uitgestelde bewerkingen; toestand in vaste variabelen, constant geheugen |
-| Lexicale (statische) scope | Betekenis van een variabele hangt af van waar ze in de code staat                      |
-| Omgeving                   | "Notitieblokje" met bindingen naam → waarde                                            |
-| Predicaat                  | Procedure die altijd `#t` of `#f` teruggeeft, bv. `number?`                            |
-| Prefix-notatie             | Notatie met de operator vooraan: `(+ 3 4)`                                             |
-| Procedurele abstractie     | Een procedure gebruiken als black box: *wat* ze doet telt, niet *hoe*                  |
-| Profiling                  | Experimenteel meten van de uitvoeringstijd                                             |
-| Recursief proces           | Proces met uitgestelde bewerkingen; het geheugen groeit mee                            |
-| Recursieve procedure       | Procedure die in haar code naar zichzelf verwijst                                      |
-| REPL                       | Read-Eval-Print Loop: lees, evalueer, print, herhaal                                   |
-| S-expressie                | Symbolische expressie: de bouwsteen van alle Scheme-code                               |
-| Samengestelde uitdrukking  | Lijst van S-expressies tussen haakjes                                                  |
-| Semantiek                  | De betekenis van code: wat ze doet                                                     |
-| Shadowing                  | Een lokale naam verbergt een gelijknamige globale naam                                 |
-| Special form               | Uitdrukking met een eigen evaluatieregel (`define`, `if`, `cond`)                      |
-| Staartrecursie             | De recursieve oproep is de allerlaatste stap, wat een iteratief proces oplevert        |
-| Syntax                     | De schrijfregels van een taal                                                          |
-| Uitgestelde bewerking      | Bewerking die moet wachten op het resultaat van een recursieve oproep                  |
-| Vrije variabele            | Variabele die niet door de procedure zelf gebonden wordt                               |
+|Actuele parameter |De waarde die je bij een oproep meegeeft, bv. `5` in `(kwadraat 5)` |
+|Ariteit |Aantal argumenten dat een procedure verwacht (soms variabel) |
+|Atomaire uitdrukking |Ondeelbare expressie: getal, string, boolean, variabele |
+|Basisclausule |Het stopgeval van een recursieve definitie |
+|Binding |Koppeling tussen een naam en een waarde in de omgeving |
+|Blokstructuur |Lokale definities nesten binnen een procedure |
+|Compiler |Vertaalt broncode vooraf volledig naar machinecode |
+|Dynamische scope |Betekenis van een variabele hangt af van de volgorde van oproepen |
+|Evaluator (interpreter) |Programma dat code stap voor stap uitvoert |
+|Formele parameter |De parameternaam in de definitie, bv. `x` in `(define (kwadraat x) …)` |
+|Gebonden variabele |Variabele die door de procedure zelf gebonden wordt (formele parameter) |
+|Globale omgeving |De basisomgeving met alle ingebouwde en globale definities |
+|Inductieclausule |De stap waarin een definitie naar zichzelf verwijst met een kleinere invoer |
+|Iteratief proces |Proces zonder uitgestelde bewerkingen; toestand in vaste variabelen, constant geheugen |
+|Lexicale (statische) scope |Betekenis van een variabele hangt af van waar ze in de code staat |
+|Omgeving | "Notitieblokje" met bindingen naam → waarde |
+|Predicaat |Procedure die altijd `#t` of `#f` teruggeeft, bv. `number?` |
+|Prefix-notatie |Notatie met de operator vooraan: `(+ 3 4)` |
+|Procedurele abstractie |Een procedure gebruiken als black box: *wat* ze doet telt, niet *hoe* |
+|Profiling |Experimenteel meten van de uitvoeringstijd |
+|Recursief proces |Proces met uitgestelde bewerkingen; het geheugen groeit mee |
+|Recursieve procedure |Procedure die in haar code naar zichzelf verwijst |
+|REPL |Read-Eval-Print Loop: lees, evalueer, print, herhaal |
+|S-expressie |Symbolische expressie: de bouwsteen van alle Scheme-code |
+|Samengestelde uitdrukking |Lijst van S-expressies tussen haakjes |
+|Semantiek |De betekenis van code: wat ze doet |
+|Shadowing |Een lokale naam verbergt een gelijknamige globale naam |
+|Special form |Uitdrukking met een eigen evaluatieregel (`define`, `if`, `cond`) |
+|Staartrecursie |De recursieve oproep is de allerlaatste stap, wat een iteratief proces oplevert |
+|Syntax |De schrijfregels van een taal |
+|Uitgestelde bewerking |Bewerking die moet wachten op het resultaat van een recursieve oproep |
+|Vrije variabele |Variabele die niet door de procedure zelf gebonden wordt |
 
 ---
 

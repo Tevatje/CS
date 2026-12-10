@@ -2,13 +2,13 @@
 title: "Propositielogica: Semantiek en Geldig gevolg"
 vak: Logica en formele systemen (VUB, 2026-2027)
 tags:
-  - unief
-  - logica
-  - samenvatting
-  - propositielogica
-  - waarheidstabellen
-  - semantiek
-  - geldig-gevolg
+ - unief
+ - logica
+ - samenvatting
+ - propositielogica
+ - waarheidstabellen
+ - semantiek
+ - geldig-gevolg
 ---
 
 > [!abstract] De grote lijn
@@ -24,16 +24,16 @@ tags:
     - **geldig gevolg** Σ ⊨ ψ: elk model van Σ is ook een model van ψ
 4. Nagaan doe je met een **waarheidstabel** (alle 2ⁿ situaties overlopen) of met een **semantisch tableau** (gericht zoeken naar een tegenvoorbeeld).
 
-| Symbool | Naam | Lees als |
+|Symbool |Naam |Lees als |
 | --- | --- | --- |
-| ¬ | negatie | niet |
-| ∧ | conjunctie | en |
-| ∨ | disjunctie | of (inclusief: beide mag) |
-| → | implicatie | als … dan … |
-| ↔ | equivalentie | desda (dan en slechts dan als) |
-| ⊨ | geldig gevolg | Σ ⊨ ψ: ψ volgt geldig uit Σ |
-| ⊭ | geen geldig gevolg | er bestaat een tegenvoorbeeld |
-| ∘ | scheiding in een sequent | links moet waar zijn, rechts vals |
+| ¬ |negatie |niet |
+| ∧ |conjunctie |en |
+| ∨ |disjunctie |of (inclusief: beide mag) |
+| → |implicatie |als … dan … |
+| ↔ |equivalentie |desda (dan en slechts dan als) |
+| ⊨ |geldig gevolg | Σ ⊨ ψ: ψ volgt geldig uit Σ |
+| ⊭ |geen geldig gevolg |er bestaat een tegenvoorbeeld |
+| ∘ |scheiding in een sequent |links moet waar zijn, rechts vals |
 
 Secties 2 tot 6 volgen de slides *Semantiek*, secties 7 tot 10 de slides *Geldig gevolg*. Sectie 11 zet de werkwijzen en de valkuilen op een rij.
 
@@ -47,10 +47,10 @@ De betekenis van een formule is haar **waarheidswaarde**: 1 (waar) of 0 (vals). 
 
 | φ | ψ | ¬φ | φ ∧ ψ | φ ∨ ψ | φ → ψ | φ ↔ ψ |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
-| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| 0 | 1 | 1 | 0 | 1 | 1 | 0 |
-| 0 | 0 | 1 | 0 | 0 | 1 | 1 |
+|1 |1 |0 |1 |1 |1 |1 |
+|1 |0 |0 |0 |1 |0 |0 |
+|0 |1 |1 |0 |1 |1 |0 |
+|0 |0 |1 |0 |0 |1 |1 |
 
 > [!tip] Zo onthoud je ze
 > - **¬** draait de waarde om.
@@ -63,12 +63,12 @@ De betekenis van een formule is haar **waarheidswaarde**: 1 (waar) of 0 (vals). 
 
 Regel: *als op de ene kant een A staat, dan staat op de andere kant een 2*. Een implicatie kan alleen sneuvelen in het geval "A ja, 2 nee". Je draait dus enkel kaarten om die dat geval kunnen opleveren.
 
-| Kaart | Omdraaien? | Waarom |
+|Kaart |Omdraaien? |Waarom |
 | --- | --- | --- |
-| A | ja | Staat er geen 2 achter, dan is de regel geschonden (1 → 0). |
-| 3 | ja | Staat er een A achter, dan is de regel geschonden. |
-| 2 | nee | Het gevolg is al waar, dus de regel klopt wat er ook achter staat. |
-| B | nee | De voorwaarde is vals, en 0 → … is altijd waar. |
+|A |ja |Staat er geen 2 achter, dan is de regel geschonden (1 → 0). |
+|3 |ja |Staat er een A achter, dan is de regel geschonden. |
+|2 |nee |Het gevolg is al waar, dus de regel klopt wat er ook achter staat. |
+|B |nee |De voorwaarde is vals, en 0 → … is altijd waar. |
 
 De klassieke fout is de 2 omdraaien. Die kaart kan de regel nooit weerleggen.
 
@@ -80,16 +80,16 @@ Voorbeeld: ((h ∧ s) → ¬u).
 2. Reken de deelformules uit, van binnen naar buiten: eerst h ∧ s en ¬u.
 3. Reken als laatste het hoofdconnectief uit (hier →).
 
-| h | s | u | h ∧ s | ¬u | (h ∧ s) → ¬u |
+|h |s |u |h ∧ s | ¬u | (h ∧ s) → ¬u |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 1 | 1 | 0 | 0 |
-| 1 | 1 | 0 | 1 | 1 | 1 |
-| 1 | 0 | 1 | 0 | 0 | 1 |
-| 0 | 1 | 1 | 0 | 0 | 1 |
-| 1 | 0 | 0 | 0 | 1 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 1 |
-| 0 | 0 | 1 | 0 | 0 | 1 |
-| 0 | 0 | 0 | 0 | 1 | 1 |
+|1 |1 |1 |1 |0 |0 |
+|1 |1 |0 |1 |1 |1 |
+|1 |0 |1 |0 |0 |1 |
+|0 |1 |1 |0 |0 |1 |
+|1 |0 |0 |0 |1 |1 |
+|0 |1 |0 |0 |1 |1 |
+|0 |0 |1 |0 |0 |1 |
+|0 |0 |0 |0 |1 |1 |
 
 De formule is enkel vals als h, s en u alle drie waar zijn. In de **compacte notatie** schrijf je de waarde van elke deelformule direct onder haar connectief in de formule; de kolom onder het hoofdconnectief is het resultaat.
 
@@ -129,12 +129,12 @@ MOD(Σ) is dus de doorsnede van de modellen van de afzonderlijke formules: een m
 
 ### Oefening: Σ = {(r → s), ¬(r ∧ s)}
 
-|  | r | s | r → s | ¬(r ∧ s) | Model van Σ? |
+| |r |s |r → s | ¬(r ∧ s) |Model van Σ? |
 | --- | --- | --- | --- | --- | --- |
-| V₁ | 1 | 1 | 1 | 0 | nee |
-| V₂ | 1 | 0 | 0 | 1 | nee |
-| V₃ | 0 | 1 | 1 | 1 | ja |
-| V₄ | 0 | 0 | 1 | 1 | ja |
+|V₁ |1 |1 |1 |0 |nee |
+|V₂ |1 |0 |0 |1 |nee |
+|V₃ |0 |1 |1 |1 |ja |
+|V₄ |0 |0 |1 |1 |ja |
 
 MOD(r → s) = {V₁, V₃, V₄} en MOD(¬(r ∧ s)) = {V₂, V₃, V₄}, dus MOD(Σ) = {V₃, V₄}. Inderdaad geldt MOD(Σ) ⊆ MOD(r → s) en MOD(Σ) ⊆ MOD(¬(r ∧ s)).
 
@@ -157,16 +157,16 @@ Voorbeeld uit de les:
 > [!warning] Let op de vertaling
 > "X als Y" wordt Y → X. Het deel na "als" is de voorwaarde.
 
-|  | m | a | j | φ | ψ | χ | Resultaat |
+| |m |a |j | φ | ψ | χ |Resultaat |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V₁ | 1 | 1 | 1 | 1 | 1 | 0 | geschrapt door χ |
-| V₂ | 1 | 1 | 0 | 0 | – | – | geschrapt door φ |
-| V₃ | 1 | 0 | 1 | 1 | 1 | 1 | **enige model** |
-| V₄ | 0 | 1 | 1 | 1 | 1 | 0 | geschrapt door χ |
-| V₅ | 1 | 0 | 0 | 0 | – | – | geschrapt door φ |
-| V₆ | 0 | 1 | 0 | 0 | – | – | geschrapt door φ |
-| V₇ | 0 | 0 | 1 | 1 | 0 | – | geschrapt door ψ |
-| V₈ | 0 | 0 | 0 | 1 | 0 | – | geschrapt door ψ |
+|V₁ |1 |1 |1 |1 |1 |0 |geschrapt door χ |
+|V₂ |1 |1 |0 |0 | – | – |geschrapt door φ |
+|V₃ |1 |0 |1 |1 |1 |1 | **enige model** |
+|V₄ |0 |1 |1 |1 |1 |0 |geschrapt door χ |
+|V₅ |1 |0 |0 |0 | – | – |geschrapt door φ |
+|V₆ |0 |1 |0 |0 | – | – |geschrapt door φ |
+|V₇ |0 |0 |1 |1 |0 | – |geschrapt door ψ |
+|V₈ |0 |0 |0 |1 |0 | – |geschrapt door ψ |
 
 Een streepje betekent: niet meer nodig, die waardering is al geschrapt. Besluit: {φ, ψ, χ} heeft één uniek model, V₃. Marie komt, Anne komt niet en Jan komt.
 
@@ -188,8 +188,8 @@ Een formule die soms waar en soms vals is, is geen van beide.
 
 | φ | ¬φ | φ ∨ ¬φ | φ ∧ ¬φ | ¬(φ ∧ ¬φ) |
 | --- | --- | --- | --- | --- |
-| 1 | 0 | 1 | 0 | 1 |
-| 0 | 1 | 1 | 0 | 1 |
+|1 |0 |1 |0 |1 |
+|0 |1 |1 |0 |1 |
 
 (φ ∨ ¬φ) en ¬(φ ∧ ¬φ) zijn overal 1: tautologieën. (φ ∧ ¬φ) is overal 0: een contradictie. "Alle instanties" betekent dat je voor φ eender welke formule mag invullen, bv. (p → q) ∨ ¬(p → q). Dat mag omdat φ altijd 1 of 0 is, en beide gevallen staan in de tabel.
 
@@ -210,7 +210,7 @@ In de praktijk: zet beide formules in één waarheidstabel en controleer of hun 
 
 Alle tautologieën zijn equivalent met elkaar, dus je mag ze herschrijven als 1. Alle contradicties mag je herschrijven als 0. Strikt genomen zijn 0 en 1 geen formules, maar dit wordt vaak gedaan.
 
-|  | met 0 | met 1 |
+| |met 0 |met 1 |
 | --- | --- | --- |
 | ∨ | φ ∨ 0 ≡ φ | φ ∨ 1 ≡ 1 |
 | ∧ | φ ∧ 0 ≡ 0 | φ ∧ 1 ≡ φ |
@@ -219,18 +219,18 @@ Samen met φ ∧ ¬φ ≡ 0 en φ ∨ ¬φ ≡ 1 zijn dit handige vereenvoudigin
 
 ### Veelgebruikte equivalenties
 
-| Naam                              | Equivalentie                    |
+|Naam |Equivalentie |
 | --------------------------------- | ------------------------------- |
-| Dubbele negatie                   | φ ≡ ¬¬φ                         |
-| De Morgan                         | ¬(φ ∧ ψ) ≡ (¬φ ∨ ¬ψ)            |
-| De Morgan                         | ¬(φ ∨ ψ) ≡ (¬φ ∧ ¬ψ)            |
-| Distributiviteit                  | φ ∧ (ψ ∨ χ) ≡ (φ ∧ ψ) ∨ (φ ∧ χ) |
-| Distributiviteit                  | φ ∨ (ψ ∧ χ) ≡ (φ ∨ ψ) ∧ (φ ∨ χ) |
-| Contrapositie                     | (φ → ψ) ≡ (¬ψ → ¬φ)             |
-| Implicatie als disjunctie         | (φ → ψ) ≡ (¬φ ∨ ψ)              |
-| Equivalentie als twee implicaties | (φ ↔ ψ) ≡ (φ → ψ) ∧ (ψ → φ)     |
-| Associativiteit                   | φ ∧ (ψ ∧ χ) ≡ (φ ∧ ψ) ∧ χ       |
-| Associativiteit                   | φ ∨ (ψ ∨ χ) ≡ (φ ∨ ψ) ∨ χ       |
+|Dubbele negatie | φ ≡ ¬¬φ |
+|De Morgan | ¬(φ ∧ ψ) ≡ (¬φ ∨ ¬ψ) |
+|De Morgan | ¬(φ ∨ ψ) ≡ (¬φ ∧ ¬ψ) |
+|Distributiviteit | φ ∧ (ψ ∨ χ) ≡ (φ ∧ ψ) ∨ (φ ∧ χ) |
+|Distributiviteit | φ ∨ (ψ ∧ χ) ≡ (φ ∨ ψ) ∧ (φ ∨ χ) |
+|Contrapositie | (φ → ψ) ≡ (¬ψ → ¬φ) |
+|Implicatie als disjunctie | (φ → ψ) ≡ (¬φ ∨ ψ) |
+|Equivalentie als twee implicaties | (φ ↔ ψ) ≡ (φ → ψ) ∧ (ψ → φ) |
+|Associativiteit | φ ∧ (ψ ∧ χ) ≡ (φ ∧ ψ) ∧ χ |
+|Associativiteit | φ ∨ (ψ ∨ χ) ≡ (φ ∨ ψ) ∨ χ |
 
 > [!tip] Ezelsbruggetjes
 > - **De Morgan:** de ¬ schuift naar binnen, en daarbij wordt ∧ een ∨ (en omgekeerd).
@@ -244,10 +244,10 @@ Samen met φ ∧ ¬φ ≡ 0 en φ ∨ ¬φ ≡ 1 zijn dit handige vereenvoudigin
 
 | φ | ψ | φ ∧ ψ | ¬(φ ∧ ψ) | ¬φ | ¬ψ | ¬φ ∨ ¬ψ |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 1 | 0 | 0 | 0 | 0 |
-| 1 | 0 | 0 | 1 | 0 | 1 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+|1 |1 |1 |0 |0 |0 |0 |
+|1 |0 |0 |1 |0 |1 |1 |
+|0 |1 |0 |1 |1 |0 |1 |
+|0 |0 |0 |1 |1 |1 |1 |
 
 De kolommen ¬(φ ∧ ψ) en ¬φ ∨ ¬ψ zijn identiek, dus ze zijn equivalent. De andere equivalenties bewijs je op dezelfde manier (met 3 letters: 8 rijen).
 
@@ -289,10 +289,10 @@ NOR ("noch … noch …") is enkel waar als beide delen vals zijn: φ NOR ψ ≡
 
 | φ | ψ | φ NOR ψ |
 | --- | --- | --- |
-| 1 | 1 | 0 |
-| 1 | 0 | 0 |
-| 0 | 1 | 0 |
-| 0 | 0 | 1 |
+|1 |1 |0 |
+|1 |0 |0 |
+|0 |1 |0 |
+|0 |0 |1 |
 
 {NOR} alleen is al functioneel volledig (in de les zonder bewijs). Waarom dat klopt, als extra: je kunt ¬ en ∨ allebei met NOR maken, en {¬, ∨} is volledig.
 
@@ -308,14 +308,14 @@ NOR ("noch … noch …") is enkel waar als beide delen vals zijn: φ NOR ψ ≡
 
 Kort gezegd: een "of" van "en"-blokken, en een ¬ staat enkel direct voor een letter.
 
-| Formule | DNV? | Waarom |
+|Formule |DNV? |Waarom |
 | --- | --- | --- |
-| (p ∧ ¬q) ∨ (¬a ∧ b) | ja | twee en-blokken, verbonden met ∨ |
-| a | ja | één blok met één letter |
-| a ∧ ¬b ∧ c | ja | één en-blok |
-| a ∨ ¬b ∨ c | ja | drie blokken van elk één letter |
-| ¬(a ∧ b) | nee | de ¬ staat voor een samengestelde formule |
-| a ∨ (b ∧ (c ∨ d)) | nee | binnen een en-blok zit nog een ∨ |
+| (p ∧ ¬q) ∨ (¬a ∧ b) |ja |twee en-blokken, verbonden met ∨ |
+|a |ja | één blok met één letter |
+|a ∧ ¬b ∧ c |ja | één en-blok |
+|a ∨ ¬b ∨ c |ja |drie blokken van elk één letter |
+| ¬(a ∧ b) |nee |de ¬ staat voor een samengestelde formule |
+|a ∨ (b ∧ (c ∨ d)) |nee |binnen een en-blok zit nog een ∨ |
 
 > [!success] Stelling (zonder bewijs)
 > Voor elke formule φ bestaat er een formule φ* in DNV zodat φ en φ* logisch equivalent zijn.
@@ -331,20 +331,20 @@ Stappenplan:
 
 **a) ((a ∧ b) → c)**
 
-| Formule | Regel |
+|Formule |Regel |
 | --- | --- |
-| (a ∧ b) → c | start |
-| ¬(a ∧ b) ∨ c | implicatie als disjunctie |
-| (¬a ∨ ¬b) ∨ c | De Morgan: klaar, drie blokken van één letter |
+| (a ∧ b) → c |start |
+| ¬(a ∧ b) ∨ c |implicatie als disjunctie |
+| (¬a ∨ ¬b) ∨ c |De Morgan: klaar, drie blokken van één letter |
 
 **b) (p ↔ q)**
 
-| Formule | Regel |
+|Formule |Regel |
 | --- | --- |
-| p ↔ q | start |
-| (p → q) ∧ (q → p) | equivalentie als twee implicaties |
-| (¬p ∨ q) ∧ (¬q ∨ p) | implicatie als disjunctie |
-| (¬p ∧ ¬q) ∨ (¬p ∧ p) ∨ (q ∧ ¬q) ∨ (q ∧ p) | distributiviteit: elk lid met elk lid, zoals (a + b)(c + d) |
+|p ↔ q |start |
+| (p → q) ∧ (q → p) |equivalentie als twee implicaties |
+| (¬p ∨ q) ∧ (¬q ∨ p) |implicatie als disjunctie |
+| (¬p ∧ ¬q) ∨ (¬p ∧ p) ∨ (q ∧ ¬q) ∨ (q ∧ p) |distributiviteit: elk lid met elk lid, zoals (a + b)(c + d) |
 | (¬p ∧ ¬q) ∨ 0 ∨ 0 ∨ (q ∧ p) | φ ∧ ¬φ ≡ 0 |
 | (¬p ∧ ¬q) ∨ (q ∧ p) | φ ∨ 0 ≡ φ |
 
@@ -364,11 +364,11 @@ Deze methode werkt voor elke tabel. Ze toont dus meteen waarom {¬, ∧, ∨} fu
 
 De logische connectieven betekenen niet altijd precies wat "en", "of" en "als" in gewone taal betekenen.
 
-| Woord | Natuurlijke taal | Propositielogica |
+|Woord |Natuurlijke taal |Propositielogica |
 | --- | --- | --- |
-| en | De volgorde telt: "Ze kwam binnen en deed het licht uit" is iets anders dan "Ze deed het licht uit en kwam binnen". | De volgorde telt niet: p ∧ q ≡ q ∧ p. |
-| of | Vaak exclusief: "een racefiets of een computer" betekent één van de twee. | Inclusief: p ∨ q is ook waar als beide waar zijn. |
-| als … dan | Suggereert vaak oorzaak en gevolg. | Kijkt enkel naar waarheidswaarden; 0 → … is altijd waar. |
+|en |De volgorde telt: "Ze kwam binnen en deed het licht uit" is iets anders dan "Ze deed het licht uit en kwam binnen". |De volgorde telt niet: p ∧ q ≡ q ∧ p. |
+|of |Vaak exclusief: "een racefiets of een computer" betekent één van de twee. |Inclusief: p ∨ q is ook waar als beide waar zijn. |
+|als … dan |Suggereert vaak oorzaak en gevolg. |Kijkt enkel naar waarheidswaarden; 0 → … is altijd waar. |
 
 Het exclusieve "of" kun je wel uitdrukken: (p ∨ q) ∧ ¬(p ∧ q).
 
@@ -408,11 +408,11 @@ In symbolen: z → ¬k, k ⊨ ¬z.
 
 Zoek de rijen waarin alle aannames 1 zijn, en controleer of de conclusie daar ook 1 is. Rijen waarin een aanname 0 is, doen er niet toe.
 
-| Gevolgtrekking | Modellen van de aannames | Conclusie daar waar? | Oordeel |
+|Gevolgtrekking |Modellen van de aannames |Conclusie daar waar? |Oordeel |
 | --- | --- | --- | --- |
-| p, p → q ⊨ q | V₁: p = 1, q = 1 | ja | geldig |
-| ¬q ∨ ¬p, p → q ⊨ ¬p | V₃: p = 0, q = 1 en V₄: p = 0, q = 0 | ja, in beide is ¬p = 1 | geldig |
-| p, ¬p ⊨ q | geen enkel model | er valt niets te controleren | geldig |
+|p, p → q ⊨ q |V₁: p = 1, q = 1 |ja |geldig |
+| ¬q ∨ ¬p, p → q ⊨ ¬p |V₃: p = 0, q = 1 en V₄: p = 0, q = 0 |ja, in beide is ¬p = 1 |geldig |
+|p, ¬p ⊨ q |geen enkel model |er valt niets te controleren |geldig |
 
 Het derde voorbeeld verrast vaak. "Elk model van {p, ¬p} is een model van q" is waar, omdat er geen modellen zijn. Uit een tegenspraak volgt dus alles.
 
@@ -434,12 +434,12 @@ p ∨ q, ¬q ∧ r ⊨ p ∧ r is een geldige gevolgtrekking. Toch maakt de waar
 
 ### Bekende geldige gevolgen
 
-| Naam | Geldig gevolg | Waarom |
+|Naam |Geldig gevolg |Waarom |
 | --- | --- | --- |
-| Uit tegenspraak volgt alles | φ, ¬φ ⊨ ψ voor elke ψ | {φ, ¬φ} heeft geen modellen. |
-| Contrapositie | φ → ψ ⊨ ¬ψ → ¬φ | Beide formules zijn enkel vals bij φ = 1, ψ = 0. |
-| Hypothetisch syllogisme | φ → ψ, ψ → χ ⊨ φ → χ | Is φ waar, dan ook ψ, en dus ook χ. |
-| Disjunctief syllogisme | φ ∨ ψ, ¬φ ⊨ ψ | φ is vals, dus ψ moet de ∨ waar maken. |
+|Uit tegenspraak volgt alles | φ, ¬φ ⊨ ψ voor elke ψ | {φ, ¬φ} heeft geen modellen. |
+|Contrapositie | φ → ψ ⊨ ¬ψ → ¬φ |Beide formules zijn enkel vals bij φ = 1, ψ = 0. |
+|Hypothetisch syllogisme | φ → ψ, ψ → χ ⊨ φ → χ |Is φ waar, dan ook ψ, en dus ook χ. |
+|Disjunctief syllogisme | φ ∨ ψ, ¬φ ⊨ ψ | φ is vals, dus ψ moet de ∨ waar maken. |
 
 De volledige bewijzen met een tableau staan in sectie 9.
 
@@ -473,7 +473,7 @@ Een reductieregel vervangt een sequent door één of twee eenvoudigere sequenten
 > [!tip] Zo hoef je de regels niet van buiten te leren
 > Links betekent *waar maken*, rechts betekent *vals maken*. Vraag je per connectief af wanneer de formule waar of vals is. Zijn er twee mogelijkheden, dan vertak je.
 
-| Regel | Sequent | Tak 1 | Tak 2 | Waarom |
+|Regel |Sequent |Tak 1 |Tak 2 |Waarom |
 | --- | --- | --- | --- | --- |
 | ¬L | Φ, ¬α ∘ Ψ | Φ ∘ α, Ψ | – | ¬α waar betekent α vals |
 | ¬R | Φ ∘ ¬α, Ψ | Φ, α ∘ Ψ | – | ¬α vals betekent α waar |
@@ -503,9 +503,9 @@ Vertakkende regels: ∧R, ∨L, →L, ↔L en ↔R. Tip: pas eerst de niet-verta
 
 ```mermaid
 graph TD
-    A["p ∨ q, ¬q ∘ p"] -->|¬L| B["p ∨ q ∘ p, q"]
-    B -->|∨L| C["p ∘ p, q<br/>= gesloten (p)"]
-    B -->|∨L| D["q ∘ p, q<br/>= gesloten (q)"]
+    A["p ∨ q, ¬q ∘ p"] -->|¬L|B["p ∨ q ∘ p, q"]
+    B -->|∨L|C["p ∘ p, q<br/>= gesloten (p)"]
+    B -->|∨L|D["q ∘ p, q<br/>= gesloten (q)"]
     classDef dicht fill:#e3f4e1,stroke:#1a8f2e,stroke-width:2px;
     class C,D dicht;
 ```
@@ -522,13 +522,13 @@ Het eerste voorbeeld uit de les sluit volledig (geldig); het tweede blijft open 
 
 ```mermaid
 graph TD
-    N0["p ∨ q, p → r, q → s ∘ r ∨ s"] -->|∨R| N1["p ∨ q, p → r, q → s ∘ r, s"]
-    N1 -->|→L| N2["r, p ∨ q, q → s ∘ r, s<br/>= gesloten (r)"]
-    N1 -->|→L| N3["p ∨ q, q → s ∘ r, s, p"]
-    N3 -->|∨L| N4["p, q → s ∘ r, s, p<br/>= gesloten (p)"]
-    N3 -->|∨L| N5["q, q → s ∘ r, s, p"]
-    N5 -->|→L| N6["s, q ∘ r, s, p<br/>= gesloten (s)"]
-    N5 -->|→L| N7["q ∘ r, s, p, q<br/>= gesloten (q)"]
+    N0["p ∨ q, p → r, q → s ∘ r ∨ s"] -->|∨R|N1["p ∨ q, p → r, q → s ∘ r, s"]
+    N1 -->|→L|N2["r, p ∨ q, q → s ∘ r, s<br/>= gesloten (r)"]
+    N1 -->|→L|N3["p ∨ q, q → s ∘ r, s, p"]
+    N3 -->|∨L|N4["p, q → s ∘ r, s, p<br/>= gesloten (p)"]
+    N3 -->|∨L|N5["q, q → s ∘ r, s, p"]
+    N5 -->|→L|N6["s, q ∘ r, s, p<br/>= gesloten (s)"]
+    N5 -->|→L|N7["q ∘ r, s, p, q<br/>= gesloten (q)"]
     classDef dicht fill:#e3f4e1,stroke:#1a8f2e,stroke-width:2px;
     class N2,N4,N6,N7 dicht;
 ```
@@ -548,15 +548,15 @@ Ook nu sluiten alle takken: hetzelfde oordeel, een andere boom.
 
 ```mermaid
 graph TD
-    M0["p → (q → r) ∘ (p → q) → r"] -->|→R| M1["p → (q → r), p → q ∘ r"]
-    M1 -->|→L| M2["q → r, p → q ∘ r"]
-    M1 -->|→L| M3["p → q ∘ p, r"]
-    M2 -->|→L| M4["r, p → q ∘ r<br/>= gesloten (r)"]
-    M2 -->|→L| M5["p → q ∘ q, r"]
-    M5 -->|→L| M7["q ∘ q, r<br/>= gesloten (q)"]
-    M5 -->|→L| M8["∘ p, q, r<br/>open: p = q = r = 0"]
-    M3 -->|→L| M6a["q ∘ p, r<br/>open: q = 1, p = r = 0"]
-    M3 -->|→L| M6b["∘ p, r<br/>open: p = r = 0, q vrij"]
+    M0["p → (q → r) ∘ (p → q) → r"] -->|→R|M1["p → (q → r), p → q ∘ r"]
+    M1 -->|→L|M2["q → r, p → q ∘ r"]
+    M1 -->|→L|M3["p → q ∘ p, r"]
+    M2 -->|→L|M4["r, p → q ∘ r<br/>= gesloten (r)"]
+    M2 -->|→L|M5["p → q ∘ q, r"]
+    M5 -->|→L|M7["q ∘ q, r<br/>= gesloten (q)"]
+    M5 -->|→L|M8["∘ p, q, r<br/>open: p = q = r = 0"]
+    M3 -->|→L|M6a["q ∘ p, r<br/>open: q = 1, p = r = 0"]
+    M3 -->|→L|M6b["∘ p, r<br/>open: p = r = 0, q vrij"]
     classDef dicht fill:#e3f4e1,stroke:#1a8f2e,stroke-width:2px;
     classDef open fill:#fbe4e4,stroke:#c62828,stroke-width:2px;
     class M4,M7 dicht;
@@ -565,11 +565,11 @@ graph TD
 
 Elke open tak levert een tegenvoorbeeld:
 
-| Open tak | Tegenvoorbeeld |
+|Open tak |Tegenvoorbeeld |
 | --- | --- |
-| ∘ p, q, r | V(p) = V(q) = V(r) = 0 |
-| q ∘ p, r | V(q) = 1, V(p) = V(r) = 0 |
-| ∘ p, r | V(p) = V(r) = 0, q vrij te kiezen: omvat de twee vorige |
+| ∘ p, q, r |V(p) = V(q) = V(r) = 0 |
+|q ∘ p, r |V(q) = 1, V(p) = V(r) = 0 |
+| ∘ p, r |V(p) = V(r) = 0, q vrij te kiezen: omvat de twee vorige |
 
 Controle van het eerste: p → (q → r) = 0 → … = 1, maar (p → q) → r = (0 → 0) → 0 = 1 → 0 = 0. Besluit: p → (q → r) ⊭ (p → q) → r. Een tableau vindt bovendien alle tegenvoorbeelden (bewijs later in de cursus).
 
@@ -695,13 +695,13 @@ Elke vraag uit deze twee hoofdstukken komt neer op: zoek een tegenvoorbeeld van 
 
 ### Welk tableau voor welke vraag?
 
-| Vraag | Sequent | Gesloten betekent | Open betekent |
+|Vraag |Sequent |Gesloten betekent |Open betekent |
 | --- | --- | --- | --- |
-| Is Σ ⊨ ψ? | Σ ∘ ψ | geldig gevolg | ongeldig; de open tak is een tegenvoorbeeld |
-| Is φ een tautologie? | ∘ φ | tautologie | geen tautologie; de open tak maakt φ vals |
-| Is Σ consistent? | Σ ∘ | inconsistent | consistent; de open tak is een model |
-| Is φ een contradictie? | φ ∘ | contradictie | geen contradictie; de open tak maakt φ waar |
-| Is φ ≡ ψ? | ∘ φ ↔ ψ | equivalent | niet equivalent |
+|Is Σ ⊨ ψ? | Σ ∘ ψ |geldig gevolg |ongeldig; de open tak is een tegenvoorbeeld |
+|Is φ een tautologie? | ∘ φ |tautologie |geen tautologie; de open tak maakt φ vals |
+|Is Σ consistent? | Σ ∘ |inconsistent |consistent; de open tak is een model |
+|Is φ een contradictie? | φ ∘ |contradictie |geen contradictie; de open tak maakt φ waar |
+|Is φ ≡ ψ? | ∘ φ ↔ ψ |equivalent |niet equivalent |
 
 De rij voor contradicties staat niet op de slides, maar volgt direct uit de definities: φ is een contradictie desda {φ} inconsistent is.
 

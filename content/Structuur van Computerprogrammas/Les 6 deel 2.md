@@ -4,12 +4,12 @@ vak: Structuur van Computerprogramma's
 les: 6
 datum: 2026-10-08
 tags:
-  - structuur-van-computerprogrammas
-  - hoorcollege
-  - scheme
-  - recursie
-  - iteratie
-  - procedures-vs-processen
+ - structuur-van-computerprogrammas
+ - hoorcollege
+ - scheme
+ - recursie
+ - iteratie
+ - procedures-vs-processen
 ---
 
 ## 1. Directe vs. indirecte recursie
@@ -21,7 +21,7 @@ tags:
 
 - **Directe recursie:** een procedure roept **zichzelf** rechtstreeks op.
 - **Indirecte recursie:** een procedure roept een **andere procedure** op, die uiteindelijk de eerste weer oproept.
-  - Op het schema: `procedure 1` → `procedure 2` → `procedure 3` → terug naar `procedure 1`. Er zit dus een **cyclus** in de oproepen.
+ - Op het schema: `procedure 1` → `procedure 2` → `procedure 3` → terug naar `procedure 1`. Er zit dus een **cyclus** in de oproepen.
 - Het speciale geval met **twee** procedures die elkaar oproepen heet **mutuele recursie** (*wederzijdse recursie*).
 
 ### Voorbeeld: `my-odd?` en `my-even?`
@@ -50,7 +50,7 @@ Voorbeeld van de uitvoering van `(my-even? 3)`:
 → (my-odd? 2)
 → (my-even? 1)
 → (my-odd? 0)
-→ #f          ; 3 is niet even
+→ #f ; 3 is niet even
 ```
 
 - Beide recursieve oproepen staan in **staartpositie**, dus dit genereert een **iteratief proces** (ondanks de indirecte recursie).
@@ -64,10 +64,10 @@ Voorbeeld van de uitvoering van `(my-even? 3)`:
 
 Het schema bestaat uit **twee niveaus**:
 
-| Niveau                              | Wat wordt er ingedeeld?                    |
+|Niveau |Wat wordt er ingedeeld? |
 | ----------------------------------- | ------------------------------------------ |
-| **Classificatie van soorten programmatekst** | de **procedure** (de code zelf, syntactisch) |
-| **Classificatie van wat er gebeurt** | het **proces** (de uitvoering in de computer) |
+| **Classificatie van soorten programmatekst** |de **procedure** (de code zelf, syntactisch) |
+| **Classificatie van wat er gebeurt** |het **proces** (de uitvoering in de computer) |
 
 ### Soorten programmatekst (procedures)
 
@@ -79,11 +79,11 @@ Een Scheme-procedure is van één van deze types:
 
 ### Wat er gebeurt (processen)
 
-| Procedure                | Gegenereerd proces                                                                                      |
+|Procedure |Gegenereerd proces |
 | ------------------------ | ------------------------------------------------------------------------------------------------------- |
-| Simpele procedure        | **Genereert niet echt een proces**, tenzij ze **indirecte recursie/iteratie** bevat (via andere procedures) |
-| Recursieve procedure     | een **recursief proces** (*constructieve* of *boomrecursie*) **of** een **iteratief proces** (*staartrecursie*) |
-| Iteratieve procedure (`do`) | altijd een **iteratief proces** (iteratie)                                                           |
+|Simpele procedure | **Genereert niet echt een proces**, tenzij ze **indirecte recursie/iteratie** bevat (via andere procedures) |
+|Recursieve procedure |een **recursief proces** (*constructieve* of *boomrecursie*) **of** een **iteratief proces** (*staartrecursie*) |
+|Iteratieve procedure (`do`) |altijd een **iteratief proces** (iteratie) |
 
 > [!important] Samengevat
 > - Een **recursieve procedure** kan **twee soorten processen** genereren: recursief of iteratief → afhankelijk van de **staartpositie**.

@@ -4,11 +4,11 @@ vak: "Structuur van Computerprogramma's"
 les: 14.5
 datum: 2026-11-19
 tags:
-  - structuur-van-computerprogrammas
-  - scheme
-  - OOP
-  - closures
-  - apply
+ - structuur-van-computerprogrammas
+ - scheme
+ - OOP
+ - closures
+ - apply
 ---
 
 > [!tip] Studietip
@@ -18,7 +18,7 @@ tags:
 
 - **`(apply proc lijst-met-argumenten)`**: Meta-procedure (ariteit 2) die `proc` oproept met de elementen uit de lijst als losse argumenten. Handig wanneer je op voorhand niet weet hoeveel argumenten er zullen zijn *(de lengte van de lijst moet uiteraard passen bij wat `proc` verwacht)*.
 - **Procedures met variabele ariteit (*rest-parameters*):**
-  ```scheme
+ ```scheme
   ; Minstens 3 verplichte argumenten; alle extra argumenten komen in lijst 'rest'
   (define (test a b c . rest)
     rest)
@@ -30,7 +30,7 @@ tags:
   ; Equivalent met lambda (zonder haakjes rond 'all'):
   (define maak-lijst-lambda
     (lambda all all))
-  ```
+ ```
 
 ## 2. Hoofdstuk 10: Objectgericht Programmeren (OOP) in Scheme
 

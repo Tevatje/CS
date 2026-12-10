@@ -156,9 +156,22 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      title: "✨ Interactieve Apps"
+      title: "Interactieve Apps"
       rootFolder: Interactieve Apps
       folderDefaultState: open
+    layout:
+      position: left
+      priority: 40
+      display: desktop-only
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      title: "Blog"
+      rootFolder: Blog
+      folderDefaultState: open
+      sort:
+        - { by: date, direction: desc }
+        - title
     layout:
       position: left
       priority: 45
@@ -166,7 +179,7 @@ plugins:
   - source: "@quartz-community/explorer"
     enabled: true
     options:
-      title: "📚 Vakken & Notities"
+      title: "Vakken & Notities"
     layout:
       position: left
       priority: 50

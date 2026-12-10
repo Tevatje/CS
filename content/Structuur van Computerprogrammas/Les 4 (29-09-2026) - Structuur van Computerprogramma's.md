@@ -4,29 +4,29 @@ vak: Structuur van Computerprogramma's
 les: 4
 datum: 2026-09-29
 tags:
-  - structuur-van-computerprogrammas
-  - hoorcollege
-  - scheme
-  - racket
-  - datatypes
-  - libraries
-  - afbeeldingen
+ - structuur-van-computerprogrammas
+ - hoorcollege
+ - scheme
+ - racket
+ - datatypes
+ - libraries
+ - afbeeldingen
 ---
 
 ## 1. Herhaling vorige lessen
 
 - **Samengestelde uitdrukkingen**: Dit zijn combinaties van andere uitdrukkingen. In Scheme gebruiken we haakjes `()` om een uitdrukking te vormen.
 - **Special Forms**: We hebben tot nu toe 3 *special forms* gezien:
-  - `define`
-  - `cond`
-  - `if`
+ - `define`
+ - `cond`
+ - `if`
 - **Procedures definiëren en oproepen**:
-  - Er zijn 2 soorten `define`. Een procedure definieer je als volgt:
+ - Er zijn 2 soorten `define`. Een procedure definieer je als volgt:
     ```scheme
     (define (naam parameters)
       (body))
     ```
-  - **Levenscyclus van een procedure**:
+ - **Levenscyclus van een procedure**:
     1. **Schrijven** (coderen)
     2. **Opslaan** (in het geheugen plaatsen)
     3. **Oproepen** (uitvoeren)
@@ -47,9 +47,9 @@ tags:
 Bibliotheken bevatten vooraf geschreven code die bepaalde zaken sterk vergemakkelijkt.
 - Je voegt een bibliotheek toe met behulp van de `require` procedure.
 - **Voorbeeld**:
-  ```scheme
+ ```scheme
   (require 2htdp/image)
-  ```
+ ```
 
 > [!important] Lees de Documentatie!
 > Het is cruciaal om de documentatie te lezen. Dit helpt je om precies te weten hoe je een bepaalde library en de procedures daarin correct moet gebruiken.

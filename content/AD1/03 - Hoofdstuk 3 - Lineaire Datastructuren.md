@@ -3,18 +3,18 @@ title: "Hoofdstuk 3: Lineaire Datastructuren"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 hoofdstuk: 3
 tags:
-  - AD1
-  - H3
-  - positionele-lijsten
-  - binary-search
-  - ringen
-  - gelinkte-lijsten
+ - AD1
+ - H3
+ - positionele-lijsten
+ - binary-search
+ - ringen
+ - gelinkte-lijsten
 aliases:
-  - Hoofdstuk 3
-  - Lineaire Datastructuren
+ - Hoofdstuk 3
+ - Lineaire Datastructuren
 ---
 
-Vorige: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[00 - Voorblad & Studiestrategie|Voorblad]] | Volgende: [[04 - Hoofdstuk 4 - Lineaire ADTs]]
+Vorige: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[04 - Hoofdstuk 4 - Lineaire ADTs]]
 
 ---
 
@@ -27,13 +27,13 @@ Vorige: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[00 - Voorblad & 
 
 ### Problemen met Naakte Vectoren en Lijsten
 - **Naakte vectoren**:
-  1. Capaciteit moet op voorhand gekend zijn $\implies$ verspilling of tekort.
-  2. Er is een losse variabele nodig voor de gevulde grootte (`size`) $\implies$ vervuiling van de omgeving.
-  3. Geen genericiteit ingebouwd.
+ 1. Capaciteit moet op voorhand gekend zijn $\implies$ verspilling of tekort.
+ 2. Er is een losse variabele nodig voor de gevulde grootte (`size`) $\implies$ vervuiling van de omgeving.
+ 3. Geen genericiteit ingebouwd.
 - **Naakte lijsten (`cons`-ketens)**:
-  1. Efficiënt aanvoegen (`cons`) kan enkel vooraan; elders aanpassen is traag.
-  2. **Call-by-value probleem**: `(define (add-to-first! l e) (set! l (cons e l)))` werkt *niet* op de aanroeper zijn variabele!
-  3. Niet generisch (`member`, `memv`, `memq` gebruiken vastgelegde gelijkheid).
+ 1. Efficiënt aanvoegen (`cons`) kan enkel vooraan; elders aanpassen is traag.
+ 2. **Call-by-value probleem**: `(define (add-to-first! l e) (set! l (cons e l)))` werkt *niet* op de aanroeper zijn variabele!
+ 3. Niet generisch (`member`, `memv`, `memq` gebruiken vastgelegde gelijkheid).
 
 ### Oplossing: Headed Lists & Headed Vectors
 Een **header** (meestal een record) zit als vaste doos vóór de eigenlijke lijst of vector en heeft **3 doelen**:
@@ -56,26 +56,26 @@ Hier is `V` het type van de waarden (gekozen door gebruiker) en `P` het type van
 
 ### Architectuur: Representatie-onafhankelijk vs. Representatie-specifiek
 - **Representatie-onafhankelijk**: `from-scheme-list`, `map`, `for-each`, `find` (allen $O(n)$), plus `add-after!`, `add-before!`, `delete!`.
-  - Deze delegueren naar de interne operaties `attach-first!`, `attach-middle!`, `attach-last!`, `detach-first!`, `detach-middle!`, `detach-last!`.
-  - **Belangrijk detail**: `attach-middle!` heeft **`attach-after!`-semantiek** (voegt toe *na* `pos`). Daarom doet `add-before!` bij een gegeven `pos` eerst `(previous plst pos)`!
+ - Deze delegueren naar de interne operaties `attach-first!`, `attach-middle!`, `attach-last!`, `detach-first!`, `detach-middle!`, `detach-last!`.
+ - **Belangrijk detail**: `attach-middle!` heeft **`attach-after!`-semantiek** (voegt toe *na* `pos`). Daarom doet `add-before!` bij een gegeven `pos` eerst `(previous plst pos)`!
 
 ### De 4 Implementaties Vergeleken
 
 1. **Vectorieel**: Header met `(storage, size, equality)`. Positie $P$ = index `0 .. size-1`.
-   - Gebruikt `storage-move-right` (**van rechts naar links** kopiëren om overschrijven te voorkomen!) en `storage-move-left` (**van links naar rechts** kopiëren!).
-   - *Voordeel*: alles qua navigatie, `length`, `last`, `peek`, `update!` is $O(1)$.
-   - *Nadeel*: `add-before!`, `add-after!` (behalve achteraan) en `delete!` (behalve achteraan) zijn $O(n)$; vaste capaciteit. Geheugen: $\Theta(n)$ cellen.
+ - Gebruikt `storage-move-right` (**van rechts naar links** kopiëren om overschrijven te voorkomen!) en `storage-move-left` (**van links naar rechts** kopiëren!).
+ - *Voordeel*: alles qua navigatie, `length`, `last`, `peek`, `update!` is $O(1)$.
+ - *Nadeel*: `add-before!`, `add-after!` (behalve achteraan) en `delete!` (behalve achteraan) zijn $O(n)$; vaste capaciteit. Geheugen: $\Theta(n)$ cellen.
 2. **Enkelgelinkt**: Header met `(head, equality)`. Node = `cons`-cel `(val . next)`. Positie $P$ = `pair`.
-   - Gebruikt **`iter-from-head-until`** (*chasing pointers* met `prev` en `next`) in $O(n)$ om de voorganger of het einde te vinden.
-   - *Nadeel*: `length`, `last`, `previous`, `delete!`, `add-before!` zijn $O(n)$. Enkel `add-after!` is $O(1)$ (want `attach-last!` is... wacht: `attach-last!` gebruikt `iter-from-head-until`, dus op de slides staat `add-after!` als $O(n)$ of $*$ als zonder positie; met positie is `attach-middle!` $O(1)$, maar omdat `add-after!` zonder positie `attach-last!` aanroept is de worst-case van `add-after!` zonder positie $O(n)$!). Geheugen: $\Theta(2n)$ cellen.
+ - Gebruikt **`iter-from-head-until`** (*chasing pointers* met `prev` en `next`) in $O(n)$ om de voorganger of het einde te vinden.
+ - *Nadeel*: `length`, `last`, `previous`, `delete!`, `add-before!` zijn $O(n)$. Enkel `add-after!` is $O(1)$ (want `attach-last!` is... wacht: `attach-last!` gebruikt `iter-from-head-until`, dus op de slides staat `add-after!` als $O(n)$ of $*$ als zonder positie; met positie is `attach-middle!` $O(1)$, maar omdat `add-after!` zonder positie `attach-last!` aanroept is de worst-case van `add-after!` zonder positie $O(n)$!). Geheugen: $\Theta(2n)$ cellen.
 3. **Dubbelgelinkt**: Header met `(head, equality)`. Node = record `(val, prev, next)`.
-   - `previous`, `delete!`, `add-before!` worden **$O(1)$** dankzij `list-node-prev`.
-   - *Nadeel*: `length`, `last` en toevoegen op het einde (`attach-last!`) blijven **$O(n)$**. Geheugen: $\Theta(3n)$ cellen.
+ - `previous`, `delete!`, `add-before!` worden **$O(1)$** dankzij `list-node-prev`.
+ - *Nadeel*: `length`, `last` en toevoegen op het einde (`attach-last!`) blijven **$O(n)$**. Geheugen: $\Theta(3n)$ cellen.
 4. **Verbeterd Dubbelgelinkt (Augmented Double Linked)**: Header krijgt **extra velden `tail` en `size`**: `(head, tail, size, equality)`.
-   - `length`, `last` en `attach-last!` worden **$O(1)$**! Vergeet bij álle `attach`/`detach`-operaties nooit `head`, `tail` én `size` bij te werken!
-   - **Alles behalve `find` (en `map`/`for-each`/`from-scheme-list`) is $O(1)$!**
+ - `length`, `last` en `attach-last!` worden **$O(1)$**! Vergeet bij álle `attach`/`detach`-operaties nooit `head`, `tail` én `size` bij te werken!
+ - **Alles behalve `find` (en `map`/`for-each`/`from-scheme-list`) is $O(1)$!**
 
-| Operatie | Vectorieel | Enkelgelinkt | Dubbelgelinkt | Verbeterd Dubbelgelinkt |
+|Operatie |Vectorieel |Enkelgelinkt |Dubbelgelinkt |Verbeterd Dubbelgelinkt |
 | :--- | :---: | :---: | :---: | :---: |
 | `length` | $O(1)$ | $O(n)$ | $O(n)$ | **$O(1)$** |
 | `first` | $O(1)$ | $O(1)$ | $O(1)$ | **$O(1)$** |
@@ -126,10 +126,10 @@ Gebruikt een **Verdeel-en-Heers** strategie op een gesorteerde lijst in een vect
 - Bereken `mid = (quotient (+ left right 1) 2)`.
 - Is `vect[mid] == key` $\to$ gevonden! Is `vect[mid] << key` $\to$ zoek rechts `[mid+1, right]`. Anders $\to$ zoek links `[left, mid-1]`.
 - **Twee strenge voorwaarden**:
-  1. De data moet **gesorteerd** zijn volgens `<<?`.
-  2. Er moet **$O(1)$ random-access indexering** zijn (dus **vector**, *géén* gelinkte lijst!).
+ 1. De data moet **gesorteerd** zijn volgens `<<?`.
+ 2. Er moet **$O(1)$ random-access indexering** zijn (dus **vector**, *géén* gelinkte lijst!).
 - **Performantie**: In elke stap halveert de zoekruimte: $\frac{n}{2^k} = 1 \implies k = \log_2 n$.
-  - Worst-case: **$O(\log_2 n)$**.
+ - Worst-case: **$O(\log_2 n)$**.
 
 ---
 
@@ -138,11 +138,11 @@ Gebruikt een **Verdeel-en-Heers** strategie op een gesorteerde lijst in een vect
 Een **ring** is een circulaire lineaire structuur zonder begin of einde, met een `current`-wijzer (toepassingen: *round-robin task scheduling* in OS, *cycle through windows*).
 - **ADT `ring`**: `new`, `from-scheme-list`, `ring?`, `add-after!`, `add-before!`, `shift-forward!`, `shift-backward!`, `delete!`, `update!`, `peek`, `length`.
 - **Enkelgelinkte circulaire representatie**: Header heeft enkel `(c current current!)`. De laatste node wijst terug naar het eerste element (`(ring-node-next! node node)` bij 1 element).
-  - `shift-forward!`, `peek`, `update!`, `add-after!`: **$O(1)$**.
-  - `shift-backward!`, `delete!`, `add-before!`: **$O(n)$** (wegens `iter-to-previous` rond de hele ring!).
-  - `length`: **$\Theta(n)$**.
-  - *Verbetering*: Dubbelgelinkte ring + `size` in header maakt alles **$O(1)$**.
+ - `shift-forward!`, `peek`, `update!`, `add-after!`: **$O(1)$**.
+ - `shift-backward!`, `delete!`, `add-before!`: **$O(n)$** (wegens `iter-to-previous` rond de hele ring!).
+ - `length`: **$\Theta(n)$**.
+ - *Verbetering*: Dubbelgelinkte ring + `size` in header maakt alles **$O(1)$**.
 
 ---
 
-[[02 - Hoofdstuk 2 - Strings en Patroonherkenning|⬅️ Hoofdstuk 2]] | [[04 - Hoofdstuk 4 - Lineaire ADTs|Hoofdstuk 4 ➡️]]
+[[02 - Hoofdstuk 2 - Strings en Patroonherkenning|← Hoofdstuk 2]] | [[04 - Hoofdstuk 4 - Lineaire ADTs|Hoofdstuk 4 →]]

@@ -1,17 +1,17 @@
 ---
-title: "🗣️ Building Blocks of Language: Full Summary (EN)"
+title: "Building Blocks of Language: Full Summary (EN)"
 vak: Bouwstenen van de taal
 type: summary
 language: English
 tags:
-  - unief
-  - bouwstenen-van-de-taal
-  - summary
-  - english
-  - taalkunde
-  - fonetiek
-  - fonologie
-  - ai
+ - unief
+ - bouwstenen-van-de-taal
+ - summary
+ - english
+ - taalkunde
+ - fonetiek
+ - fonologie
+ - ai
 sources:
 ---
 
@@ -28,15 +28,15 @@ sources:
 
 ## 1. Practical information
 
-| Item | Details |
+|Item |Details |
 | --- | --- |
-| Course | *Building Blocks of Language*: introductory course on basic concepts (OZM Taalkunde, VUB) |
-| Lecturers | **Dr. Eline Lismont** (sociolinguistics, historical perspective), **Dr. Verheyen** (AI in language, part of the exam material), **Dr. Declerck** (exam questions and results), **Prof. Dr. Stefanie Keulen** (phonetics and phonology) |
-| Rhythm | The Friday lesson builds on the Monday lesson |
-| Materials | No textbook: everything on **Canvas** (slides + occasional mandatory background texts). Recordings on **Panopto** |
-| Mock exam | Voluntary but strongly advised. Pass it and you get **+2/20** bonus on the January exam |
-| Exam | **Multiple choice** (e.g. 14 questions with 4–5 options). Higher pass mark, but **no guessing correction** (so always fill something in) |
-| Online session | Extra questions, deadline **21/10** |
+|Course | *Building Blocks of Language*: introductory course on basic concepts (OZM Taalkunde, VUB) |
+|Lecturers | **Dr. Eline Lismont** (sociolinguistics, historical perspective), **Dr. Verheyen** (AI in language, part of the exam material), **Dr. Declerck** (exam questions and results), **Prof. Dr. Stefanie Keulen** (phonetics and phonology) |
+|Rhythm |The Friday lesson builds on the Monday lesson |
+|Materials |No textbook: everything on **Canvas** (slides + occasional mandatory background texts). Recordings on **Panopto** |
+|Mock exam |Voluntary but strongly advised. Pass it and you get **+2/20** bonus on the January exam |
+|Exam | **Multiple choice** (e.g. 14 questions with 4–5 options). Higher pass mark, but **no guessing correction** (so always fill something in) |
+|Online session |Extra questions, deadline **21/10** |
 
 - To do: add a profile picture on Canvas.
 - **Learning goals:** understand the object of linguistics; know the main theoretical schools in the history of linguistics; know and apply core concepts of **phonology and phonetics, semantics and pragmatics, morphology and syntax**; understand what language is and analyse it scientifically.
@@ -49,13 +49,13 @@ sources:
 - **Animals** communicate with signals but cannot produce an **infinite number of new messages**.
 - Human communication is more complex, creative and productive, so human language cannot be equated with animal language or mere signal transmission.
 
-| Feature of human language | Explanation |
+|Feature of human language |Explanation |
 | --- | --- |
-| **Productivity & creativity** | A limited set of elements (phonemes, morphemes, …) lets you make and understand infinitely many new utterances |
-| **Displacement** | You can talk about what is not here and now, and about hypothetical situations |
-| **Double articulation** | Small meaningless elements (sounds) combine into larger meaningful units (words) |
-| **Hierarchical structure** | Words are not just in a row but in syntactic relations |
-| **Reflexivity / metalinguistic ability** | You can think and talk about language with language. Language also has an emotive function (e.g. poetry) |
+| **Productivity & creativity** |A limited set of elements (phonemes, morphemes, …) lets you make and understand infinitely many new utterances |
+| **Displacement** |You can talk about what is not here and now, and about hypothetical situations |
+| **Double articulation** |Small meaningless elements (sounds) combine into larger meaningful units (words) |
+| **Hierarchical structure** |Words are not just in a row but in syntactic relations |
+| **Reflexivity / metalinguistic ability** |You can think and talk about language with language. Language also has an emotive function (e.g. poetry) |
 
 ### 2.2 Constructed languages
 - No natural origin and **no native speakers**.
@@ -70,11 +70,11 @@ sources:
 
 ### 2.4 Language contact and change
 
-| | Pidgin | Creole |
+| |Pidgin |Creole |
 | --- | --- | --- |
-| Origin | Colonisation and trade: simplified contact language between groups without a common language | A pidgin acquired by children as their **mother tongue** |
-| Grammar/vocabulary | Limited | Expanded into a full language |
-| Native speakers | **No** | **Yes** (e.g. **Papiamento**) |
+|Origin |Colonisation and trade: simplified contact language between groups without a common language |A pidgin acquired by children as their **mother tongue** |
+|Grammar/vocabulary |Limited |Expanded into a full language |
+|Native speakers | **No** | **Yes** (e.g. **Papiamento**) |
 
 - Languages constantly change: **Proto-Indo-European** evolved into many language families.
 
@@ -83,17 +83,17 @@ Often a **political/social** choice rather than purely linguistic:
 - Depends on identity: Flemish vs. Dutch, British vs. American English.
 - **Serbo-Croatian** was split for political reasons into Serbian, Croatian, Bosnian and Montenegrin, though they are very closely related.
 - **Counting speakers is hard:**
-  - *Methodological:* how do you delimit a language, how do you run the survey?
-  - *Political:* in Belgium, since the **1961 law**, language questions are no longer asked in the census (to avoid communitarian tensions). Speakers stay silent out of fear of discrimination (e.g. **Catalan under Franco**, later revived).
-  - *Social:* illiteracy, lack of registration, languages that are not written.
+ - *Methodological:* how do you delimit a language, how do you run the survey?
+ - *Political:* in Belgium, since the **1961 law**, language questions are no longer asked in the census (to avoid communitarian tensions). Speakers stay silent out of fear of discrimination (e.g. **Catalan under Franco**, later revived).
+ - *Social:* illiteracy, lack of registration, languages that are not written.
 
 ### 2.6 Origin of language
 
-| Type | Examples |
+|Type |Examples |
 | --- | --- |
-| **Unscientific** | Myths/religion (Tower of Babel). Pharaoh **Psammetichus** raised two babies without language |
+| **Unscientific** |Myths/religion (Tower of Babel). Pharaoh **Psammetichus** raised two babies without language |
 | **Speculative** | **Otto Jespersen (1925)**: sound imitation and emotional exclamations (*bow-wow*, *pooh-pooh* theories). Plausible stories without hard evidence |
-| **Scientific** | Bigger **brain volume** and abstract thinking; **lowered larynx** making many more sounds possible |
+| **Scientific** |Bigger **brain volume** and abstract thinking; **lowered larynx** making many more sounds possible |
 
 - **Monogenesis:** all languages descend from one proto-language. **Polygenesis:** language arose independently in several places. Both lean on archaeology, genetics and biological anthropology.
 - Open question: from which point in the evolution of communication can we speak of a full "language"?
@@ -119,15 +119,15 @@ Often a **political/social** choice rather than purely linguistic:
 
 | *Langue* | *Parole* |
 | --- | --- |
-| the **language system** | the **language use** |
-| social, collective, **homogeneous** | individual, **heterogeneous** |
+|the **language system** |the **language use** |
+|social, collective, **homogeneous** |individual, **heterogeneous** |
 | **types** (unchanging) | **tokens** (every realisation differs) |
-| the linguist's domain, de Saussure's **priority** | domain of sociologist and psychologist |
+|the linguist's domain, de Saussure's **priority** |domain of sociologist and psychologist |
 
-| Syntagmatic | Paradigmatic |
+|Syntagmatic |Paradigmatic |
 | --- | --- |
-| Relations between elements that occur **together in one whole** | Relations between elements that can **substitute** for each other |
-| e.g. agreement (congruence) of subject and verb | can they take the same position? |
+|Relations between elements that occur **together in one whole** |Relations between elements that can **substitute** for each other |
+|e.g. agreement (congruence) of subject and verb |can they take the same position? |
 
 ### 3.2 Evaluation
 - **Lasting:** langue/parole, signifié/signifiant, synchronic/diachronic; made linguistics an **autonomous science**; influenced Lévi-Strauss and Lacan.
@@ -151,20 +151,20 @@ Often a **political/social** choice rather than purely linguistic:
 - Bloomfield used **behaviorism** (Watson): only observable behavior (stimulus → response), no "mind". Consequence: **semantics** was neglected for long. He wasn't dogmatic (behaviorism was "a layer of varnish") and left us **morpheme** and **constituent**.
 - **Constituent analysis:** a sentence is split into ever smaller parts, e.g. `(((ik) (loop)) ((door) ((de) straten)))`.
 
-| Feature | Meaning |
+|Feature |Meaning |
 | --- | --- |
-| Descriptive | Describe language, don't build theory |
-| Anti-mentalistic | Only what is observable |
-| Classifying (distributionalism) | The system = rules for placement/combination of elements |
-| Corpus-bound | Only what's in the corpus of native speakers |
-| Heuristic | Analyse, don't hypothesise |
+|Descriptive |Describe language, don't build theory |
+|Anti-mentalistic |Only what is observable |
+|Classifying (distributionalism) |The system = rules for placement/combination of elements |
+|Corpus-bound |Only what's in the corpus of native speakers |
+|Heuristic |Analyse, don't hypothesise |
 
-| | Prague (Europe) | America (Bloomfield) |
+| |Prague (Europe) |America (Bloomfield) |
 | --- | --- | --- |
-| Focus | sounds, phonology | describing Native American languages |
-| Philosophy | functional | behaviorism |
-| Abstract levels | **yes** (phoneme, type) | **no** |
-| General structures | sought | rejected |
+|Focus |sounds, phonology |describing Native American languages |
+|Philosophy |functional |behaviorism |
+|Abstract levels | **yes** (phoneme, type) | **no** |
+|General structures |sought |rejected |
 
 ---
 
@@ -174,21 +174,21 @@ Often a **political/social** choice rather than purely linguistic:
 - Philosophically a **rationalist and mentalist**, **against behaviorism** (1959 critique). Three Chomskys: grammarian, language philosopher, political activist. "Chomskyan revolution" around 1970; today mainly his **grammatical methods** survive.
 - The author presents Chomsky's ideas and then **refutes them point by point**, so know both sides.
 
-| Chomsky's position | Author's critique | Support |
+|Chomsky's position |Author's critique |Support |
 | --- | --- | --- |
-| Language is **creative** | Everyday language is hardly creative: **phatic** talk ("Pretty cold today…") and non-phatic talk are both predictable | conversation analysis, sociolinguistics |
-| **Universals** are innate principles | **All** structures occur (even object-first). At most the language faculty *as a whole* is innate | Greenberg, Comrie 1981 |
-| **Deep vs. surface structure** (*John is easy/eager to please*) | Useful theoretical construct but **no psychological reality**; children don't learn via deep structure | Brown 1973 |
-| ***Competence* vs. *performance*** (≈ langue/parole) | Only competence counts; slips and false starts are "noise" | – |
-| **LAD** (language acquisition device): input → LAD → grammar despite "chaotic" input | **Interaction** is crucial; parents use a clear **child register**; categorising is a **general** learning process | Lock 1978/80, Lakoff 1987 |
-| **Rational model**: facts confirm an innate **language organ** | Premature; no larger theoretical framework | Van Peursen 1980, Deacon 1997 |
-| **Intuitions** determine grammaticality | Intuition is **socio-interactional**; naming something doesn't prove it exists | Sapir 1927 |
-| Linguistics is a branch of **cognitive psychology** | Language is **psychological and social** → rather psycho-sociolinguistics | – |
+|Language is **creative** |Everyday language is hardly creative: **phatic** talk ("Pretty cold today…") and non-phatic talk are both predictable |conversation analysis, sociolinguistics |
+| **Universals** are innate principles | **All** structures occur (even object-first). At most the language faculty *as a whole* is innate |Greenberg, Comrie 1981 |
+| **Deep vs. surface structure** (*John is easy/eager to please*) |Useful theoretical construct but **no psychological reality**; children don't learn via deep structure |Brown 1973 |
+| ***Competence* vs. *performance*** (≈ langue/parole) |Only competence counts; slips and false starts are "noise" | – |
+| **LAD** (language acquisition device): input → LAD → grammar despite "chaotic" input | **Interaction** is crucial; parents use a clear **child register**; categorising is a **general** learning process |Lock 1978/80, Lakoff 1987 |
+| **Rational model**: facts confirm an innate **language organ** |Premature; no larger theoretical framework |Van Peursen 1980, Deacon 1997 |
+| **Intuitions** determine grammaticality |Intuition is **socio-interactional**; naming something doesn't prove it exists |Sapir 1927 |
+|Linguistics is a branch of **cognitive psychology** |Language is **psychological and social** → rather psycho-sociolinguistics | – |
 
-| Rationalism | Empiricism |
+|Rationalism |Empiricism |
 | --- | --- |
-| Knowledge from **reason**; facts alone aren't enough | Knowledge from **experience** |
-| Assumes an **innate** faculty | Innate faculty not needed |
+|Knowledge from **reason**; facts alone aren't enough |Knowledge from **experience** |
+|Assumes an **innate** faculty |Innate faculty not needed |
 
 **Author's conclusion:** Chomsky's rationalist, mechanistic view yields a **poor result** (he and students like Pinker couldn't demonstrate their ideas); his **merit** is the wave of research he triggered. To understand humans through language, look at the **social aspects**.
 
@@ -205,19 +205,19 @@ Often a **political/social** choice rather than purely linguistic:
 
 | | **Phonology** | **Phonetics** |
 | --- | --- | --- |
-| Nature | Abstract / the system: the **abstract code** of a specific language, with strict rules on what is allowed | Physical / biological: speech's **physical and articulatory** aspects, the motor work |
-| Question | Which sound patterns exist, and where in the word? | How are sounds made, transmitted and heard? |
-| Language knowledge needed? | Yes, one language system | Often not |
-| Saussure | ≈ *langue* | ≈ *parole* |
+|Nature |Abstract / the system: the **abstract code** of a specific language, with strict rules on what is allowed |Physical / biological: speech's **physical and articulatory** aspects, the motor work |
+|Question |Which sound patterns exist, and where in the word? |How are sounds made, transmitted and heard? |
+|Language knowledge needed? |Yes, one language system |Often not |
+|Saussure | ≈ *langue* | ≈ *parole* |
 
 - **Phonemes:** smallest **meaning-distinguishing** sound units (/b/ in *bak* vs. /p/ in *pak*). **Minimal pair:** differ in one phoneme, e.g. *mat – kat – zat*.
 - **Allophones:** variants of a phoneme that do **not** change meaning.
 - **Phonotactics & onset:** allowed syllable structure. In Dutch, no 4 consonants in a row at the start of a syllable. **Onset** (Eng.) = **Anlaut** (Ger.) = initial consonant(s) of a syllable. Example: /st/ in Dutch can be onset (*stand*), middle (*mistrouw*), or coda/auslaut (*mist*).
 - **Notation:** `/ /` = phoneme (abstract); `[ ]` = actual phonetic pronunciation (incl. allophonic variation).
 - **Three branches of phonetics:**
-  1. **Articulatory** (production): how the speech organs make sounds.
-  2. **Acoustic** (transmission): physical properties of sound waves; **spectrograms** show them visually (frequency vs. time).
-  3. **Auditory** (perception): how sounds are heard and processed in the brain.
+ 1. **Articulatory** (production): how the speech organs make sounds.
+ 2. **Acoustic** (transmission): physical properties of sound waves; **spectrograms** show them visually (frequency vs. time).
+ 3. **Auditory** (perception): how sounds are heard and processed in the brain.
 - Speech is biological and motor, so it is still developing in children; complex sounds (e.g. the fricative 'g') come late.
 
 ### 6.2 Anatomy, proprioception and disorders
@@ -231,14 +231,14 @@ Often a **political/social** choice rather than purely linguistic:
 - *lieutenant* /ˈlɛftɛnənt/ (RP), *gnome* /noʊm/.
 - **Transparent** orthography: Finnish, Serbian ("write as you speak"), partly Dutch. **Intransparent:** English (also harder for people with dyslexia). Errors arise when applying the writing system of the first language to a second.
 
-| Spelling problem | Examples |
+|Spelling problem |Examples |
 | --- | --- |
-| 1. One sound, multiple letters | *he, people, key, see, believe* |
-| 2. One letter, different sounds | *father, village, sad, many, made* |
-| 3. Multiple letters for one sound | *physiology, though* |
-| 4. One letter for more than one sound | *obnoxious, Xerox, anorexia* |
-| 5. Silent letters | *autumn, psychology* |
-| 6. A sound without a letter | *useful, unique, cute* (the /j/) |
+|1. One sound, multiple letters | *he, people, key, see, believe* |
+|2. One letter, different sounds | *father, village, sad, many, made* |
+|3. Multiple letters for one sound | *physiology, though* |
+|4. One letter for more than one sound | *obnoxious, Xerox, anorexia* |
+|5. Silent letters | *autumn, psychology* |
+|6. A sound without a letter | *useful, unique, cute* (the /j/) |
 
 ### 6.4 The IPA (International Phonetic Alphabet)
 - Developed in **1886** by phoneticians from France, Germany, Britain and Denmark; based on Latin script and Henry Sweet's *Romic Alphabet*. Regularly revised.
@@ -255,12 +255,12 @@ Often a **political/social** choice rather than purely linguistic:
 
 **Four processes** (exam: know which organ does what):
 
-| Process | What happens | Structures |
+|Process |What happens |Structures |
 | --- | --- | --- |
-| **1. Breathing** (respiration/initiation) | Provides the airstream, "the motor of speech". Speech breathing = a **short, sharp inhale** followed by a **long, controlled exhale** (normal breathing: roughly equal) | lungs, trachea, thorax, **diaphragm** (main inhalation muscle), **intercostal muscles** |
-| **2. Phonation** (voicing) | Airstream modified by vibration of the vocal folds | larynx, **vocal folds**, **glottis** |
-| **3. Resonance** | Changes sound colour as sound resonates in cavities above the larynx | pharynx (throat), oral and nasal cavity |
-| **4. Articulation** | Physically shaping sounds by obstructing/deforming the airstream | lips (labial), teeth (dental), tongue, hard palate, soft palate (**velum**), uvula, glottis |
+| **1. Breathing** (respiration/initiation) |Provides the airstream, "the motor of speech". Speech breathing = a **short, sharp inhale** followed by a **long, controlled exhale** (normal breathing: roughly equal) |lungs, trachea, thorax, **diaphragm** (main inhalation muscle), **intercostal muscles** |
+| **2. Phonation** (voicing) |Airstream modified by vibration of the vocal folds |larynx, **vocal folds**, **glottis** |
+| **3. Resonance** |Changes sound colour as sound resonates in cavities above the larynx |pharynx (throat), oral and nasal cavity |
+| **4. Articulation** |Physically shaping sounds by obstructing/deforming the airstream |lips (labial), teeth (dental), tongue, hard palate, soft palate (**velum**), uvula, glottis |
 
 - The tongue is **not** the only articulator. Each sound has an **active** articulator (moves, e.g. tongue/lower lip) and a **passive** one (target, e.g. palate).
 - **Vowels:** free, unobstructed airflow; breathing, resonance and voicing matter most; almost always voiced. **Consonants:** obstruction of airflow; articulation matters most (where and how).
@@ -284,7 +284,7 @@ Often a **political/social** choice rather than purely linguistic:
 
 **Dutch full vowels** (Rietveld & Van Heuven 2016):
 
-| | Front (unrounded) | Central (rounded) | Back (rounded) |
+| |Front (unrounded) |Central (rounded) |Back (rounded) |
 | --- | --- | --- | --- |
 | **High** (tense) | /i/ *piet* | /y/ *fuut* | /u/ *poet* |
 | **Mid** (lax) | /ɪ/ *pit* | /ɵ/ *put* | /ɔ/ *pot* |
@@ -306,14 +306,14 @@ Often a **political/social** choice rather than purely linguistic:
 
 ### 9.1 Manner
 
-| Manner | Definition | Phonemes | Examples |
+|Manner |Definition |Phonemes |Examples |
 | --- | --- | --- | --- |
-| **Plosives** (stops) | Pressure builds behind a closure and is released suddenly (implosion → explosion) | /p b t d k g/ | *pet, bad, kat, goal* |
-| **Nasals** | Air through the nose (velopharyngeal port open) | /m n ŋ/ | *molen, naar, links* |
-| **Fricatives** | Turbulent airflow through a constriction | /f v θ ð s z ʃ ʒ h x ɣ/ | *fel, vis, zonder, horloge, Gent* |
-| **Liquids** | Air "flows" with little obstruction; lateral approximant flows along the sides of the tongue | /l r/ | *lied, reis* |
-| **Semivowels** (glides) | Barely noticeable obstacle; a bit more open becomes a vowel (/j/→/i/, /w/→/u/) | /w j/ | *jas, ruw* |
-| **Affricates** | Plosive + fricative; common in English, in Dutch in loanwords | /tʃ/ (voiceless), /dʒ/ (voiced) | *generation* |
+| **Plosives** (stops) |Pressure builds behind a closure and is released suddenly (implosion → explosion) | /p b t d k g/ | *pet, bad, kat, goal* |
+| **Nasals** |Air through the nose (velopharyngeal port open) | /m n ŋ/ | *molen, naar, links* |
+| **Fricatives** |Turbulent airflow through a constriction | /f v θ ð s z ʃ ʒ h x ɣ/ | *fel, vis, zonder, horloge, Gent* |
+| **Liquids** |Air "flows" with little obstruction; lateral approximant flows along the sides of the tongue | /l r/ | *lied, reis* |
+| **Semivowels** (glides) |Barely noticeable obstacle; a bit more open becomes a vowel (/j/→/i/, /w/→/u/) | /w j/ | *jas, ruw* |
+| **Affricates** |Plosive + fricative; common in English, in Dutch in loanwords | /tʃ/ (voiceless), /dʒ/ (voiced) | *generation* |
 
 - Liquids + semivowels = **approximants**.
 - Note: /tʃ/ is an **affricate**, not a fricative.
@@ -321,17 +321,17 @@ Often a **political/social** choice rather than purely linguistic:
 
 ### 9.2 Place
 
-| Place | What happens | Examples |
+|Place |What happens |Examples |
 | --- | --- | --- |
-| Bilabial | both lips | p, b, m, w |
-| Labiodental | upper teeth touch lower lip | f, v, ʋ, ɱ |
-| Dental | tongue against teeth | θ, ð |
-| Alveolar | tongue tip/blade against the alveolar ridge | t, d, s, z, n, l, r |
-| Postalveolar | just behind the ridge | ʃ, ʒ |
-| Palatal | tongue blade against hard palate | j, ɲ, c, ɟ |
-| Velar | back of tongue to the velum | k, g, ŋ, x, ɣ |
-| Uvular | against the uvula | ʀ |
-| Glottal | at the vocal folds | h, ɦ, ʔ |
+|Bilabial |both lips |p, b, m, w |
+|Labiodental |upper teeth touch lower lip |f, v, ʋ, ɱ |
+|Dental |tongue against teeth | θ, ð |
+|Alveolar |tongue tip/blade against the alveolar ridge |t, d, s, z, n, l, r |
+|Postalveolar |just behind the ridge | ʃ, ʒ |
+|Palatal |tongue blade against hard palate |j, ɲ, c, ɟ |
+|Velar |back of tongue to the velum |k, g, ŋ, x, ɣ |
+|Uvular |against the uvula | ʀ |
+|Glottal |at the vocal folds |h, ɦ, ʔ |
 
 **Exam-style example:** the first sound of *put* = **voiceless bilabial plosive** (two lips, closure + explosion, no vocal fold vibration). The /v/ in *vis* = **voiced labiodental fricative**.
 
@@ -350,17 +350,17 @@ A voiced sound becomes voiceless at the end of a word/morpheme: *bidden* [bɪdə
 ### 10.3 Processes (e.g. in children)
 Children use these to make speaking easier; uncorrected sounds can lead to lifelong errors, and children sometimes apply phonological rules wrongly.
 
-| Process | Meaning | Example |
+|Process |Meaning |Example |
 | --- | --- | --- |
-| **Assimilation** | A sound adapts to a neighbour | |
-| ↳ progressive | preceding sound affects the next | *dikzak* [dɪksɑk] |
-| ↳ regressive | following sound affects the preceding (e.g. voiceless → voiced) | *zakdoek* [zɑgduk], *afdak* [ɑvdɑk] |
-| **Backing** | Sound shifts toward the back (common in young children) | |
-| **Fronting** | Sound shifts toward the front | |
-| **Cluster reduction** | Complex cluster simplified | *saghetti* for *spaghetti* |
-| **Substitution** | One sound replaces another (often when talking too fast) | |
-| **Deletion** | A sound drops | t-deletion |
-| **Distortion** | A wrong allophonic variant | |
+| **Assimilation** |A sound adapts to a neighbour | |
+| ↳ progressive |preceding sound affects the next | *dikzak* [dɪksɑk] |
+| ↳ regressive |following sound affects the preceding (e.g. voiceless → voiced) | *zakdoek* [zɑgduk], *afdak* [ɑvdɑk] |
+| **Backing** |Sound shifts toward the back (common in young children) | |
+| **Fronting** |Sound shifts toward the front | |
+| **Cluster reduction** |Complex cluster simplified | *saghetti* for *spaghetti* |
+| **Substitution** |One sound replaces another (often when talking too fast) | |
+| **Deletion** |A sound drops |t-deletion |
+| **Distortion** |A wrong allophonic variant | |
 
 ---
 
@@ -368,11 +368,11 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 - From **vegetative sounds** (coughing) → cooing (first vowel-like) → babbling. Three factors: **biological/anatomical**, **intellectual**, **emotional/psychological** (e.g. armed conflict affects children, *Pediatrics* 2018).
 
-| Age | Speech (ASHA 2022) |
+|Age |Speech (ASHA 2022) |
 | --- | --- |
-| 0–3 months | cooing, different cries for different needs |
-| 4–6 months | **babbling** with speech-like sounds (*pa, ba, mi*), giggling |
-| 7–12 months | long sound strings, gestures, **first words** (*mama, dada*) around the first birthday |
+|0–3 months |cooing, different cries for different needs |
+|4–6 months | **babbling** with speech-like sounds (*pa, ba, mi*), giggling |
+|7–12 months |long sound strings, gestures, **first words** (*mama, dada*) around the first birthday |
 
 - **Acquisition of consonants:** early (2–3 yrs) /p m h n w b/; then /k g d/, then /t ŋ f j/; late (up to 7–8 yrs) /r l s/, /tʃ ʃ z dʒ v/; last /θ ð ʒ/.
 - Children struggle with long words and **consonant clusters** (a main cause of pronunciation errors). Phoneme development takes long; learning **speaking rules** (a social concept) stays hard until ~12–13 years. **Pragmatics** = correct social language use.
@@ -385,10 +385,10 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 **Coarticulation** = how the realisation of a speech sound is influenced by neighbouring sounds (Kent & Minifie 1977; Keating 1988): simultaneous movements in consecutive tasks.
 
-| Type | Direction | Example |
+|Type |Direction |Example |
 | --- | --- | --- |
-| **Anticipatory** (forward) | a *following* sound influences the current one | *tulip*: lips round before the "t" |
-| **Perseverative / carryover** (backward) | an *earlier* sound influences the current one | |
+| **Anticipatory** (forward) |a *following* sound influences the current one | *tulip*: lips round before the "t" |
+| **Perseverative / carryover** (backward) |an *earlier* sound influences the current one | |
 
 - Shows that a **plan for the whole word** exists before you start speaking (Rosenbaum 2010).
 - **Nasalisation:** in *Freon* the first vowel already becomes nasal.
@@ -404,11 +404,11 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 **Isochrony:** the assumption that utterances of every language can be divided into equal rhythmic parts.
 
-| Rhythm type | What is equal? | Languages |
+|Rhythm type |What is equal? |Languages |
 | --- | --- | --- |
-| **Stress-timed** | intervals between stressed syllables | Dutch, English, German, Thai |
-| **Syllable-timed** | every syllable | French, Italian, Spanish, Mandarin |
-| **Mora-timed** | every mora (smaller than a syllable) | Japanese (and, per the slide, Slovak) |
+| **Stress-timed** |intervals between stressed syllables |Dutch, English, German, Thai |
+| **Syllable-timed** |every syllable |French, Italian, Spanish, Mandarin |
+| **Mora-timed** |every mora (smaller than a syllable) |Japanese (and, per the slide, Slovak) |
 
 > [!warning] Not black and white
 > The distinction oversimplifies and is **not empirically supported**. Treat rhythm as a **continuum** (Rathcke & Smith 2015). **Mark Liberman:** it says *too little* (languages don't fall into neat groups) and *too much* (even in Italian, syllables aren't equally long).
@@ -426,10 +426,10 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 ### 14.2 How does a computer learn language?
 
-| Approach | Explanation |
+|Approach |Explanation |
 | --- | --- |
-| **Rule-based (top-down)** | Rules written by experts; lots of work, hard to scale |
-| **Data-based (bottom-up)** | The computer gets data and learns by extracting knowledge from it |
+| **Rule-based (top-down)** |Rules written by experts; lots of work, hard to scale |
+| **Data-based (bottom-up)** |The computer gets data and learns by extracting knowledge from it |
 
 **Components of current data-based methods:** (1) **distributional semantics** (representations), (2) **neural networks** (learning mechanism), (3) **ENORMOUS amounts of data**.
 
@@ -453,12 +453,12 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 ### 14.6 Risks and drawbacks
 
-| Problem | Explanation |
+|Problem |Explanation |
 | --- | --- |
-| **Hallucinations** | AI can state wrong things with great confidence |
-| **Energy use** | High consumption → high costs |
-| **Copyright** | Legal and ethical issues |
-| **Privacy** | Privacy issues |
+| **Hallucinations** |AI can state wrong things with great confidence |
+| **Energy use** |High consumption → high costs |
+| **Copyright** |Legal and ethical issues |
+| **Privacy** |Privacy issues |
 
 ### 14.7 Does AI understand language?
 - Two thought experiments: the **octopus test** and **Searle's Chinese room**.
@@ -467,53 +467,53 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 
 ---
 
-## 📖 Glossary
+## Glossary
 
-| Term | Meaning |
+|Term |Meaning |
 | --- | --- |
-| Allophone | Non-meaning-distinguishing variant of a phoneme |
-| Anticipatory coarticulation | A following sound influences the current one |
-| Approximant | Liquid or semivowel: little obstruction of airflow |
-| Arbitrariness | No natural link between signifiant and signifié |
-| Assimilation | A sound adapts to a neighbouring sound (progressive/regressive) |
-| Auslautverhärtung | Voiced → voiceless at the end of a word/morpheme |
-| Backing / Fronting | Sound shifts toward the back / front of the mouth |
-| Coarticulation | Influence of neighbouring sounds on a sound's realisation |
-| Competence / performance | Chomsky: language knowledge vs. language use (≈ langue/parole) |
-| Constituent | Sentence part in Bloomfield's constituent analysis |
-| Creole | A pidgin that has become a native language |
-| Diachronic / synchronic | Study through time / at one moment |
-| Diacritic | IPA mark for a small pronunciation variant |
-| Diphthong | Two coupled vowels, one dominating |
-| Distinctive feature | Relevant property of a phoneme (voice, nasal, …) |
-| Double articulation | Meaningless sounds combine into meaningful units |
-| Embedding | Vector representation of a word/token |
-| Eliza effect | Anthropomorphising AI |
-| Formant | Frequency peak in the spectrum (F1 ~ height, F2 ~ front/back) |
-| Fricative | Turbulent airflow through a constriction |
-| Glottis | Space between the vocal folds |
-| Hallucination | AI confidently producing false output |
-| Heteronym | Word pair differing only in stress |
-| IPA | International Phonetic Alphabet (1886) |
-| Isochrony | Assumption of equal rhythmic units |
-| LAD | Language acquisition device (Chomsky's innate mechanism) |
-| *Langue* / *parole* | Language system vs. language use |
-| Minimal pair | Two words differing in one sound (*mat/kat*) |
-| Nasal | Air passes through the nose |
-| Paradigmatic / syntagmatic | Relation of substitution / of co-occurrence |
-| Phatic | Language to keep interaction going, little content |
-| Phoneme | Smallest meaning-distinguishing sound unit, in / / |
-| Phonetics / phonology | Study of speech sounds / of their abstract organisation in a language |
-| Pidgin | Simplified contact language with no native speakers |
-| Plosive | Closure followed by explosion |
-| Prompt engineering | Crafting prompts to solve a task effectively |
-| Proprioception | Body/muscle sense of how we articulate |
-| Semiotics | Study of verbal and non-verbal signs |
-| *Signifié* / *signifiant* | Concept (signified) / sound image (signifier) |
-| Sonorant | Resonating sound, like a vowel |
-| Suprasegmental | Stress, rhythm, intonation, prosody |
-| Tokenisation | Converting words into tokens for an AI model |
-| Type / token | Abstract unit vs. concrete realisation |
+|Allophone |Non-meaning-distinguishing variant of a phoneme |
+|Anticipatory coarticulation |A following sound influences the current one |
+|Approximant |Liquid or semivowel: little obstruction of airflow |
+|Arbitrariness |No natural link between signifiant and signifié |
+|Assimilation |A sound adapts to a neighbouring sound (progressive/regressive) |
+|Auslautverhärtung |Voiced → voiceless at the end of a word/morpheme |
+|Backing / Fronting |Sound shifts toward the back / front of the mouth |
+|Coarticulation |Influence of neighbouring sounds on a sound's realisation |
+|Competence / performance |Chomsky: language knowledge vs. language use (≈ langue/parole) |
+|Constituent |Sentence part in Bloomfield's constituent analysis |
+|Creole |A pidgin that has become a native language |
+|Diachronic / synchronic |Study through time / at one moment |
+|Diacritic |IPA mark for a small pronunciation variant |
+|Diphthong |Two coupled vowels, one dominating |
+|Distinctive feature |Relevant property of a phoneme (voice, nasal, …) |
+|Double articulation |Meaningless sounds combine into meaningful units |
+|Embedding |Vector representation of a word/token |
+|Eliza effect |Anthropomorphising AI |
+|Formant |Frequency peak in the spectrum (F1 ~ height, F2 ~ front/back) |
+|Fricative |Turbulent airflow through a constriction |
+|Glottis |Space between the vocal folds |
+|Hallucination |AI confidently producing false output |
+|Heteronym |Word pair differing only in stress |
+|IPA |International Phonetic Alphabet (1886) |
+|Isochrony |Assumption of equal rhythmic units |
+|LAD |Language acquisition device (Chomsky's innate mechanism) |
+| *Langue* / *parole* |Language system vs. language use |
+|Minimal pair |Two words differing in one sound (*mat/kat*) |
+|Nasal |Air passes through the nose |
+|Paradigmatic / syntagmatic |Relation of substitution / of co-occurrence |
+|Phatic |Language to keep interaction going, little content |
+|Phoneme |Smallest meaning-distinguishing sound unit, in / / |
+|Phonetics / phonology |Study of speech sounds / of their abstract organisation in a language |
+|Pidgin |Simplified contact language with no native speakers |
+|Plosive |Closure followed by explosion |
+|Prompt engineering |Crafting prompts to solve a task effectively |
+|Proprioception |Body/muscle sense of how we articulate |
+|Semiotics |Study of verbal and non-verbal signs |
+| *Signifié* / *signifiant* |Concept (signified) / sound image (signifier) |
+|Sonorant |Resonating sound, like a vowel |
+|Suprasegmental |Stress, rhythm, intonation, prosody |
+|Tokenisation |Converting words into tokens for an AI model |
+|Type / token |Abstract unit vs. concrete realisation |
 
 ---
 

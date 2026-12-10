@@ -5,11 +5,11 @@ docent: Prof. dr. Doryan Temmerman
 academiejaar: 2026-2027
 hoofdstuk: 2.5
 tags:
-  - unief
-  - logica
-  - propositielogica
-  - natuurlijke-deductie
-  - samenvatting
+ - unief
+ - logica
+ - propositielogica
+ - natuurlijke-deductie
+ - samenvatting
 ---
 
 > [!abstract] In één zin
@@ -26,13 +26,13 @@ Gegeven:
 2. **Als** Jan een verhaal vertelt, **dan** lacht Marie. → $j \to m$
 3. **Als** Piet de krant leest, **dan** kijkt Wilma tv. → $p \to w$
 
-| Stap | Formule | Waarom | Regel (zie §2) |
+|Stap |Formule |Waarom |Regel (zie §2) |
 |---|---|---|---|
-| 1a | $j$ | uit 1 | ∧E |
-| 2a | $m$ | uit 2 en 1a | →E |
-| 1b | $p$ | uit 1 | ∧E |
-| 2b | $w$ | uit 3 en 1b | →E |
-| conclusie | $m \land w$ | uit 2a en 2b | ∧I |
+|1a | $j$ |uit 1 | ∧E |
+|2a | $m$ |uit 2 en 1a | →E |
+|1b | $p$ |uit 1 | ∧E |
+|2b | $w$ |uit 3 en 1b | →E |
+|conclusie | $m \land w$ |uit 2a en 2b | ∧I |
 
 Dus: $j \land p,\ j \to m,\ p \to w \vdash m \land w$.
 
@@ -56,28 +56,28 @@ Per connectief zijn er telkens twee soorten regels:
 
 ### 2.1 Conjunctie ($\land$)
 
-| Regel | Schema | Uitleg |
+|Regel |Schema |Uitleg |
 |---|---|---|
-| **∧I** | $\dfrac{\varphi \qquad \psi}{\varphi \land \psi}$ | Heb je beide, dan heb je de conjunctie. |
-| **∧E** | $\dfrac{\varphi \land \psi}{\varphi}$ en $\dfrac{\varphi \land \psi}{\psi}$ | Uit een conjunctie mag je elk deel halen. |
+| **∧I** | $\dfrac{\varphi \qquad \psi}{\varphi \land \psi}$ |Heb je beide, dan heb je de conjunctie. |
+| **∧E** | $\dfrac{\varphi \land \psi}{\varphi}$ en $\dfrac{\varphi \land \psi}{\psi}$ |Uit een conjunctie mag je elk deel halen. |
 
 > [!example]- Voorbeeld: $(p \land q) \land r \vdash p \land (q \land r)$
 > ```
-> 1  (p ∧ q) ∧ r     aanname
-> 2  p ∧ q           ∧E 1
-> 3  p               ∧E 2
-> 4  q               ∧E 2
-> 5  r               ∧E 1
-> 6  q ∧ r           ∧I 4,5
-> 7  p ∧ (q ∧ r)     ∧I 3,6
+> 1 (p ∧ q) ∧ r aanname
+> 2 p ∧ q ∧E 1
+> 3 p ∧E 2
+> 4 q ∧E 2
+> 5 r ∧E 1
+> 6 q ∧ r ∧I 4,5
+> 7 p ∧ (q ∧ r) ∧I 3,6
 > ```
 
 ### 2.2 Implicatie ($\to$)
 
-| Regel | Schema | Uitleg |
+|Regel |Schema |Uitleg |
 |---|---|---|
-| **→E** (*modus ponens*) | $\dfrac{\varphi \qquad \varphi \to \psi}{\psi}$ | Heb je $\varphi$ én $\varphi\to\psi$, dan heb je $\psi$. |
-| **→I** | $\dfrac{\begin{matrix}[\varphi] \\ \vdots \\ \psi\end{matrix}}{\varphi \to \psi}$ | Neem $\varphi$ als **hulpaanname**, leid $\psi$ af, trek de hulpaanname in → $\varphi \to \psi$. |
+| **→E** (*modus ponens*) | $\dfrac{\varphi \qquad \varphi \to \psi}{\psi}$ |Heb je $\varphi$ én $\varphi\to\psi$, dan heb je $\psi$. |
+| **→I** | $\dfrac{\begin{matrix}[\varphi] \\ \vdots \\ \psi\end{matrix}}{\varphi \to \psi}$ |Neem $\varphi$ als **hulpaanname**, leid $\psi$ af, trek de hulpaanname in → $\varphi \to \psi$. |
 
 > [!tip] Strategie voor $\varphi \to \psi$ afleiden
 > Neem $\varphi$ als hulpaanname en probeer $\psi$ te bereiken. Lukt dat, sluit dan af met →I.
@@ -88,62 +88,62 @@ Per connectief zijn er telkens twee soorten regels:
 > [!example]- Voorbeeld: $p \to (q \to r) \vdash (p \to q) \to (p \to r)$
 > **Schets:** neem $p \to q$ als hulpaanname en leid daaruit (samen met de hoofdaanname) $p \to r$ af. Om $p \to r$ af te leiden: neem $p$ als hulpaanname en leid $r$ af.
 > ```
-> 1  p → (q → r)              aanname
-> 2  │ p → q                  hulpaanname
-> 3  │ │ p                    hulpaanname
-> 4  │ │ q → r                →E 3,1
-> 5  │ │ q                    →E 3,2
-> 6  │ │ r                    →E 5,4
-> 7  │ p → r                  →I 3–6
-> 8  (p → q) → (p → r)        →I 2–7
+> 1 p → (q → r) aanname
+> 2 │ p → q hulpaanname
+> 3 │ │ p hulpaanname
+> 4 │ │ q → r →E 3,1
+> 5 │ │ q →E 3,2
+> 6 │ │ r →E 5,4
+> 7 │ p → r →I 3–6
+> 8 (p → q) → (p → r) →I 2–7
 > ```
 > Met →I erbij krijg je zelfs $\vdash (p \to (q \to r)) \to ((p \to q) \to (p \to r))$: precies axioma 2 uit §7.
 
 > [!example]- Voorbeeld: $p \to (q \to r) \vdash (p \land q) \to r$
 > ```
-> 1  p → (q → r)       aanname
-> 2  │ p ∧ q           hulpaanname
-> 3  │ p               ∧E 2
-> 4  │ q               ∧E 2
-> 5  │ q → r           →E 3,1
-> 6  │ r               →E 4,5
-> 7  (p ∧ q) → r       →I 2–6
+> 1 p → (q → r) aanname
+> 2 │ p ∧ q hulpaanname
+> 3 │ p ∧E 2
+> 4 │ q ∧E 2
+> 5 │ q → r →E 3,1
+> 6 │ r →E 4,5
+> 7 (p ∧ q) → r →I 2–6
 > ```
 
 ### 2.3 Disjunctie ($\lor$)
 
-| Regel | Schema | Uitleg |
+|Regel |Schema |Uitleg |
 |---|---|---|
-| **∨I** | $\dfrac{\varphi}{\varphi \lor \psi}$ en $\dfrac{\psi}{\varphi \lor \psi}$ | Eén kant volstaat om de disjunctie te hebben. De andere kant mag je vrij kiezen. |
-| **∨E** (*gevalsonderscheiding*) | $\dfrac{\varphi \lor \psi \qquad \begin{matrix}[\varphi] \\ \vdots \\ \chi\end{matrix} \qquad \begin{matrix}[\psi] \\ \vdots \\ \chi\end{matrix}}{\chi}$ | Volgt $\chi$ zowel uit $\varphi$ als uit $\psi$, dan volgt $\chi$ uit $\varphi \lor \psi$. Beide gevallen moeten **dezelfde** $\chi$ opleveren. |
+| **∨I** | $\dfrac{\varphi}{\varphi \lor \psi}$ en $\dfrac{\psi}{\varphi \lor \psi}$ |Eén kant volstaat om de disjunctie te hebben. De andere kant mag je vrij kiezen. |
+| **∨E** (*gevalsonderscheiding*) | $\dfrac{\varphi \lor \psi \qquad \begin{matrix}[\varphi] \\ \vdots \\ \chi\end{matrix} \qquad \begin{matrix}[\psi] \\ \vdots \\ \chi\end{matrix}}{\chi}$ |Volgt $\chi$ zowel uit $\varphi$ als uit $\psi$, dan volgt $\chi$ uit $\varphi \lor \psi$. Beide gevallen moeten **dezelfde** $\chi$ opleveren. |
 
 > [!example]- Voorbeeld: $(p \lor q) \to r \vdash (p \to r) \land (q \to r)$
 > ```
-> 1   (p ∨ q) → r              aanname
-> 2   │ p                      hulpaanname
-> 3   │ p ∨ q                  ∨I 2
-> 4   │ r                      →E 3,1
-> 5   p → r                    →I 2–4
-> 6   │ q                      hulpaanname
-> 7   │ p ∨ q                  ∨I 6
-> 8   │ r                      →E 7,1
-> 9   q → r                    →I 6–8
-> 10  (p → r) ∧ (q → r)        ∧I 5,9
+> 1 (p ∨ q) → r aanname
+> 2 │ p hulpaanname
+> 3 │ p ∨ q ∨I 2
+> 4 │ r →E 3,1
+> 5 p → r →I 2–4
+> 6 │ q hulpaanname
+> 7 │ p ∨ q ∨I 6
+> 8 │ r →E 7,1
+> 9 q → r →I 6–8
+> 10 (p → r) ∧ (q → r) ∧I 5,9
 > ```
 
 > [!example]- Voorbeeld: $(p \to r) \land (q \to r) \vdash (p \lor q) \to r$
 > ```
-> 1   (p → r) ∧ (q → r)        aanname
-> 2   p → r                    ∧E 1
-> 3   q → r                    ∧E 1
-> 4   │ p ∨ q                  hulpaanname
-> 5   │ │ p                    hulpaanname (geval 1)
-> 6   │ │ r                    →E 5,2
->     │
-> 7   │ │ q                    hulpaanname (geval 2)
-> 8   │ │ r                    →E 7,3
-> 9   │ r                      ∨E 4, 5–6, 7–8
-> 10  (p ∨ q) → r              →I 4–9
+> 1 (p → r) ∧ (q → r) aanname
+> 2 p → r ∧E 1
+> 3 q → r ∧E 1
+> 4 │ p ∨ q hulpaanname
+> 5 │ │ p hulpaanname (geval 1)
+> 6 │ │ r →E 5,2
+> │
+> 7 │ │ q hulpaanname (geval 2)
+> 8 │ │ r →E 7,3
+> 9 │ r ∨E 4, 5–6, 7–8
+> 10 (p ∨ q) → r →I 4–9
 > ```
 > Lijnen 5–6 en 7–8 zijn **twee aparte** blokken: in geval 2 mag je $p$ niet gebruiken.
 
@@ -151,43 +151,43 @@ Per connectief zijn er telkens twee soorten regels:
 
 We gebruiken $\bot$ (*falsum*): een formule die altijd onwaar is en voor een tegenspraak staat.
 
-| Regel | Schema | Uitleg |
+|Regel |Schema |Uitleg |
 |---|---|---|
-| **¬E** | $\dfrac{\varphi \qquad \neg\varphi}{\bot}$ | Een formule en haar negatie geven een tegenspraak. |
-| **¬I** | $\dfrac{\begin{matrix}[\varphi] \\ \vdots \\ \bot\end{matrix}}{\neg\varphi}$ | Leidt hulpaanname $\varphi$ tot een tegenspraak, dan geldt $\neg\varphi$. |
+| **¬E** | $\dfrac{\varphi \qquad \neg\varphi}{\bot}$ |Een formule en haar negatie geven een tegenspraak. |
+| **¬I** | $\dfrac{\begin{matrix}[\varphi] \\ \vdots \\ \bot\end{matrix}}{\neg\varphi}$ |Leidt hulpaanname $\varphi$ tot een tegenspraak, dan geldt $\neg\varphi$. |
 
 > [!example]- Voorbeeld (contrapositie): $p \to q \vdash \neg q \to \neg p$
 > ```
-> 1  p → q            aanname
-> 2  │ ¬q             hulpaanname
-> 3  │ │ p            hulpaanname
-> 4  │ │ q            →E 3,1
-> 5  │ │ ⊥            ¬E 4,2
-> 6  │ ¬p             ¬I 3–5
-> 7  ¬q → ¬p          →I 2–6
+> 1 p → q aanname
+> 2 │ ¬q hulpaanname
+> 3 │ │ p hulpaanname
+> 4 │ │ q →E 3,1
+> 5 │ │ ⊥ ¬E 4,2
+> 6 │ ¬p ¬I 3–5
+> 7 ¬q → ¬p →I 2–6
 > ```
 
 > [!example]- Voorbeeld (De Morgan): $\neg p \land \neg q \vdash \neg(p \lor q)$
 > ```
-> 1   ¬p ∧ ¬q          aanname
-> 2   ¬p               ∧E 1
-> 3   ¬q               ∧E 1
-> 4   │ p ∨ q          hulpaanname
-> 5   │ │ p            hulpaanname (geval 1)
-> 6   │ │ ⊥            ¬E 5,2
->     │
-> 7   │ │ q            hulpaanname (geval 2)
-> 8   │ │ ⊥            ¬E 7,3
-> 9   │ ⊥              ∨E 4, 5–6, 7–8
-> 10  ¬(p ∨ q)         ¬I 4–9
+> 1 ¬p ∧ ¬q aanname
+> 2 ¬p ∧E 1
+> 3 ¬q ∧E 1
+> 4 │ p ∨ q hulpaanname
+> 5 │ │ p hulpaanname (geval 1)
+> 6 │ │ ⊥ ¬E 5,2
+> │
+> 7 │ │ q hulpaanname (geval 2)
+> 8 │ │ ⊥ ¬E 7,3
+> 9 │ ⊥ ∨E 4, 5–6, 7–8
+> 10 ¬(p ∨ q) ¬I 4–9
 > ```
 > Hier is $\chi = \bot$: ∨E werkt met elke formule, ook met $\bot$.
 
 ### 2.5 Bewijs uit het ongerijmde (¬E\*)
 
-| Regel | Schema | Uitleg |
+|Regel |Schema |Uitleg |
 |---|---|---|
-| **¬E\*** (*reductio ad absurdum*) | $\dfrac{\begin{matrix}[\neg\varphi] \\ \vdots \\ \bot\end{matrix}}{\varphi}$ | Leidt $\neg\varphi$ tot een tegenspraak, dan geldt $\varphi$. |
+| **¬E\*** (*reductio ad absurdum*) | $\dfrac{\begin{matrix}[\neg\varphi] \\ \vdots \\ \bot\end{matrix}}{\varphi}$ |Leidt $\neg\varphi$ tot een tegenspraak, dan geldt $\varphi$. |
 
 > [!warning] ¬I vs. ¬E\*
 > - **¬I:** neem $\varphi$ aan → $\bot$ → besluit $\neg\varphi$
@@ -198,45 +198,45 @@ We gebruiken $\bot$ (*falsum*): een formule die altijd onwaar is en voor een teg
 > [!example]- Voorbeeld (*ex falso*): $p \land \neg p \vdash q$
 > Uit een tegenspraak volgt alles. In dit systeem heb je daar ¬E\* voor nodig.
 > ```
-> 1  p ∧ ¬p          aanname
-> 2  p               ∧E 1
-> 3  ¬p              ∧E 1
-> 4  │ ¬q            hulpaanname
-> 5  │ ⊥             ¬E 2,3
-> 6  q               ¬E* 4–5
+> 1 p ∧ ¬p aanname
+> 2 p ∧E 1
+> 3 ¬p ∧E 1
+> 4 │ ¬q hulpaanname
+> 5 │ ⊥ ¬E 2,3
+> 6 q ¬E* 4–5
 > ```
 > De hulpaanname $\neg q$ wordt niet eens gebruikt: dat mag gewoon.
 
 > [!example]- Voorbeeld: $\vdash \neg\neg p \to p$ (uit $\emptyset$)
 > ```
-> 1  │ ¬¬p            hulpaanname
-> 2  │ │ ¬p           hulpaanname
-> 3  │ │ ⊥            ¬E 2,1
-> 4  │ p              ¬E* 2–3
-> 5  ¬¬p → p          →I 1–4
+> 1 │ ¬¬p hulpaanname
+> 2 │ │ ¬p hulpaanname
+> 3 │ │ ⊥ ¬E 2,1
+> 4 │ p ¬E* 2–3
+> 5 ¬¬p → p →I 1–4
 > ```
 
 > [!question]- Oefening: $\vdash p \to \neg\neg p$
 > ```
-> 1  │ p              hulpaanname
-> 2  │ │ ¬p           hulpaanname
-> 3  │ │ ⊥            ¬E 1,2
-> 4  │ ¬¬p            ¬I 2–3
-> 5  p → ¬¬p          →I 1–4
+> 1 │ p hulpaanname
+> 2 │ │ ¬p hulpaanname
+> 3 │ │ ⊥ ¬E 1,2
+> 4 │ ¬¬p ¬I 2–3
+> 5 p → ¬¬p →I 1–4
 > ```
 > Merk op: hier is ¬E\* **niet** nodig; dit is dus ook intuïtionistisch geldig.
 
 > [!example]- Voorbeeld (uitgesloten derde): $\vdash p \lor \neg p$
 > Met ∨I lukt het niet rechtstreeks: je kan noch $p$ noch $\neg p$ afleiden. Dus: neem het tegendeel aan.
 > ```
-> 1  │ ¬(p ∨ ¬p)        hulpaanname
-> 2  │ │ p              hulpaanname
-> 3  │ │ p ∨ ¬p         ∨I 2
-> 4  │ │ ⊥              ¬E 3,1
-> 5  │ ¬p               ¬I 2–4
-> 6  │ p ∨ ¬p           ∨I 5
-> 7  │ ⊥                ¬E 6,1
-> 8  p ∨ ¬p             ¬E* 1–7
+> 1 │ ¬(p ∨ ¬p) hulpaanname
+> 2 │ │ p hulpaanname
+> 3 │ │ p ∨ ¬p ∨I 2
+> 4 │ │ ⊥ ¬E 3,1
+> 5 │ ¬p ¬I 2–4
+> 6 │ p ∨ ¬p ∨I 5
+> 7 │ ⊥ ¬E 6,1
+> 8 p ∨ ¬p ¬E* 1–7
 > ```
 
 ### 2.6 Equivalentie ($\leftrightarrow$)
@@ -249,14 +249,14 @@ Geen aparte regels: $\varphi \leftrightarrow \psi$ behandelen we als **dubbele i
 
 ## 3. Overzicht van alle regels
 
-| Connectief | Introductie | Eliminatie |
+|Connectief |Introductie |Eliminatie |
 |---|---|---|
 | $\land$ | $\varphi,\ \psi \;\Rightarrow\; \varphi \land \psi$ | $\varphi \land \psi \;\Rightarrow\; \varphi$ (of $\psi$) |
 | $\to$ | $[\varphi] \dots \psi \;\Rightarrow\; \varphi \to \psi$ | $\varphi,\ \varphi \to \psi \;\Rightarrow\; \psi$ |
 | $\lor$ | $\varphi$ (of $\psi$) $\;\Rightarrow\; \varphi \lor \psi$ | $\varphi \lor \psi,\ [\varphi]\dots\chi,\ [\psi]\dots\chi \;\Rightarrow\; \chi$ |
 | $\neg$ | $[\varphi] \dots \bot \;\Rightarrow\; \neg\varphi$ | $\varphi,\ \neg\varphi \;\Rightarrow\; \bot$ |
 | ¬E\* | | $[\neg\varphi] \dots \bot \;\Rightarrow\; \varphi$ |
-| $\leftrightarrow$ | via $\to$ in beide richtingen | via $\to$ in beide richtingen |
+| $\leftrightarrow$ |via $\to$ in beide richtingen |via $\to$ in beide richtingen |
 
 Alle regels samen vormen het afleidingssysteem van de **natuurlijke deductie**. Regels met $[\,\cdot\,]$ werken met een hulpaanname: →I, ∨E (twee keer), ¬I en ¬E\*.
 
@@ -268,23 +268,23 @@ Werk **van twee kanten**: van onderen uit het doel (welke regel levert deze vorm
 
 **Vanuit het doel** (wat wil je bewijzen?)
 
-| Doel | Aanpak |
+|Doel |Aanpak |
 |---|---|
-| $\varphi \land \psi$ | Bewijs $\varphi$ en $\psi$ apart, dan ∧I. |
-| $\varphi \to \psi$ | Hulpaanname $\varphi$, bereik $\psi$, dan →I. |
-| $\neg\varphi$ | Hulpaanname $\varphi$, bereik $\bot$, dan ¬I. |
-| $\varphi \lor \psi$ | Bewijs $\varphi$ of $\psi$, dan ∨I. Lukt dat niet (bv. $p \lor \neg p$): hulpaanname $\neg(\varphi \lor \psi)$, bereik $\bot$, dan ¬E\*. |
-| $\bot$ | Zoek een $\chi$ waarvoor je $\chi$ én $\neg\chi$ hebt, dan ¬E. |
-| atoom of vastgelopen | Hulpaanname $\neg\varphi$, bereik $\bot$, dan ¬E\*. |
+| $\varphi \land \psi$ |Bewijs $\varphi$ en $\psi$ apart, dan ∧I. |
+| $\varphi \to \psi$ |Hulpaanname $\varphi$, bereik $\psi$, dan →I. |
+| $\neg\varphi$ |Hulpaanname $\varphi$, bereik $\bot$, dan ¬I. |
+| $\varphi \lor \psi$ |Bewijs $\varphi$ of $\psi$, dan ∨I. Lukt dat niet (bv. $p \lor \neg p$): hulpaanname $\neg(\varphi \lor \psi)$, bereik $\bot$, dan ¬E\*. |
+| $\bot$ |Zoek een $\chi$ waarvoor je $\chi$ én $\neg\chi$ hebt, dan ¬E. |
+|atoom of vastgelopen |Hulpaanname $\neg\varphi$, bereik $\bot$, dan ¬E\*. |
 
 **Vanuit de aannames** (wat heb je?)
 
-| Aanname | Aanpak |
+|Aanname |Aanpak |
 |---|---|
-| $\varphi \land \psi$ | Haal meteen beide delen eruit met ∧E. |
-| $\varphi \to \psi$ | Zorg dat je $\varphi$ hebt, dan →E. |
-| $\varphi \lor \psi$ | Gevalsonderscheiding (∨E) met je huidige doel als $\chi$. |
-| $\neg\varphi$ | Probeer $\varphi$ af te leiden; dan geeft ¬E een $\bot$ (handig binnen ¬I of ¬E\*). |
+| $\varphi \land \psi$ |Haal meteen beide delen eruit met ∧E. |
+| $\varphi \to \psi$ |Zorg dat je $\varphi$ hebt, dan →E. |
+| $\varphi \lor \psi$ |Gevalsonderscheiding (∨E) met je huidige doel als $\chi$. |
+| $\neg\varphi$ |Probeer $\varphi$ af te leiden; dan geeft ¬E een $\bot$ (handig binnen ¬I of ¬E\*). |
 
 > [!failure] Veelgemaakte fouten
 > - Een formule gebruiken uit een blok dat al **gesloten** is.
@@ -343,12 +343,12 @@ Werk **van twee kanten**: van onderen uit het doel (welke regel levert deze vorm
 
 **Syntactisch ($\vdash$) en semantisch ($\models$) vallen dus samen.**
 
-| Syntactisch | Semantisch |
+|Syntactisch |Semantisch |
 |---|---|
 | $\Sigma \vdash \varphi$ (afleidbaar) | $\Sigma \models \varphi$ (geldig gevolg) |
 | $\vdash \varphi$ (stelling) | $\models \varphi$ (tautologie) |
-| syntactisch consistent | semantisch consistent (heeft een model, vervulbaar) |
-| syntactisch inconsistent ($\Gamma \vdash \bot$) | semantisch inconsistent (geen model) |
+|syntactisch consistent |semantisch consistent (heeft een model, vervulbaar) |
+|syntactisch inconsistent ($\Gamma \vdash \bot$) |semantisch inconsistent (geen model) |
 
 > [!tip] Welke kant gebruik je?
 > - Iets **wél** aantonen ($\Sigma \vdash \varphi$, inconsistentie): geef een **afleiding**.
@@ -390,7 +390,7 @@ Wel nog afleidbaar: bv. $p \to \neg\neg p$ en contrapositie $p \to q \vdash \neg
 
 ---
 
-## 🧠 Snel herhalen
+## Snel herhalen
 
 > [!faq]- Wat is het verschil tussen $\vdash$ en $\models$?
 > $\vdash$ = syntactisch (er bestaat een afleiding); $\models$ = semantisch (elke waardering die de aannames waar maakt, maakt de conclusie waar). Door de volledigheidsstelling vallen ze samen.

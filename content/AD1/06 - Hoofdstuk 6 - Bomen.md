@@ -3,19 +3,19 @@ title: "Hoofdstuk 6: Bomen"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 hoofdstuk: 6
 tags:
-  - AD1
-  - H6
-  - bomen
-  - traversals
-  - BST
-  - AVL
-  - dictionary
+ - AD1
+ - H6
+ - bomen
+ - traversals
+ - BST
+ - AVL
+ - dictionary
 aliases:
-  - Hoofdstuk 6
-  - Bomen
+ - Hoofdstuk 6
+ - Bomen
 ---
 
-Vorige: [[05 - Hoofdstuk 5 - Sorteren]] | [[00 - Voorblad & Studiestrategie|Voorblad]] | Volgende: [[07 - Hoofdstuk 7 - Hashing]]
+Vorige: [[05 - Hoofdstuk 5 - Sorteren]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[07 - Hoofdstuk 7 - Hashing]]
 
 ---
 
@@ -36,10 +36,10 @@ De "cons-cel" van bomen:
 
 - **Expressiebomen**: Bv. `(4 - 9) * (5 + 6)` wordt recursief geëvalueerd door `eval` en toont de natuurlijke kracht van recursie op bomen.
 - **Representaties**:
-  1. **Gelinkt record** *(standaard)*: `(define-record-type tree (new v l r) tree? ...)`, met `null-tree = '()`.
-  2. **Vectorieel**: index $1, 2i, 2i+1$ werkt prima voor volledige bomen, maar onvolledige bomen vereisen `'empty`-opvulling voor de gaten ("*Mind the gaps!*") en een vaste capaciteit.
-  3. **Dubbelgelinkt**: extra `parent`-pointer per knoop $\implies$ ouder vinden in $O(1)$ i.p.v. $O(n)$.
-  4. **Threaded trees**: benut ongebruikte `'()` `right`-pointers van bladeren/nodes om rechtstreeks naar de volgende node (bv. bij in-order traversal) te wijzen.
+ 1. **Gelinkt record** *(standaard)*: `(define-record-type tree (new v l r) tree? ...)`, met `null-tree = '()`.
+ 2. **Vectorieel**: index $1, 2i, 2i+1$ werkt prima voor volledige bomen, maar onvolledige bomen vereisen `'empty`-opvulling voor de gaten ("*Mind the gaps!*") en een vaste capaciteit.
+ 3. **Dubbelgelinkt**: extra `parent`-pointer per knoop $\implies$ ouder vinden in $O(1)$ i.p.v. $O(n)$.
+ 4. **Threaded trees**: benut ongebruikte `'()` `right`-pointers van bladeren/nodes om rechtstreeks naar de volgende node (bv. bij in-order traversal) te wijzen.
 
 ---
 
@@ -49,22 +49,22 @@ Er zijn twee hoofd families: **Depth-First (diepte-eerst)** en **Breadth-First (
 
 ### 1. Depth-First Traversals (DFS)
 
-| Volgorde | Actie-volgorde | Expressieboom-resultaat | Recursieve Kern |
+|Volgorde |Actie-volgorde |Expressieboom-resultaat |Recursieve Kern |
 | :--- | :--- | :--- | :--- |
 | **Pre-order** | **Node** $\to$ Links $\to$ Rechts | **Prefix-notatie** (`* - 4 9 + 5 6`) | `proc`, `(left)`, `(right)` |
-| **In-order** | Links $\to$ **Node** $\to$ Rechts | **Infix-notatie** (`4 - 9 * 5 + 6`) *(gesorteerd bij BST!)* | `(left)`, `proc`, `(right)` |
-| **Post-order** | Links $\to$ Rechts $\to$ **Node** | **Postfix-notatie** (`4 9 - 5 6 + *`) | `(left)`, `(right)`, `proc` |
+| **In-order** |Links $\to$ **Node** $\to$ Rechts | **Infix-notatie** (`4 - 9 * 5 + 6`) *(gesorteerd bij BST!)* | `(left)`, `proc`, `(right)` |
+| **Post-order** |Links $\to$ Rechts $\to$ **Node** | **Postfix-notatie** (`4 9 - 5 6 + *`) | `(left)`, `(right)`, `proc` |
 
 #### Iteratieve DFS met Expliciete `stack`
 Bij het afdalen in een boom bouwt recursie impliciet een runtime-stack op; backtracken is poppen van de stack. Dit maken we expliciet:
 - **`iterative-pre-order`**: Pop node, pas `proc` meteen toe, push eerst `right`, dán `left` (zodat `left` bovenaan ligt en als eerste gepopt wordt!).
 - **`iterative-in-order`**: Twee mutueel-recursieve hulplussen:
-  - `loop-down`: blijf linker-kinderen pushen tot er geen linkerkind meer is; roep dan `loop-up` aan.
-  - `loop-up`: pop node, pas `proc` toe. Heeft hij een rechterkind? Push `right` en roep `loop-down` aan; anders blijf in `loop-up`.
+ - `loop-down`: blijf linker-kinderen pushen tot er geen linkerkind meer is; roep dan `loop-up` aan.
+ - `loop-up`: pop node, pas `proc` toe. Heeft hij een rechterkind? Push `right` en roep `loop-down` aan; anders blijf in `loop-up`.
 - **`iterative-post-order`**: Drie lussen omdat we elke knoop 3 keer kunnen tegenkomen:
-  1. `loop-down`: daal maximaal links af; op het einde roep `loop-up-left` aan.
-  2. `loop-up-left`: pop `node`. Als hij nog een rechterkind heeft: push `node` terug, push `right`, en ga weer naar `loop-down`! Anders pas `proc` toe; als `node` het rechterkind van de nieuwe stack-top is, ga naar `loop-up-right`, anders blijf in `loop-up-left`.
-  3. `loop-up-right`: pop `node` (je kwam zeker uit rechts!), pas `proc` toe; zolang `node` een rechterkind van de stack-top is, blijf in `loop-up-right`, anders `loop-up-left`.
+ 1. `loop-down`: daal maximaal links af; op het einde roep `loop-up-left` aan.
+ 2. `loop-up-left`: pop `node`. Als hij nog een rechterkind heeft: push `node` terug, push `right`, en ga weer naar `loop-down`! Anders pas `proc` toe; als `node` het rechterkind van de nieuwe stack-top is, ga naar `loop-up-right`, anders blijf in `loop-up-left`.
+ 3. `loop-up-right`: pop `node` (je kwam zeker uit rechts!), pas `proc` toe; zolang `node` een rechterkind van de stack-top is, blijf in `loop-up-right`, anders `loop-up-left`.
 
 ### 2. Breadth-First Traversal (BFS)
 Doorloopt de boom **laag per laag**, van links naar rechts. Gebruikt een **expliciete `queue`**:
@@ -87,16 +87,16 @@ Doorloopt de boom **laag per laag**, van links naar rechts. Gebruikt een **expli
 1. **`find`**: Vergelijk sleutel met huidige node. Gelijk (`==?`) $\to$ return waarde; groter $\to$ ga rechts; kleiner $\to$ ga links; `null-tree?` $\to$ `#f`.
 2. **`insert!`**: Gebruikt **chasing `parent` + hogere-orde mutator `child!`** (`root!`, `tree:left!`, `tree:right!`). Daal af net als `find`; plak op de `null-tree`-positie een nieuwe node vast via `(child! parent (tree:new val ...))`. Bestaat de sleutel al, update dan zijn waarde.
 3. **`delete!`**: Zoekt de node (`find-node`) en schakelt `delete-node` in met **3 gevallen**:
-   - **Geval 1 (0 of alleen rechterkind)**: vervang node door `(tree:right child)` via `(child! parent ...)`.
-   - **Geval 2 (alleen linkerkind)**: vervang node door `(tree:left child)`.
-   - **Geval 3 (2 kinderen `{L, R}`)**: zoek via **`find-leftmost`** de **kleinste opvolger in de rechterdeelboom** (meest linkse knoop van rechts — die heeft gegarandeerd geen linkerkind!). Kopieer zijn waarde naar de te verwijderen knoop en koppel zijn rechterdeelboom aan zijn ouder.
+ - **Geval 1 (0 of alleen rechterkind)**: vervang node door `(tree:right child)` via `(child! parent ...)`.
+ - **Geval 2 (alleen linkerkind)**: vervang node door `(tree:left child)`.
+ - **Geval 3 (2 kinderen `{L, R}`)**: zoek via **`find-leftmost`** de **kleinste opvolger in de rechterdeelboom** (meest linkse knoop van rechts — die heeft gegarandeerd geen linkerkind!). Kopieer zijn waarde naar de te verwijderen knoop en koppel zijn rechterdeelboom aan zijn ouder.
 
 ### Dictionary via BST & Degeneratie
 - We verpakken `(key . val)` als `assoc` met `lift` (net zoals bij Priority Queues).
 - **Performantie**:
-  - Best-case: $\Omega(\log_2 n)$ | Average-case: $\approx 1.39 \log_2 n$.
-  - **Worst-case: $O(n)$**! Wanneer je gesorteerde data toevoegt, ontaardt een BST in een **gedegenereerde boom** (in feite een gelinkte lijst).
-  - Voor $n$ knopen bestaan er $\frac{1}{n+1}\binom{2n}{n}$ (Catalan-getal) mogelijke zoekbomen, waarvan $2^{n-1}$ totaal gedegenereerd zijn.
+ - Best-case: $\Omega(\log_2 n)$ |Average-case: $\approx 1.39 \log_2 n$.
+ - **Worst-case: $O(n)$**! Wanneer je gesorteerde data toevoegt, ontaardt een BST in een **gedegenereerde boom** (in feite een gelinkte lijst).
+ - Voor $n$ knopen bestaan er $\frac{1}{n+1}\binom{2n}{n}$ (Catalan-getal) mogelijke zoekbomen, waarvan $2^{n-1}$ totaal gedegenereerd zijn.
 
 ---
 
@@ -124,7 +124,7 @@ flowchart LR
         W1 --> T2["h (of h+1)"]
         W1 --> T3["h+1"]
     end
-    Enkele Linksrotatie -->|"single-rotate-left!"| Result1
+    Enkele Linksrotatie -->|"single-rotate-left!"|Result1
     subgraph Result1 ["Resultaat"]
         W2["white"] --> B2["black"]
         W2 --> T3b["h+1"]
@@ -142,16 +142,16 @@ Als er in de rechterdeelboom van `child` is toegevoegd en die is gegroeid (`#t`)
 - Was `Lhigh` $\to$ wordt **`balanced`**, return **`#f`**.
 - Was `balanced` $\to$ wordt **`Rhigh`**, return **`#t`** (boom groeide, stijg verder!).
 - Was `Rhigh` $\to$ **schending! (hoogteverschil = 2)**: inspecteer rechterkind `right` (`white`):
-  - **Geval I1 (`right` is `Rhigh`)**: groei zat in buitenste (rechter) deelboom $\implies$ **`single-rotate-left!`** + `single-rotate-left-update!` (zowel `black` als `white` worden `balanced`). Boom behoudt oude hoogte $\implies$ return **`#f`**!
-  - **Geval I2 (`right` is `Lhigh`)**: groei zat in binnenste (linker) deelboom van `right` $\implies$ **`double-rotate-right-then-left!`** + update (zie tabel hieronder). Boom behoudt oude hoogte $\implies$ return **`#f`**!
-  - *(Geval I3 waar `right` `balanced` zou zijn is **onmogelijk** na insert!)*.
+ - **Geval I1 (`right` is `Rhigh`)**: groei zat in buitenste (rechter) deelboom $\implies$ **`single-rotate-left!`** + `single-rotate-left-update!` (zowel `black` als `white` worden `balanced`). Boom behoudt oude hoogte $\implies$ return **`#f`**!
+ - **Geval I2 (`right` is `Lhigh`)**: groei zat in binnenste (linker) deelboom van `right` $\implies$ **`double-rotate-right-then-left!`** + update (zie tabel hieronder). Boom behoudt oude hoogte $\implies$ return **`#f`**!
+ - *(Geval I3 waar `right` `balanced` zou zijn is **onmogelijk** na insert!)*.
 
 *(Bij invoegen links: volledig symmetrisch via `check-after-insert-left`)*.
 
 #### Balans-update Tabel voor `double-rotate-right-then-left-update!` (`black`, `white`, `grey`)
 `grey` (het linkerkind van `white`) wordt de nieuwe wortel en wordt altijd `balanced`:
 
-| Oude balans van `grey` | Nieuwe `white` | Nieuwe `black` | Nieuwe `grey` |
+|Oude balans van `grey` |Nieuwe `white` |Nieuwe `black` |Nieuwe `grey` |
 | :--- | :---: | :---: | :---: |
 | **`Lhigh`** | `Rhigh` | `balanced` | `balanced` |
 | **`balanced`** | `balanced` | `balanced` | `balanced` |
@@ -166,24 +166,24 @@ Stel dat er in de **linkerdeelboom** van `child` is verwijderd en die is gekromp
 - Was `child` `Lhigh` $\to$ wordt **`balanced`**, return **`#t`** (boom is gekrompen, meld aan ouder!).
 - Was `child` `balanced` $\to$ wordt **`Rhigh`**, return **`#f`** (hoogte veranderde niet!).
 - Was `child` `Rhigh` $\to$ **schending!** Kijk naar `right` (`white`):
-  - **Geval D1 (`right` is `Rhigh`)**: `single-rotate-left!` + update (`black`/`white` $\to$ `balanced`). De boom **krimpt** $\implies$ return **`#t`**!
-  - **Geval D2 (`right` is `Lhigh`)**: `double-rotate-right-then-left!` + update. De boom **krimpt** $\implies$ return **`#t`**!
-  - **Geval D3 (`right` is `balanced` — *enkel mogelijk bij delete!*)**: `single-rotate-left!` + update (`black` wordt `Rhigh`, `white` wordt `Lhigh`). De boom **krimpt NIET** $\implies$ return **`#f`** (`(not (eq? right-bal balanced))`)!
+ - **Geval D1 (`right` is `Rhigh`)**: `single-rotate-left!` + update (`black`/`white` $\to$ `balanced`). De boom **krimpt** $\implies$ return **`#t`**!
+ - **Geval D2 (`right` is `Lhigh`)**: `double-rotate-right-then-left!` + update. De boom **krimpt** $\implies$ return **`#t`**!
+ - **Geval D3 (`right` is `balanced` — *enkel mogelijk bij delete!*)**: `single-rotate-left!` + update (`black` wordt `Rhigh`, `white` wordt `Lhigh`). De boom **krimpt NIET** $\implies$ return **`#f`** (`(not (eq? right-bal balanced))`)!
 
 ---
 
 ## 6.5 Vergelijking van Dictionary Implementaties (t/m H6)
 
-| Implementatie | `insert!` (worst / avg) | `delete!` (worst / avg) | `find` (worst / avg) | Extra |
+|Implementatie | `insert!` (worst / avg) | `delete!` (worst / avg) | `find` (worst / avg) |Extra |
 | :--- | :---: | :---: | :---: | :--- |
 | **Gewone Lijst** | $O(1)$ / $O(1)$ | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | — |
-| **Sorted List (gelinkt)** | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | Flexibele grootte |
-| **Sorted List (vector)** | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | $O(\log n)$ / $O(\log n)$ | Vaste capaciteit |
-| **BST** | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | Kan ontaarden |
+| **Sorted List (gelinkt)** | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ |Flexibele grootte |
+| **Sorted List (vector)** | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | $O(\log n)$ / $O(\log n)$ |Vaste capaciteit |
+| **BST** | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ |Kan ontaarden |
 | **AVL-boom** | **$O(\log n)$ / $O(\log n)$** | **$O(\log n)$ / $O(\log n)$** | **$O(\log n)$ / $O(\log n)$** | $\le 1.44 \log_2 n$; eist `<<?` |
 
 > *Kunnen we nóg sneller dan de $\Omega(\log n)$-ondergrens van comparatief zoeken? **JA — met Hashing (Hoofdstuk 7)!***
 
 ---
 
-[[05 - Hoofdstuk 5 - Sorteren|⬅️ Hoofdstuk 5]] | [[07 - Hoofdstuk 7 - Hashing|Hoofdstuk 7 ➡️]]
+[[05 - Hoofdstuk 5 - Sorteren|← Hoofdstuk 5]] | [[07 - Hoofdstuk 7 - Hashing|Hoofdstuk 7 →]]

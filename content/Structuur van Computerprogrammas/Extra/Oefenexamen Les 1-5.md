@@ -5,11 +5,11 @@ type: oefenexamen
 lessen: 1-5
 datum: 2026-10-06
 tags:
-  - structuur-van-computerprogrammas
-  - unief
-  - oefenexamen
-  - examen
-  - scheme
+ - structuur-van-computerprogrammas
+ - unief
+ - oefenexamen
+ - examen
+ - scheme
 ---
 
 > [!info] Instructies
@@ -19,12 +19,12 @@ tags:
 > - De **oplossingen** staan onderaan in ingeklapte blokken. Open ze pas als je klaar bent!
 > - Leerstof: [[Samenvatting Les 1-5]]
 
-| Deel | Onderwerp | Vragen | Punten |
+|Deel |Onderwerp |Vragen |Punten |
 | --- | --- | --- | --- |
-| A | Theorie en begrippen | 1 – 6 | 10 |
-| B | Code lezen en evalueren | 7 – 12 | 15 |
-| C | Processen en efficiëntie | 13 – 16 | 11 |
-| D | Zelf programmeren | 17 – 20 | 14 |
+|A |Theorie en begrippen |1 – 6 |10 |
+|B |Code lezen en evalueren |7 – 12 |15 |
+|C |Processen en efficiëntie |13 – 16 |11 |
+|D |Zelf programmeren |17 – 20 |14 |
 | | | **Totaal** | **50** |
 
 ---
@@ -254,7 +254,7 @@ b) Schrijf een tweede versie `(macht-iter b n)` die een **iteratief proces** gen
 ### Vraag 19 (3 pt)
 
 a) Schrijf een procedure `(som-cijfers n)` die de som van de cijfers van een natuurlijk getal berekent.
-   *Hint:* `(modulo 1234 10)` → `4` en `(quotient 1234 10)` → `123`.
+ *Hint:* `(modulo 1234 10)` → `4` en `(quotient 1234 10)` → `123`.
 b) Genereert jouw procedure een recursief of een iteratief proces? Waarom?
 
 ```scheme
@@ -348,9 +348,9 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > [!success]- Vraag 12
 > ```text
 > (som-kwadraten (+ 1 1) 3)
-> → (som-kwadraten 2 3)                 ; argumenten uitrekenen
-> → (+ (kwadraat 2) (kwadraat 3))       ; a → 2, b → 3 invullen in de body
-> → (+ (* 2 2) (* 3 3))                 ; x invullen in de body van kwadraat
+> → (som-kwadraten 2 3) ; argumenten uitrekenen
+> → (+ (kwadraat 2) (kwadraat 3)) ; a → 2, b → 3 invullen in de body
+> → (+ (* 2 2) (* 3 3)) ; x invullen in de body van kwadraat
 > → (+ 4 9)
 > → 13
 > ```
@@ -384,9 +384,9 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > a)
 > ```mermaid
 > flowchart BT
->     E1["E1: (som-kwadraten 2 3)<br/>a → 2, b → 3"] --> G["Globale omgeving<br/>kwadraat → procedure<br/>som-kwadraten → procedure<br/>+, * → ingebouwd"]
->     E2["E2: (kwadraat 2)<br/>x → 2"] --> G
->     E3["E3: (kwadraat 3)<br/>x → 3"] --> G
+> E1["E1: (som-kwadraten 2 3)<br/>a → 2, b → 3"] --> G["Globale omgeving<br/>kwadraat → procedure<br/>som-kwadraten → procedure<br/>+, * → ingebouwd"]
+> E2["E2: (kwadraat 2)<br/>x → 2"] --> G
+> E3["E3: (kwadraat 3)<br/>x → 3"] --> G
 > ```
 > b) Naar de **globale omgeving**. Een nieuw blad hangt aan de omgeving waarin de procedure **gedefinieerd** werd, niet waar ze **opgeroepen** wordt. `kwadraat` werd globaal gedefinieerd. Dat is precies lexicale scope: `kwadraat` kan `a` en `b` dus niet zien.
 > c) Ze verdwijnen zodra de oproep afgelopen is; het geheugen wordt vrijgemaakt (*garbage collection*).
@@ -404,9 +404,9 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > [!success]- Vraag 17
 > ```scheme
 > (define (max-van-drie a b c)
->   (cond ((and (>= a b) (>= a c)) a)
->         ((>= b c) b)
->         (else c)))
+> (cond ((and (>= a b) (>= a c)) a)
+> ((>= b c) b)
+> (else c)))
 > ```
 > **Puntenverdeling:** correcte `cond`-structuur (1), juiste logica, ook bij gelijke waarden: gebruik `>=` en niet `>` (1), `else` als laatste clausule (1).
 > Geneste `if`'s werken ook, maar zijn minder leesbaar.
@@ -415,18 +415,18 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > a) Recursief proces:
 > ```scheme
 > (define (macht b n)
->   (if (= n 0)
->       1                            ; basisclausule
->       (* b (macht b (- n 1)))))    ; inductieclausule
+> (if (= n 0)
+> 1 ; basisclausule
+> (* b (macht b (- n 1))))) ; inductieclausule
 > ```
 > b) Iteratief proces:
 > ```scheme
 > (define (macht-iter b n)
->   (define (iter teller resultaat)
->     (if (= teller 0)
->         resultaat
->         (iter (- teller 1) (* resultaat b))))
->   (iter n 1))
+> (define (iter teller resultaat)
+> (if (= teller 0)
+> resultaat
+> (iter (- teller 1) (* resultaat b))))
+> (iter n 1))
 > ```
 > Controle: `(iter 4 1)` → `(iter 3 3)` → `(iter 2 9)` → `(iter 1 27)` → `(iter 0 81)` → `81`.
 > **Puntenverdeling:** per versie basisclausule (0,5), correcte recursieve stap (1), correcte startwaarden of oproep (0,5).
@@ -435,20 +435,20 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > a)
 > ```scheme
 > (define (som-cijfers n)
->   (if (< n 10)
->       n
->       (+ (modulo n 10) (som-cijfers (quotient n 10)))))
+> (if (< n 10)
+> n
+> (+ (modulo n 10) (som-cijfers (quotient n 10)))))
 > ```
 > b) Een **recursief** proces: na de recursieve oproep moet nog `(+ (modulo n 10) …)` gebeuren.
 >
 > Iteratieve versie (ook goed):
 > ```scheme
 > (define (som-cijfers-iter n)
->   (define (iter rest som)
->     (if (= rest 0)
->         som
->         (iter (quotient rest 10) (+ som (modulo rest 10)))))
->   (iter n 0))
+> (define (iter rest som)
+> (if (= rest 0)
+> som
+> (iter (quotient rest 10) (+ som (modulo rest 10)))))
+> (iter n 0))
 > ```
 > `(iter 1234 0)` → `(iter 123 4)` → `(iter 12 7)` → `(iter 1 9)` → `(iter 0 10)` → `10`
 
@@ -456,16 +456,16 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 > a)
 > ```scheme
 > (define (derdemachtswortel x)
->   (define epsilon 0.001)
->   (define (goed-genoeg? gok)
->     (< (abs (- (* gok gok gok) x)) epsilon))
->   (define (verbeter gok)
->     (/ (+ (/ x (* gok gok)) (* 2 gok)) 3))
->   (define (probeer gok)
->     (if (goed-genoeg? gok)
->         gok
->         (probeer (verbeter gok))))
->   (probeer 1.0))
+> (define epsilon 0.001)
+> (define (goed-genoeg? gok)
+> (< (abs (- (* gok gok gok) x)) epsilon))
+> (define (verbeter gok)
+> (/ (+ (/ x (* gok gok)) (* 2 gok)) 3))
+> (define (probeer gok)
+> (if (goed-genoeg? gok)
+> gok
+> (probeer (verbeter gok))))
+> (probeer 1.0))
 > ```
 > b) In `verbeter` is `x` vrij (en ook `/`, `+` en `*`). Scheme vindt `x` via **lexicale scope** in de omliggende procedure `derdemachtswortel`; de operatoren in de globale omgeving. `probeer` genereert een **iteratief** proces: de recursieve oproep is de laatste stap.
 >
@@ -475,12 +475,12 @@ b) Welke variabele(n) zijn **vrij** in `verbeter`, en waar vindt Scheme ze? Gene
 
 ## Puntentabel
 
-| Deel | Max | Mijn score |
+|Deel |Max |Mijn score |
 | --- | --- | --- |
-| A: Theorie | 10 | |
-| B: Code lezen | 15 | |
-| C: Processen | 11 | |
-| D: Programmeren | 14 | |
+|A: Theorie |10 | |
+|B: Code lezen |15 | |
+|C: Processen |11 | |
+|D: Programmeren |14 | |
 | **Totaal** | **50** | |
 | **Op 20** (totaal ÷ 2,5) | **20** | |
 

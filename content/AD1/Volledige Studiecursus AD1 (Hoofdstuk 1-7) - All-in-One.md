@@ -4,13 +4,13 @@ vak: "Algoritmen en Datastructuren 1 (AD1)"
 doelgroep: "Eerste keer studeren — volledig zelfstandig te lezen"
 taal: "Nederlands / R7RS Scheme"
 tags:
-  - AD1
-  - studieboek
-  - all-in-one
-  - obsidian
+ - AD1
+ - studieboek
+ - all-in-one
+ - obsidian
 aliases:
-  - Volledige Studiecursus AD1
-  - AD1 All-in-One
+ - Volledige Studiecursus AD1
+ - AD1 All-in-One
 ---
 
 > [!TIP] Welkom bij dit All-in-One Studieboek!
@@ -22,54 +22,54 @@ aliases:
 
 ---
 
-## 🗺️ Inhoudstafel
+## Inhoudstafel
 
-- [[#🎯 Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)|🎯 Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)]]
+- [[#Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)|Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)]]
 - [[#Hoofdstuk 1: Inleiding — Data, Abstractie & Performantie|Hoofdstuk 1: Inleiding — Data, Abstractie & Performantie]]
-  - [[#1.1 Basisvocabulaire: Data & Algoritmen|1.1 Basisvocabulaire: Data & Algoritmen]]
-  - [[#1.2 Abstractie & Abstracte Datatypes (ADT's)|1.2 Abstractie & Abstracte Datatypes (ADT's)]]
-  - [[#1.3 Opslagdatastructuren, Genericiteit & het Dictionary ADT|1.3 Opslagdatastructuren, Genericiteit & het Dictionary ADT]]
-  - [[#1.4 Performantie van Algoritmen (Tijd & Geheugen)|1.4 Performantie van Algoritmen (Tijd & Geheugen)]]
+ - [[#1.1 Basisvocabulaire: Data & Algoritmen|1.1 Basisvocabulaire: Data & Algoritmen]]
+ - [[#1.2 Abstractie & Abstracte Datatypes (ADT's)|1.2 Abstractie & Abstracte Datatypes (ADT's)]]
+ - [[#1.3 Opslagdatastructuren, Genericiteit & het Dictionary ADT|1.3 Opslagdatastructuren, Genericiteit & het Dictionary ADT]]
+ - [[#1.4 Performantie van Algoritmen (Tijd & Geheugen)|1.4 Performantie van Algoritmen (Tijd & Geheugen)]]
 - [[#Hoofdstuk 2: Strings en Patroonherkenning|Hoofdstuk 2: Strings en Patroonherkenning]]
-  - [[#2.1 Characters en Strings in Scheme|2.1 Characters en Strings in Scheme]]
-  - [[#2.2 Het Patroonherkenningsprobleem|2.2 Het Patroonherkenningsprobleem]]
-  - [[#2.3 Het Brutekracht Algoritme|2.3 Het Brutekracht Algoritme]]
-  - [[#2.4 Het QuickSearch Algoritme (Sunday, 1990)|2.4 Het QuickSearch Algoritme (Sunday, 1990)]]
-  - [[#2.5 Het Knuth-Morris-Pratt (KMP) Algoritme (1977)|2.5 Het Knuth-Morris-Pratt (KMP) Algoritme (1977)]]
+ - [[#2.1 Characters en Strings in Scheme|2.1 Characters en Strings in Scheme]]
+ - [[#2.2 Het Patroonherkenningsprobleem|2.2 Het Patroonherkenningsprobleem]]
+ - [[#2.3 Het Brutekracht Algoritme|2.3 Het Brutekracht Algoritme]]
+ - [[#2.4 Het QuickSearch Algoritme (Sunday, 1990)|2.4 Het QuickSearch Algoritme (Sunday, 1990)]]
+ - [[#2.5 Het Knuth-Morris-Pratt (KMP) Algoritme (1977)|2.5 Het Knuth-Morris-Pratt (KMP) Algoritme (1977)]]
 - [[#Hoofdstuk 3: Lineaire Datastructuren|Hoofdstuk 3: Lineaire Datastructuren]]
-  - [[#3.1 Naakte Structuren vs. Headed Structures|3.1 Naakte Structuren vs. Headed Structures]]
-  - [[#3.2 Positionele Lijsten (4 Implementaties)|3.2 Positionele Lijsten (4 Implementaties)]]
-  - [[#3.3 De Constructiefout & Variaties (`list-with-current` / `ranked-list`)|3.3 De Constructiefout & Variaties (Current / Ranked)]]
-  - [[#3.4 Zoeken in Lineaire Datastructuren|3.4 Zoeken in Lineaire Datastructuren]]
-  - [[#3.5 Ringen (`ring`)|3.5 Ringen]]
+ - [[#3.1 Naakte Structuren vs. Headed Structures|3.1 Naakte Structuren vs. Headed Structures]]
+ - [[#3.2 Positionele Lijsten (4 Implementaties)|3.2 Positionele Lijsten (4 Implementaties)]]
+ - [[#3.3 De Constructiefout & Variaties (`list-with-current` / `ranked-list`)|3.3 De Constructiefout & Variaties (Current / Ranked)]]
+ - [[#3.4 Zoeken in Lineaire Datastructuren|3.4 Zoeken in Lineaire Datastructuren]]
+ - [[#3.5 Ringen (`ring`)|3.5 Ringen]]
 - [[#Hoofdstuk 4: Lineaire Abstracte Datatypes|Hoofdstuk 4: Lineaire Abstracte Datatypes]]
-  - [[#4.1 Stacks (Stapels — LIFO)|4.1 Stacks (Stapels — LIFO)]]
-  - [[#4.2 Queues (Wachtrijen — FIFO)|4.2 Queues (Wachtrijen — FIFO)]]
-  - [[#4.3 Prioriteitenqueues (HPFO)|4.3 Prioriteitenqueues (HPFO)]]
-  - [[#4.4 Heaps & Heapify|4.4 Heaps & Heapify]]
+ - [[#4.1 Stacks (Stapels — LIFO)|4.1 Stacks (Stapels — LIFO)]]
+ - [[#4.2 Queues (Wachtrijen — FIFO)|4.2 Queues (Wachtrijen — FIFO)]]
+ - [[#4.3 Prioriteitenqueues (HPFO)|4.3 Prioriteitenqueues (HPFO)]]
+ - [[#4.4 Heaps & Heapify|4.4 Heaps & Heapify]]
 - [[#Hoofdstuk 5: Sorteren|Hoofdstuk 5: Sorteren]]
-  - [[#5.1 Terminologie & Concepten|5.1 Terminologie & Concepten]]
-  - [[#5.2 Simpele Sorteeralgoritmen ($O(n^2)$)|5.2 Simpele Sorteeralgoritmen ($O(n^2)$)]]
-  - [[#5.3 Geavanceerde Sorteeralgoritmen ($O(n \log n)$)|5.3 Geavanceerde Sorteeralgoritmen ($O(n \log n)$)]]
-  - [[#5.4 Theoretische Beperking: Ondergrens $\Omega(n \log n)$|5.4 Theoretische Beperking: Ondergrens $\Omega(n \log n)$]]
-  - [[#5.5 Lineaire (Niet-Comparatieve) Sorteeralgoritmen|5.5 Lineaire (Niet-Comparatieve) Sorteeralgoritmen]]
+ - [[#5.1 Terminologie & Concepten|5.1 Terminologie & Concepten]]
+ - [[#5.2 Simpele Sorteeralgoritmen ($O(n^2)$)|5.2 Simpele Sorteeralgoritmen ($O(n^2)$)]]
+ - [[#5.3 Geavanceerde Sorteeralgoritmen ($O(n \log n)$)|5.3 Geavanceerde Sorteeralgoritmen ($O(n \log n)$)]]
+ - [[#5.4 Theoretische Beperking: Ondergrens $\Omega(n \log n)$|5.4 Theoretische Beperking: Ondergrens $\Omega(n \log n)$]]
+ - [[#5.5 Lineaire (Niet-Comparatieve) Sorteeralgoritmen|5.5 Lineaire (Niet-Comparatieve) Sorteeralgoritmen]]
 - [[#Hoofdstuk 6: Bomen|Hoofdstuk 6: Bomen]]
-  - [[#6.1 Structuur & Representaties van Bomen|6.1 Structuur & Representaties van Bomen]]
-  - [[#6.2 Doorlopen van Bomen (*Traversals*)|6.2 Doorlopen van Bomen (Traversals)]]
-  - [[#6.3 Binaire Zoekbomen (BST's)|6.3 Binaire Zoekbomen (BST's)]]
-  - [[#6.4 AVL-Bomen (Zelfbalancerende Zoekbomen)|6.4 AVL-Bomen (Zelfbalancerende Zoekbomen)]]
+ - [[#6.1 Structuur & Representaties van Bomen|6.1 Structuur & Representaties van Bomen]]
+ - [[#6.2 Doorlopen van Bomen (*Traversals*)|6.2 Doorlopen van Bomen (Traversals)]]
+ - [[#6.3 Binaire Zoekbomen (BST's)|6.3 Binaire Zoekbomen (BST's)]]
+ - [[#6.4 AVL-Bomen (Zelfbalancerende Zoekbomen)|6.4 AVL-Bomen (Zelfbalancerende Zoekbomen)]]
 - [[#Hoofdstuk 7: Hashing|Hoofdstuk 7: Hashing]]
-  - [[#7.1 Basisidee, Load Factor & Funneling|7.1 Basisidee, Load Factor & Funneling]]
-  - [[#7.2 Collision Resolution Strategieën|7.2 Collision Resolution Strategieën]]
-  - [[#7.3 Hashfuncties|7.3 Hashfuncties]]
-  - [[#7.4 Geordende vs. Ongeordende Dictionaries|7.4 Geordende vs. Ongeordende Dictionaries]]
-- [[#⚙️ Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen|⚙️ Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen]]
-- [[#📖 Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)|📖 Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)]]
-- [[#⚡ Aparte Sectie: Master Cheatsheet|⚡ Aparte Sectie: Master Cheatsheet]]
+ - [[#7.1 Basisidee, Load Factor & Funneling|7.1 Basisidee, Load Factor & Funneling]]
+ - [[#7.2 Collision Resolution Strategieën|7.2 Collision Resolution Strategieën]]
+ - [[#7.3 Hashfuncties|7.3 Hashfuncties]]
+ - [[#7.4 Geordende vs. Ongeordende Dictionaries|7.4 Geordende vs. Ongeordende Dictionaries]]
+- [[#Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen|Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen]]
+- [[#Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)|Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)]]
+- [[#Aparte Sectie: Master Cheatsheet|Aparte Sectie: Master Cheatsheet]]
 
 ---
 
-## 🎯 Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)
+## Voorblad & Studiestrategie (Voor een Eerste Keer Studeren)
 
 ### Waar gaat dit vak eigenlijk over?
 Stel dat je een Spotify-app bouwt met 100 miljoen liedjes. Hoe vind je een specifiek liedje in een fractie van een milliseconde? Hoe sorteer je een afspeellijst zonder minutenlang te wachten? Hoe houd je een wachtrij van taken bij?
@@ -86,9 +86,9 @@ flowchart LR
     H1 --> H3["H3: Lineaire Datastructuren"]
     H3 --> H4["H4: Stack, Queue, PQ & Heap"]
     H3 --> H5["H5: Sorteren (O(n²) → O(n log n) → O(n))"]
-    H4 -->|Heapify & delete!| H5
-    H4 -->|Stack & Queue| H6["H6: Bomen, BST & AVL"]
-    H6 -->|Kan het sneller dan O(log n)?| H7["H7: Hashing (O(1))"]
+    H4 -->|Heapify & delete!|H5
+    H4 -->|Stack & Queue|H6["H6: Bomen, BST & AVL"]
+    H6 -->|Kan het sneller dan O(log n)?|H7["H7: Hashing (O(1))"]
 ```
 
 ---
@@ -99,27 +99,27 @@ flowchart LR
 > Lees een hoofdstuk **niet** in één ruk om alles meteen te memoriseren. Pak elk hoofdstuk in **4 kleine rondes** aan:
 
 #### Ronde 1: Begrijp het "Waarom" en het Idee op Papier *(30 min/hoofdstuk)*
-- Lees voor een nieuw onderwerp altijd eerst de **💡 Intuïtie** en het **🔍 Uitgewerkt Voorbeeld**.
+- Lees voor een nieuw onderwerp altijd eerst de ** Intuïtie** en het ** Uitgewerkt Voorbeeld**.
 - Sla de Scheme-code in ronde 1 nog even over! Zorg eerst dat je met **pen en papier** snapt wat het algoritme doet. *Voorbeeld*: kun je een reeks getallen met QuickSort op papier partitioneren, of een waarde invoegen in een AVL-boom en zien waarom hij scheef hangt? Zo ja, dan wordt de code straks kinderspel.
 
 #### Ronde 2: Leer de 7 Scheme-Idiomen vóór je Code Blokkeert *(zie Aparte Sectie)*
 Veel beginnende studenten schrikken van de Scheme-code in dit boek omdat de auteurs (De Meuter & Nicolay) geavanceerde Scheme-trucs gebruiken (zoals een procedure `child!` meegeven als argument, of `vector-ref` lokaal herdefiniëren).
-- **Tip**: Lees vóór Hoofdstuk 3 eerst even de lijst met **de 7 Scheme-idiomen** in de aparte sectie [[#⚙️ Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen]]. Als je die 7 patronen kent, herken je ze in elk hoofdstuk meteen terug!
+- **Tip**: Lees vóór Hoofdstuk 3 eerst even de lijst met **de 7 Scheme-idiomen** in de aparte sectie [[#Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen]]. Als je die 7 patronen kent, herken je ze in elk hoofdstuk meteen terug!
 
 #### Ronde 3: Lees de Code Regel voor Regel & Tel de Complexiteit
 - Kijk bij elke procedure naar drie dingen:
-  1. **Wat is de representatie?** (Welke velden zitten in het `define-record-type`?)
-  2. **Wat is de lus / recursie?** (Hoe verandert de variabele per stap, en wanneer stopt hij?)
-  3. **Wat is de performantie ($O, \Omega, \Theta$) en het geheugengebruik?** (Probeer zelf de vuistregels uit H1 toe te passen voordat je het antwoord leest).
+ 1. **Wat is de representatie?** (Welke velden zitten in het `define-record-type`?)
+ 2. **Wat is de lus / recursie?** (Hoe verandert de variabele per stap, en wanneer stopt hij?)
+ 3. **Wat is de performantie ($O, \Omega, \Theta$) en het geheugengebruik?** (Probeer zelf de vuistregels uit H1 toe te passen voordat je het antwoord leest).
 
 #### Ronde 4: Actief Oefenen & Bewijzen Reproduceren
 Doe je notities dicht en test jezelf op deze 3 pijlers:
 1. **Manuele Traces**:
-   - Stel zelf een QuickSearch shift-tabel en KMP $\sigma$-tabel op voor een willekeurig woord (bv. `"abracadabra"` of `"bananas"`).
-   - Bouw een Heap met `heapify` en haal er 2 keer het minimum uit (`delete!`).
-   - Voer één ronde QuickSort (incl. sentinel swap!), MergeSort, RadixSort en CountingSort uit.
-   - Doe 4 invoegingen en 2 verwijderingen op een AVL-boom (noteer telkens **I1/I2** of **D1/D2/D3**).
-   - Steek 6 getallen in een hashtabel van grootte $M=7$ of $M=10$ met Linear Probing, Quadratic Probing en Double Hashing, verwijder er één (tombstone!), en zoek een volgend getal op.
+ - Stel zelf een QuickSearch shift-tabel en KMP $\sigma$-tabel op voor een willekeurig woord (bv. `"abracadabra"` of `"bananas"`).
+ - Bouw een Heap met `heapify` en haal er 2 keer het minimum uit (`delete!`).
+ - Voer één ronde QuickSort (incl. sentinel swap!), MergeSort, RadixSort en CountingSort uit.
+ - Doe 4 invoegingen en 2 verwijderingen op een AVL-boom (noteer telkens **I1/I2** of **D1/D2/D3**).
+ - Steek 6 getallen in een hashtabel van grootte $M=7$ of $M=10$ met Linear Probing, Quadratic Probing en Double Hashing, verwijder er één (tombstone!), en zoek een volgend getal op.
 2. **De 6 Kernbewijzen**: Schrijf elk bewijs in eigen woorden + formules op een leeg blad.
 3. **Woordenlijst & Cheatsheet Check**: Kijk in de Cheatsheet achteraan naar een tabel zonder de cellen te zien en test of je de complexiteit, stabiliteit en in-place-heid van elk algoritme kunt beredeneren (niet gokken!).
 
@@ -136,23 +136,23 @@ Doe je notities dicht en test jezelf op deze 3 pijlers:
 
 ## 1.1 Basisvocabulaire: Data & Algoritmen
 
-### 💡 Intuïtie
+### Intuïtie
 Om precies over programma's te kunnen praten, hebben we exacte woorden nodig. Een programma is ruwweg een **recept (algoritme)** dat werkt op **ingrediënten (data)**. Sommige ingrediënten zijn ondeelbare bouwstenen; andere bouw je zelf uit kleinere stukken.
 
 ### 1.1.1 Primitieve vs. Samengestelde Data
 - **Primitieve datawaarden**: Datawaarden die in de taal (hier R7RS Scheme) **niet verder afbreekbaar** zijn.
-  - *Voorbeelden*: getallen (`4`, `3.14`, `22/7`, `0+4i`), booleans (`#t`, `#f`), symbolen (`'a-symbol`), karakters (`#\a`, `#\newline`, `#\space`) en ingebouwde procedures (`abs`, `+`).
+ - *Voorbeelden*: getallen (`4`, `3.14`, `22/7`, `0+4i`), booleans (`#t`, `#f`), symbolen (`'a-symbol`), karakters (`#\a`, `#\newline`, `#\space`) en ingebouwde procedures (`abs`, `+`).
 - **Samengestelde data (= Datastructuur)**: Data die opgebouwd wordt uit primitieve (of andere samengestelde) waarden met behulp van een **dataconstructor**. Samengestelde data is dus **wél afbreekbaar** in de taal.
-  - *Voorbeelden*: `(cons 1 2)`, `#("one" "two" "three")`, `"hallo"`.
+ - *Voorbeelden*: `(cons 1 2)`, `#("one" "two" "three")`, `"hallo"`.
 
 ### Procedures die op Datastructuren Werken
 Elke dataconstructor doet in het geheugen twee dingen: **geheugen reserveren** + **onderdelen initialiseren**.
 1. **Constructoren**:
-   - *Letterlijke constructoren*: `"tekst"`, `#(1 2 3)`
-   - *Procedurele constructoren*: `(cons 1 2)`, `(vector 1 2)`, `(make-vector 10)`, `(make-string 5 #\space)`
+ - *Letterlijke constructoren*: `"tekst"`, `#(1 2 3)`
+ - *Procedurele constructoren*: `(cons 1 2)`, `(vector 1 2)`, `(make-vector 10)`, `(make-string 5 #\space)`
 2. **Accessoren (Getters)**: Lezen de onderdelen uit zonder iets te veranderen (`car`, `cdr`, `vector-ref`, `string-ref`).
 3. **Mutatoren (Setters)**: Overschrijven een onderdeel in het geheugen (`set-car!`, `set-cdr!`, `vector-set!`).
-   - Heeft een structuur **geen** mutatoren (zoals letterlijke strings in Scheme), dan noemen we haar **immutable** (onveranderlijk).
+ - Heeft een structuur **geen** mutatoren (zoals letterlijke strings in Scheme), dan noemen we haar **immutable** (onveranderlijk).
 4. **Operaties**: Werken op de datastructuur zonder dat de gebruiker de interne bouwstenen hoeft te zien (bv. `reverse`, `member`).
 
 ### Datatypes & Predicaten
@@ -166,9 +166,9 @@ Per datatype hebben (en maken) we een **type-predicaat**: `number?`, `boolean?`,
 ### 1.1.2 Algoritmen en Algoritmische Constructoren
 Het woord *algoritme* stamt af van de 9e-eeuwse Perzische wiskundige *Abu Abdullah Muhammad ibn Musa al-Khwarizmi*. Technisch is een algoritme een **algemene en berekenbare procedure** om een probleem op te lossen:
 1. **Algemeenheid (*Generality*)**: Moet werken op alle geldige invoerwaarden van het beoogde datatype.
-   - *Tegenvoorbeeld*: Een `fac`-procedure die bij oneven getallen `(error "It's odd!")` gooit is wel berekenbaar, maar **géén algoritme** voor faculteiten omdat ze niet algemeen genoeg is.
+ - *Tegenvoorbeeld*: Een `fac`-procedure die bij oneven getallen `(error "It's odd!")` gooit is wel berekenbaar, maar **géén algoritme** voor faculteiten omdat ze niet algemeen genoeg is.
 2. **Berekenbaarheid (*Computability*)**: Moet stap voor stap mechanisch uitvoerbaar zijn door een computer.
-   - *Tegenvoorbeeld*: "Bel het orakel van Delphi om een bankpincode te raden" is een algemene beschrijving, maar niet berekenbaar.
+ - *Tegenvoorbeeld*: "Bel het orakel van Delphi om een bankpincode te raden" is een algemene beschrijving, maar niet berekenbaar.
 
 Net als bij data hebben we:
 - **Primitieve algoritmen**: Niet afbreekbaar in Scheme (`+`, `*`, `=`, `abs`).
@@ -181,32 +181,32 @@ Net als bij data hebben we:
 
 ## 1.2 Abstractie & Abstracte Datatypes (ADT's)
 
-### 💡 Intuïtie
-Stel dat je in een groot programma een complex getal $(a + bi)$ voorstelt als een Scheme-lijstje `(list 'complex a b)` en overal in je code `(cadr c)` en `(caddr c)` schrijft om het reële en imaginaire deel op te halen. Als je later ontdekt dat een *record* veel netter of sneller is, moet je **heel je programma** aanpassen!  
+### Intuïtie
+Stel dat je in een groot programma een complex getal $(a + bi)$ voorstelt als een Scheme-lijstje `(list 'complex a b)` en overal in je code `(cadr c)` en `(caddr c)` schrijft om het reële en imaginaire deel op te halen. Als je later ontdekt dat een *record* veel netter of sneller is, moet je **heel je programma** aanpassen! 
 De oplossing is **abstractie**: verberg *hoe* iets gemaakt is achter een duidelijke naam en belofte (*wat* het doet).
 
 ### Procedurele Abstractie & Proceduretypes
 - **Procedurele abstractie**: Een betekenisvolle naam geven aan een samengestelde procedure (bv. `fib`). Dit verdeelt programmeurs in twee rollen: de **gebruiker** (roept `(fib 10)` aan) en de **implementator** (mag de trage boomrecursieve `fib` achteraf vervangen door een snelle iteratieve versie zonder dat de gebruiker zijn code moet wijzigen!).
 - **Proceduretype**: Een formele notatie *(géén Scheme-code!)* die aangeeft wat er in en uit een procedure gaat:
-  ```text
+ ```text
   (argtype1 argtype2 ... argtypen -> result-type)
-  ```
-  - `sin`: `(number -> number)`
-  - `car`: `(pair -> any)`
-  - `append`: `(pair pair -> pair)`
-  - `+`: `(number ... number -> number)`
-  - **Hogere-orde procedure**: neemt zelf een procedure als argument, bv. de nulpuntzoeker `zero`:
+ ```
+ - `sin`: `(number -> number)`
+ - `car`: `(pair -> any)`
+ - `append`: `(pair pair -> pair)`
+ - `+`: `(number ... number -> number)`
+ - **Hogere-orde procedure**: neemt zelf een procedure als argument, bv. de nulpuntzoeker `zero`:
     `((number -> number) number number number -> number)`
 
 ### Data Abstractie & het Concept ADT
 - **Data abstractie**: Een betekenisvolle naam geven aan samengestelde data én aan alle operaties die erop mogen werken.
 - **Abstract Datatype (ADT)**: Bestaat uit een **naam** voor een datatype plus een reeks **proceduretypes** voor alle constructoren, accessoren, mutatoren en operaties.
-  - Dit realiseert **Separation of Concerns** (Edsger Dijkstra, 1974) en **Programming with Abstract Data Types** (Barbara Liskov, 1974): de grens tussen gebruiker en implementator heet de **abstractiebarrière**.
+ - Dit realiseert **Separation of Concerns** (Edsger Dijkstra, 1974) en **Programming with Abstract Data Types** (Barbara Liskov, 1974): de grens tussen gebruiker en implementator heet de **abstractiebarrière**.
 
-| Niveau | Data | Algoritmen |
+|Niveau |Data |Algoritmen |
 | :--- | :--- | :--- |
-| **Primitief** | Primitieve data (`3`, `#t`) | Ingebouwde procedures (`+`, `abs`) |
-| **Samengesteld** | Datastructuur (`pair`, `vector`) | Zelf geschreven procedures |
+| **Primitief** |Primitieve data (`3`, `#t`) |Ingebouwde procedures (`+`, `abs`) |
+| **Samengesteld** |Datastructuur (`pair`, `vector`) |Zelf geschreven procedures |
 | **Abstractie** | **ADT's** | **Procedurenamen en Proceduretypes** |
 
 ---
@@ -216,13 +216,13 @@ De oplossing is **abstractie**: verberg *hoe* iets gemaakt is achter een duideli
 De abstracte specificatie (het contract) is voor alle drie identiek:
 ```text
 ADT complex
-  new      ( number number -> complex )
-  complex? ( any -> boolean )
-  + / - / * / /  ( complex complex -> complex )
-  modulus  ( complex -> number )
-  argument ( complex -> number )
-  real     ( complex -> number )
-  imag     ( complex -> number )
+ new ( number number -> complex )
+ complex? ( any -> boolean )
+ + / - / * / / ( complex complex -> complex )
+ modulus ( complex -> number )
+ argument ( complex -> number )
+ real ( complex -> number )
+ imag ( complex -> number )
 ```
 
 #### Stijl 1: Procedureel met Getagde Lijsten
@@ -244,7 +244,7 @@ We gebruiken een Scheme-lijstje met het label `'complex` vooraan, verpakt in een
       (new (number+ (real c1) (real c2))
            (number+ (imag c1) (imag c2))))
     ;; ... idem voor -, *, /, modulus, argument
-  ))
+ ))
 ```
 > **Cruciale les**: Merk op dat `+`, `-`, `*`, `/`, `modulus` en `argument` géén `cadr` of `caddr` gebruiken, maar uitsluitend `real`, `imag` en `new`! Ze blijven dus zelf boven de abstractiebarrière.
 
@@ -253,7 +253,7 @@ Als we de lijst vervangen door een R7RS `define-record-type`:
 ```scheme
 (define-record-type complex
   (new r i)
-  complex?
+ complex?
   (r real)
   (i imag))
 ```
@@ -306,10 +306,10 @@ Het gebruik verandert fundamenteel van **procedurele stijl** (`(complex:+ cpx1 c
 De ADT-signatuur wordt geparametriseerd met `<T>`:
 ```text
 ADT max-o-mem<T>
-  new        ( (T T -> boolean) T -> max-o-mem<T> )
-  max-o-mem? ( any -> boolean )
-  write!     ( max-o-mem<T> T -> max-o-mem<T> )
-  read       ( max-o-mem<T> -> T )
+ new ( (T T -> boolean) T -> max-o-mem<T> )
+ max-o-mem? ( any -> boolean )
+ write! ( max-o-mem<T> T -> max-o-mem<T> )
+ read ( max-o-mem<T> -> T )
 ```
 Nu kan je zonder één regel in `max-o-mem` te veranderen zowel `(mom:new < 0)`, `(mom:new string<? "")` als `(mom:new complex< (complex:new 0 0))` gebruiken! *(En als je een string schrijft naar een `char<?` max-o-mem krijg je wel een runtime contract violation).*
 
@@ -317,13 +317,13 @@ Nu kan je zonder één regel in `max-o-mem` te veranderen zowel `(mom:new < 0)`,
 Een **dictionary** (*associatief geheugen*) bewaart koppels `(key . value)` met sleutels van type `K` en waarden van type `V`.
 ```text
 ADT dictionary<K V>
-  new         ( (K K -> boolean) -> dictionary<K V> )  ; ontvangt gelijkheid ==?
-  dictionary? ( any -> boolean )
-  insert!     ( dictionary<K V> K V -> dictionary<K V> )
-  delete!     ( dictionary<K V> K -> dictionary<K V> )
-  find        ( dictionary<K V> K -> V ∪ {#f} )
-  empty?      ( dictionary<K V> -> boolean )
-  full?       ( dictionary<K V> -> boolean )
+ new ( (K K -> boolean) -> dictionary<K V> ) ; ontvangt gelijkheid ==?
+ dictionary? ( any -> boolean )
+ insert! ( dictionary<K V> K V -> dictionary<K V> )
+ delete! ( dictionary<K V> K -> dictionary<K V> )
+ find ( dictionary<K V> K -> V ∪ {#f} )
+ empty? ( dictionary<K V> -> boolean )
+ full? ( dictionary<K V> -> boolean )
 ```
 > *Een van de hoofdvragen van heel AD1 (Hoofdstuk 3, 6 en 7) is: hoe maken we `insert!`, `delete!` en `find` zo snel mogelijk?*
 
@@ -331,7 +331,7 @@ ADT dictionary<K V>
 
 ## 1.4 Performantie van Algoritmen (Tijd & Geheugen)
 
-### 💡 Intuïtie: Waarom geen stopwatch?
+### Intuïtie: Waarom geen stopwatch?
 Als we `(time-it (fib 40))` meten in nanoseconden, zegt dat getal alleen iets over jouw laptop vandaag, niets over het algoritme zelf. Daarom gebruiken we een **analytische benadering**: we tellen het aantal elementaire computationele stappen in functie van de invoergrootte $n$. Dat geeft een wiskundige functie $f_A(n)$: de **performantiekarakteristiek** van algoritme $A$.
 
 ### Voorbeeld van Stappen Tellen
@@ -380,10 +380,10 @@ $$\Omega(g(n)) = \{ f \mid \exists c > 0, n_0 \ge 0 : \forall n \ge n_0 : 0 \le 
 - **Verband**: $f \in \Theta(g) \iff f \in \Omega(g) \land f \in O(g)$.
 - **Constanten vallen weg**: $O(c \cdot f) = O(f) \implies O(c) = O(1)$ en $O(\log_a n) = O(\log_b n)$ *(idem voor $\Omega, \Theta$)*.
 - **Enkel dominante termen tellen**:
-  - $O(t_1(n) + t_2(n)) = O(\max(t_1(n), t_2(n)))$
-  - $\Omega(t_1(n) + t_2(n)) = \Omega(\min(t_1(n), t_2(n)))$
+ - $O(t_1(n) + t_2(n)) = O(\max(t_1(n), t_2(n)))$
+ - $\Omega(t_1(n) + t_2(n)) = \Omega(\min(t_1(n), t_2(n)))$
 - **Volgorde van ordes** (van snelst naar traagst):
-  $$1 < \log(n) < \sqrt{n} < n < n\log(n) < n^{k-1} < n^k < 2^n < n! < n^n$$
+ $$1 < \log(n) < \sqrt{n} < n < n\log(n) < n^{k-1} < n^k < 2^n < n! < n^n$$
 
 ---
 
@@ -397,36 +397,36 @@ $$\Omega(g(n)) = \{ f \mid \exists c > 0, n_0 \ge 0 : \forall n \ge n_0 : 0 \le 
 
 #### Stap 2: Niet-recursieve & Recursieve Procedures
 - **Niet-recursief**: neem het maximum van alle expressies in de body.
-  *(Bv. `weird`: roept in ene tak een lineaire functie op en in andere tak een kwadratische $\implies O(n^2)$).*
+ *(Bv. `weird`: roept in ene tak een lineaire functie op en in andere tak een kwadratische $\implies O(n^2)$).*
 - **Recursief — Vuistregel (Versie 1: vast werk per oproep)**:
-  1. Bepaal $O(b(n))$ voor de **body** van de procedure (zonder de recursieve aanroep zelf).
-  2. Bepaal $O(r(n))$ voor het **aantal recursieve oproepen**.
-  3. Totale performantie: **$O(b(n) \cdot r(n))$**.
+ 1. Bepaal $O(b(n))$ voor de **body** van de procedure (zonder de recursieve aanroep zelf).
+ 2. Bepaal $O(r(n))$ voor het **aantal recursieve oproepen**.
+ 3. Totale performantie: **$O(b(n) \cdot r(n))$**.
 
-  *Voorbeelden*:
-  - `fac(n)`: body is $O(1)$, $r(n) = n \implies O(n)$.
-  - `fib1(n)` (boomrecursief: `(+ (fib1 (- n 1)) (fib1 (- n 2)))`): elke oproep splitst in 2 takken $\implies r(n) \le 2^n \implies O(2^n)$ *(exact: $\Theta(\varphi^n)$ met gulden snede $\varphi \approx 1.618$)*.
-  - `fib2(n)` (iteratieve helper `(iter (- n 1) b (+ a b))`): body $O(1)$, $r(n) = n \implies O(n)$.
+ *Voorbeelden*:
+ - `fac(n)`: body is $O(1)$, $r(n) = n \implies O(n)$.
+ - `fib1(n)` (boomrecursief: `(+ (fib1 (- n 1)) (fib1 (- n 2)))`): elke oproep splitst in 2 takken $\implies r(n) \le 2^n \implies O(2^n)$ *(exact: $\Theta(\varphi^n)$ met gulden snede $\varphi \approx 1.618$)*.
+ - `fib2(n)` (iteratieve helper `(iter (- n 1) b (+ a b))`): body $O(1)$, $r(n) = n \implies O(n)$.
 
 #### Stap 3: 3 Belangrijke Addenda
 1. **`named let`**: `(let loop ((x 1)) ...)` is voor analyse exact gelijk aan het definiëren en aanroepen van een lokale recursieve procedure `loop`.
 2. **Meerdere parameters (`n`, `m`)**: Als een procedure twee groottes `n` en `m` ontvangt, mogen we geen van beide als constante beschouwen!
-   ```scheme
+ ```scheme
    (define (sum n m)   (if (= n 0) m (+ 1 (sum (- n 1) m))))      ; b=O(1), r=O(n) -> O(n)
    (define (times n m) (if (= m 1) n (sum n (times n (- m 1)))))  ; b=O(n), r=O(m) -> O(n*m)
-   ```
+ ```
 3. **Geneste lussen — Vuistregel (Versie 2)**:
-   Als de body van de buitenste lus in de $i$-de stap $O(b(i))$ werk doet (hangt dus af van $i$, niet constant!), dan sommeer je over alle stappen:
-   $$O\left(\sum_{i=1}^{r(n)} b(i)\right)$$
-   *Voorbeeld `sum-three-to-the(n)`*: elke stap roept `power(i)` op ($b(i) = i$). Totaal:
-   $$\sum_{i=0}^{n} i = \frac{n(n+1)}{2} \in O(n^2)$$
+ Als de body van de buitenste lus in de $i$-de stap $O(b(i))$ werk doet (hangt dus af van $i$, niet constant!), dan sommeer je over alle stappen:
+ $$O\left(\sum_{i=1}^{r(n)} b(i)\right)$$
+ *Voorbeeld `sum-three-to-the(n)`*: elke stap roept `power(i)` op ($b(i) = i$). Totaal:
+ $$\sum_{i=0}^{n} i = \frac{n(n+1)}{2} \in O(n^2)$$
 
 ### Geheugenverbruik (Ruimtecomplexiteit)
 We meten extra geheugen (naast de invoer) in **geheugencellen** (1 variabele = 1 cel, 1 pair = 2 cellen, vector = $n$ cellen, record = aantal velden).
 - **In-place**: verbruikt hoogstens $O(1)$ extra cellen.
 - **Recursief proces vs. Iteratief proces**:
-  - `fib1` is een **recursief proces**: moet op de stack $n$ keer onthouden wat er nog bij opgeteld moet worden $\implies \mathbf{\Theta(n)}$ geheugen!
-  - `fib2` is een **iteratief proces** (tail-recursie): alle toestand zit in de vaste parameters `n`, `a`, `b` $\implies \mathbf{\Theta(1)}$ geheugen!
+ - `fib1` is een **recursief proces**: moet op de stack $n$ keer onthouden wat er nog bij opgeteld moet worden $\implies \mathbf{\Theta(n)}$ geheugen!
+ - `fib2` is een **iteratief proces** (tail-recursie): alle toestand zit in de vaste parameters `n`, `a`, `b` $\implies \mathbf{\Theta(1)}$ geheugen!
 
 ---
 
@@ -435,12 +435,12 @@ We meten extra geheugen (naast de invoer) in **geheugencellen** (1 variabele = 1
 ## 2.1 Characters en Strings in Scheme
 
 - **Characters**: Voorgesteld volgens **ASCII** (0–127 standaard, 128–255 uitgebreid; tegenwoordig veralgemeend door **Unicode**).
-  - `(char->integer #\a)` $\to 97$, `(integer->char 99)` $\to$ `#\c`.
-  - De R7RS library `(scheme char)` biedt case-insensitive en test-procedures zoals `char-ci<?` en `char-upper-case?`.
+ - `(char->integer #\a)` $\to 97$, `(integer->char 99)` $\to$ `#\c`.
+ - De R7RS library `(scheme char)` biedt case-insensitive en test-procedures zoals `char-ci<?` en `char-upper-case?`.
 - **Strings**: Een eindige rij van karakters.
-  - Constructoren: `"..."`, `(make-string n c)`, `(string #\a #\b ...)`.
-  - **Immutabel**: Letterlijke strings zoals `"abc"` zijn in R7RS onveranderlijk (`string-set!` geeft een fout).
-  - **Complexiteiten**:
+ - Constructoren: `"..."`, `(make-string n c)`, `(string #\a #\b ...)`.
+ - **Immutabel**: Letterlijke strings zoals `"abc"` zijn in R7RS onveranderlijk (`string-set!` geeft een fout).
+ - **Complexiteiten**:
     - `string-length`, `string-ref`: **$O(1)$**
     - `string-append`, `substring`, `string->list`, `list->string`: **$O(n)$**
     - `string=?`, `string<?`, `string-ci=?` (lexicografische orde): **$O(\min(n, m))$**
@@ -452,19 +452,19 @@ We meten extra geheugen (naast de invoer) in **geheugencellen** (1 variabele = 1
 Gegeven een lange **tekst $t$** ("hooiberg", lengte $n_t = |t|$) en een **patroon $p$** ("naald", lengte $n_p = |p|$): vind de kleinste startindex (**offset** of **shift** $i_t$) waar $p$ volledig in $t$ voorkomt, of `#f` als $p$ niet in $t$ voorkomt.
 - **Proceduretype**: `match`: `(string string -> number ∪ {#f})`.
 - **Notaties**:
-  - $s_k$: karakter op index $k$ (0-gebaseerd).
-  - $s_{i \to j}$: deelstring van index $i$ t/m $j$.
-  - Als $s = u \cdot v$, dan is $u$ een **prefix** en $v$ een **suffix** van $s$.
-  - **Echte prefix / suffix** (*proper prefix/suffix*): mag niet leeg (`""`) zijn en niet gelijk aan de hele string $s$.
+ - $s_k$: karakter op index $k$ (0-gebaseerd).
+ - $s_{i \to j}$: deelstring van index $i$ t/m $j$.
+ - Als $s = u \cdot v$, dan is $u$ een **prefix** en $v$ een **suffix** van $s$.
+ - **Echte prefix / suffix** (*proper prefix/suffix*): mag niet leeg (`""`) zijn en niet gelijk aan de hele string $s$.
 
 ---
 
 ## 2.3 Het Brutekracht Algoritme
 
-### 💡 Intuïtie & Werking
+### Intuïtie & Werking
 De eenvoudigste aanpak: schuif een venster van lengte $n_p$ stapje voor stapje over de tekst (`i-t` $= 0, 1, 2, \dots$). Vergelijk karakter per karakter (`i-p` $= 0, 1, \dots$). Bij de minste **mismatch** geef je het op, schuif je het patroon **1 enkel vakje** naar rechts (`(+ i-t 1)`), en begin je weer helemaal van vooraf aan (`i-p = 0`).
 
-### 💻 Scheme-implementatie
+### Scheme-implementatie
 ```scheme
 (define (match t p)
   (define n-t (string-length t))
@@ -479,7 +479,7 @@ De eenvoudigste aanpak: schuif een venster van lengte $n_p$ stapje voor stapje o
        (loop (+ i-t 1) 0)))))
 ```
 
-### ⏱️ Performantie
+### ⏱ Performantie
 - Body is $O(1)$.
 - Aantal alignments $i_t$: tot $n_t - n_p + 1$. Per alignment in het slechtste geval $n_p$ vergelijkingen.
 - **Worst-case**: **$O(n_t \cdot n_p)$** (bv. $t = \text{"aaaaaaaaaab"}$, $p = \text{"aaab"}$).
@@ -488,27 +488,27 @@ De eenvoudigste aanpak: schuif een venster van lengte $n_p$ stapje voor stapje o
 
 ## 2.4 Het QuickSearch Algoritme (Sunday, 1990)
 
-### 💡 Intuïtie: Kijk vlak ná het venster!
+### Intuïtie: Kijk vlak ná het venster!
 Waarom zou je bij een mismatch altijd maar 1 stap opschuiven? Kijk eens naar het karakter **$c_t = t[i_t + n_p]$** dat **onmiddellijk rechts naast het huidige venster** van $p$ staat!
 Bij de eerstvolgende verschuiving naar rechts schuift $p$ onvermijdelijk over $c_t$ heen (of er voorbij):
 1. **Stel: $t = \text{"abacbeaaxyz"}$, $p = \text{"acfe"}$ ($n_p = 4$)** op $i_t = 0$.
-   - Na het venster `"abac"` staat $c_t = \text{'b'}$. Komt `'b'` voor in `"acfe"`? **Nee!** Dus kan `"acfe"` onmogelijk op posities 1, 2, 3 of 4 beginnen (anders moest `'b'` matchen met een letter van $p$). We mogen direct **$n_p + 1 = 5$** stappen springen naar index $5$!
+ - Na het venster `"abac"` staat $c_t = \text{'b'}$. Komt `'b'` voor in `"acfe"`? **Nee!** Dus kan `"acfe"` onmogelijk op posities 1, 2, 3 of 4 beginnen (anders moest `'b'` matchen met een letter van $p$). We mogen direct **$n_p + 1 = 5$** stappen springen naar index $5$!
 2. **Stel: $t = \text{"abacfeaaxyz"}$, $p = \text{"acfe"}$** op $i_t = 0$.
-   - Na het venster staat $c_t = \text{'f'}$. `'f'` staat op index `2` in `"acfe"`. De enige kans op een match die `'f'` gebruikt, is om `'f'` in $p$ onder `'f'` in $t$ te schuiven $\implies$ schuif **$n_p - 2 = 2$** op!
+ - Na het venster staat $c_t = \text{'f'}$. `'f'` staat op index `2` in `"acfe"`. De enige kans op een match die `'f'` gebruikt, is om `'f'` in $p$ onder `'f'` in $t$ te schuiven $\implies$ schuif **$n_p - 2 = 2$** op!
 3. **Stel: $c_t$ komt MEERDERE keren voor in $p$** (bv. $p = \text{"acfa"}$ en $c_t = \text{'a'}$).
-   - `'a'` staat op index `0` én index `3`. Als je zou uitlijnen met index `0` (shift $4$), zou je een geldige oplossing op index `1` **overshooten**!
-   - **Regel**: Neem altijd de **kleinste veilige sprong**, en dus het **meest rechtse voorkomen** van $c_t$ in $p$!
+ - `'a'` staat op index `0` én index `3`. Als je zou uitlijnen met index `0` (shift $4$), zou je een geldige oplossing op index `1` **overshooten**!
+ - **Regel**: Neem altijd de **kleinste veilige sprong**, en dus het **meest rechtse voorkomen** van $c_t$ in $p$!
 
-### 🔍 Uitgewerkt Voorbeeld op Papier: Shift-tabel opstellen
+### Uitgewerkt Voorbeeld op Papier: Shift-tabel opstellen
 Stel $p = \text{"acfa"}$ ($n_p = 4$):
 1. Bepaal `min-ascii` (`#\a` $= 97$) en `max-ascii` (`#\f` $= 102$).
 2. Maak vector `shift-table` van lengte $102 - 97 + 1 = 6$ (voor `a, b, c, d, e, f`), overal gevuld met $n_p + 1 = 5$.
 3. Loop **van links naar rechts** door $p$ (`index = 0, 1, 2, 3`) en schrijf $n_p - \text{index}$:
-   - `index = 0` (`'a'`): zet `shift['a'] = 4 - 0 = 4`
-   - `index = 1` (`'c'`): zet `shift['c'] = 4 - 1 = 3`
-   - `index = 2` (`'f'`): zet `shift['f'] = 4 - 2 = 2`
-   - `index = 3` (`'a'`): overschrijft `shift['a'] = 4 - 3 = 1`! *(Zo wint het meest rechtse voorkomen vanzelf!)*
-   - Resultaat: `#(1 5 3 5 5 2)` voor `(a b c d e f)`. Elke andere letter (bv. `'z'`) krijgt $n_p + 1 = 5$.
+ - `index = 0` (`'a'`): zet `shift['a'] = 4 - 0 = 4`
+ - `index = 1` (`'c'`): zet `shift['c'] = 4 - 1 = 3`
+ - `index = 2` (`'f'`): zet `shift['f'] = 4 - 2 = 2`
+ - `index = 3` (`'a'`): overschrijft `shift['a'] = 4 - 3 = 1`! *(Zo wint het meest rechtse voorkomen vanzelf!)*
+ - Resultaat: `#(1 5 3 5 5 2)` voor `(a b c d e f)`. Elke andere letter (bv. `'z'`) krijgt $n_p + 1 = 5$.
 
 **Trace op $t = \text{"My stepsister prefers stepping."}$, $p = \text{"stepping"}$ ($n_p = 8$):**
 - $i_t = 0$: `'M' != 's'`. Kijk naar $t[0 + 8] = t[8] = \text{'i'}$. `'i'` staat in `"stepping"` op index $5 \implies$ shift $= 8 - 5 = 3$.
@@ -517,7 +517,7 @@ Stel $p = \text{"acfa"}$ ($n_p = 4$):
 - $i_t = 18$: `'e' != 's'`. Kijk naar $t[18 + 8] = t[26] = \text{'p'}$. Meest rechtse `'p'` in `"stepping"` zit op index $4 \implies$ shift $= 8 - 4 = 4$.
 - $i_t = 22$: volledig `"stepping"` gematcht! Return `22`.
 
-### 💻 Volledige R7RS Scheme-code
+### Volledige R7RS Scheme-code
 ```scheme
 (define (compute-shift-function p)
   (define n-p (string-length p))
@@ -559,7 +559,7 @@ Stel $p = \text{"acfa"}$ ($n_p = 4$):
 ```
 *(De `modulo` in `(modulo (+ i-t n-p) n-t)` voorkomt een crash als $i_t = n_t - n_p$, want dan zou $i_t + n_p = n_t$ net buiten de tekst vallen.)*
 
-### ⏱️ Performantie QuickSearch
+### ⏱ Performantie QuickSearch
 - **Preprocessing**: $O(N)$ met $N = \max(\delta_p, n_p)$ waarbij $\delta_p = \text{max-ascii} - \text{min-ascii} + 1$.
 - **Best-case / Praktijk**: **Sublineair**! $O\left(N + \frac{n_t}{n_p + 1}\right)$ — in de praktijk het snelste gekende algoritme op Engelse tekst.
 - **Worst-case**: Nog steeds **$O(n_t \cdot n_p)$** (bv. $t = \text{"aaaaa...ab"}$, $p = \text{"baaa"}$).
@@ -569,23 +569,23 @@ Stel $p = \text{"acfa"}$ ($n_p = 4$):
 
 ## 2.5 Het Knuth-Morris-Pratt (KMP) Algoritme (1977)
 
-### 💡 Intuïtie: Waarom vergeten wat je al gematcht hebt?
+### Intuïtie: Waarom vergeten wat je al gematcht hebt?
 Bij Brutekracht en QuickSearch reset `i-p` bij elke mismatch terug naar `0`. KMP vraagt zich af: *als ik al 6 karakters van het patroon succesvol gematcht heb en op de 7e ontstaat een mismatch, wat weet ik dan al over de tekst?*
 
 1. **Kinderversie (naïef)**: Schuif het hele patroon op tot aan de mismatch-positie $i_t + i_p$.
-   - *Probleem*: Als het patroon interne herhalingen heeft (bv. $p = \text{"aabaax"}$, $t = \text{"aabaabaaxyz"}$), mislukt $p[5]=\text{'x'}$ tegen $t[5]=\text{'b'}$. De kinderversie schuift naar $i_t = 5$ en mist de match op $i_t = 3$!
+ - *Probleem*: Als het patroon interne herhalingen heeft (bv. $p = \text{"aabaax"}$, $t = \text{"aabaabaaxyz"}$), mislukt $p[5]=\text{'x'}$ tegen $t[5]=\text{'b'}$. De kinderversie schuift naar $i_t = 5$ en mist de match op $i_t = 3$!
 2. **KMP-oplossing**: In het reeds gematchte stuk `"aabaa"` ($p_{0 \to 4}$) is het achterstuk `"aa"` identiek aan het beginstuk `"aa"` van $p$ (lengte $k = 2$).
-   - We schuiven het patroon daarom vanaf de naïeve positie ($i_t + i_p$) terug met $k$:
+ - We schuiven het patroon daarom vanaf de naïeve positie ($i_t + i_p$) terug met $k$:
      $$i_t' = i_t + i_p - k$$
-   - En omdat we al wéten dat die eerste $k$ karakters matchen, hoeft `i-p` niet op `0` te starten, maar meteen op **`i-p' = k`**!
+ - En omdat we al wéten dat die eerste $k$ karakters matchen, hoeft `i-p` niet op `0` te starten, maar meteen op **`i-p' = k`**!
 
 ### De Failure Function $\sigma(i_p)$
-> **Definitie:** Voor $i_p \ge 1$ is $\sigma(i_p)$ de lengte $k$ van het **langste echte prefix van $p$** dat ook een **suffix is van $p_{0 \to i_p - 1}$** (het stuk vlak vóór de mismatch).  
+> **Definitie:** Voor $i_p \ge 1$ is $\sigma(i_p)$ de lengte $k$ van het **langste echte prefix van $p$** dat ook een **suffix is van $p_{0 \to i_p - 1}$** (het stuk vlak vóór de mismatch). 
 > Conventies: **$\sigma(0) = -1$** en **$\sigma(1) = 0$**.
 
 *Waarom $\sigma(0) = -1$?* Als de mismatch al op $i_p = 0$ gebeurt, geeft de formule $i_t + i_p - \sigma(i_p) = i_t + 0 - (-1) = i_t + 1$ — precies 1 stap naar rechts, net als Brutekracht!
 
-### 🔍 Uitgewerkt Voorbeeld: De $\sigma$-tabel Opstellen
+### Uitgewerkt Voorbeeld: De $\sigma$-tabel Opstellen
 **Op het zicht — $p = \text{"lalaland"}$ ($n_p = 8$):**
 - $i_p = 0$: per definitie $\sigma(0) = \mathbf{-1}$.
 - $i_p = 1$ (gematcht `"l"`): geen echte prefix/suffix $\implies \sigma(1) = \mathbf{0}$.
@@ -604,7 +604,7 @@ Stel dat we bij `i-p = 7` ($p[6] = \text{'n'}$) stonden met $k = \sigma(6) = 4$ 
 
 Bij `"abycabxdabycabye"` ($i_p = 15$, $p[14] = \text{'y'}$) was $k = 6$ (`"abycab"`). $p[6] = \text{'x'} \neq \text{'y'}$. Terugval: $k \leftarrow \sigma(6) = 2$ (`"ab"`). En $p[2] = \text{'y'} = \text{'y'}$! Dus $\sigma(15) = 2 + 1 = 3$!
 
-### 💻 Volledige R7RS Scheme-code
+### Volledige R7RS Scheme-code
 ```scheme
 (define (compute-failure-function p)
   (define n-p (string-length p))
@@ -638,12 +638,12 @@ Bij `"abycabxdabycabye"` ($i_p = 15$, $p[14] = \text{'y'}$) was $k = 6$ (`"abyca
              (if (> i-p 0) (sigma i-p) 0))))))
 ```
 
-### ⏱️ Volledig Bewijs: KMP is Gegarandeerd Lineair $O(n_t + n_p)$!
+### ⏱ Volledig Bewijs: KMP is Gegarandeerd Lineair $O(n_t + n_p)$!
 
 > [!IMPORTANT] Bewijs in 2 Fasen (Blijf goed volgen!)
 > Waarom is die `while`-achtige terugval bij $k$ (en bij `match`) toch lineair en niet kwadratisch? We meten telkens **twee grootheden** die nooit kunnen dalen!
 >
-> **Fase 1: `compute-failure-function` is $O(n_p)$**  
+> **Fase 1: `compute-failure-function` is $O(n_p)$** 
 > Bekijk de grootheid **$i_p - k$**. Aangezien altijd $0 \le k < i_p \le n_p$, geldt steeds $0 \le i_p - k \le n_p$. Wat gebeurt er in de 3 takken?
 > - Tak 1 (match): $i_p \to i_p+1$ en $k \to k+1$. Dan blijft $i_p - k$ gelijk, maar **$i_p$ stijgt met 1**.
 > - Tak 2 (terugval $k \to \sigma(k)$): omdat $\sigma(k) < k$, wordt **$i_p - k$ strikt groter** ($i_p - \sigma(k) > i_p - k$).
@@ -651,7 +651,7 @@ Bij `"abycabxdabycabye"` ($i_p = 15$, $p[14] = \text{'y'}$) was $k = 6$ (`"abyca
 >
 > *Conclusie Fase 1*: Elke stap van de lus verhoogt óf $i_p$ (kan max $n_p$ keer) óf $i_p - k$ (kan max $n_p$ keer). De lus draait dus **maximaal $2 n_p$ keer** $\implies \mathbf{O(n_p)}$.
 >
-> **Fase 2: `match` zelf is $O(n_t)$**  
+> **Fase 2: `match` zelf is $O(n_t)$** 
 > Bekijk nu de som **$i_t + i_p$**. Deze is altijd $\le n_t$ (bij een match voorbij $n_t$ is de lus afgelopen). Wat gebeurt er per stap?
 > - Bij een match: $i_p \to i_p + 1$, dus **$i_t + i_p$ stijgt met 1**.
 > - Bij een mismatch met $i_p > 0$: de nieuwe som is $(i_t + i_p - \sigma(i_p)) + \sigma(i_p) = i_t + i_p$. De som blijft gelijk, maar omdat $\sigma(i_p) < i_p$, **stijgt $i_t$ strikt**! (En bij $i_p = 0$ stijgt $i_t$ met $1$ en dus ook $i_t + i_p$).
@@ -666,20 +666,20 @@ Bij `"abycabxdabycabye"` ($i_p = 15$, $p[14] = \text{'y'}$) was $k = 6$ (`"abyca
 
 ## 3.1 Naakte Structuren vs. Headed Structures
 
-### 💡 Intuïtie: Waarom volstaan gewone Scheme-vectoren en -lijsten niet?
+### Intuïtie: Waarom volstaan gewone Scheme-vectoren en -lijsten niet?
 Als je een to-do-lijst of Spotify-afspeellijst wilt opslaan, kun je in Scheme meteen naar een gewone lijst (`'(...)`) of een vector (`#(...)`) grijpen. Toch bots je snel op frustrerende problemen:
 - **Bij een "naakte" vector**:
-  1. Je moet de totale grootte op voorhand weten $\implies$ ofwel verspil je geheugen, ofwel kom je plaats tekort.
-  2. Als een vector plaats heeft voor 100 items maar er zitten er maar 4 in, moet je zelf een aparte variabele (`size = 4`) bijhouden die je omgeving vervuilt.
+ 1. Je moet de totale grootte op voorhand weten $\implies$ ofwel verspil je geheugen, ofwel kom je plaats tekort.
+ 2. Als een vector plaats heeft voor 100 items maar er zitten er maar 4 in, moet je zelf een aparte variabele (`size = 4`) bijhouden die je omgeving vervuilt.
 - **Bij een "naakte" Scheme-lijst**:
-  1. Je kunt enkel snel (`O(1)`) een element **vooraan** vastmaken (`cons`). Achteraan of in het midden iets toevoegen is traag.
-  2. **Het call-by-value probleem**: Stel je schrijft:
+ 1. Je kunt enkel snel (`O(1)`) een element **vooraan** vastmaken (`cons`). Achteraan of in het midden iets toevoegen is traag.
+ 2. **Het call-by-value probleem**: Stel je schrijft:
      ```scheme
      (define (add-to-first! l e)
        (set! l (cons e l)))
      ```
      Als een gebruiker `(define mijn-lijst '(2 3))` heeft en `(add-to-first! mijn-lijst 1)` aanroept, past `set!` enkel de *lokale* parameter `l` aan! Buiten de procedure wijst `mijn-lijst` nog steeds naar `'(2 3)`!
-  3. **Niet generisch**: `member`, `memv` en `memq` gebruiken vaste gelijkheidstesten (`equal?`, `eqv?`, `eq?`). Hoe zoek je in een lijst van werknemers naar "de persoon met salaris 2500"?
+ 3. **Niet generisch**: `member`, `memv` en `memq` gebruiken vaste gelijkheidstesten (`equal?`, `eqv?`, `eq?`). Hoe zoek je in een lijst van werknemers naar "de persoon met salaris 2500"?
 
 ### Oplossing: Headed Lists & Headed Vectors
 We zetten vóór de eigenlijke lijst of vector een vaste doos: een **header** (meestal een record). De gebruiker houdt altijd een referentie naar diezelfde header. Die header doet **3 dingen**:
@@ -713,7 +713,7 @@ In alle 4 implementaties blijven de volgende **7 procedures volledig identiek** 
   (cond ((and (empty? plst) optional?) (error "illegal position (add-after!)" plst))
         ((not optional?) (attach-last! plst val))
         (else (attach-middle! plst val (car pos))))
-  plst)
+ plst)
 
 (define (add-before! plst val . pos)
   (define optional? (not (null? pos)))
@@ -721,7 +721,7 @@ In alle 4 implementaties blijven de volgende **7 procedures volledig identiek** 
         ((or (not optional?) (eq? (car pos) (first plst))) (attach-first! plst val))
         ;; Omdat attach-middle! "na pos" werkt, geven we (previous plst pos) mee!
         (else (attach-middle! plst val (previous plst (car pos)))))
-  plst)
+ plst)
 ```
 
 ---
@@ -729,42 +729,42 @@ In alle 4 implementaties blijven de volgende **7 procedures volledig identiek** 
 ### Implementatie #1: Vectorieel
 - **Representatie**: `(define-record-type positional-list (make v s e) ... (v storage storage!) (s size size!) (e equality))` met vaste `capacity`.
 - **Hoe voegen/verwijderen we in het midden?**
-  - Bij invoegen (`attach-middle!`): alle elementen vanaf `+ pos 1` tot `- free 1` moeten **1 plaats naar rechts** opschuiven. `storage-move-right` loopt **van rechts naar links** (`j` naar `i`) zodat je niets overschrijft!
-  - Bij verwijderen (`detach-middle!`): alle elementen moeten **1 plaats naar links** schuiven. `storage-move-left` loopt **van links naar rechts** (`i` naar `j`)!
+ - Bij invoegen (`attach-middle!`): alle elementen vanaf `+ pos 1` tot `- free 1` moeten **1 plaats naar rechts** opschuiven. `storage-move-right` loopt **van rechts naar links** (`j` naar `i`) zodat je niets overschrijft!
+ - Bij verwijderen (`detach-middle!`): alle elementen moeten **1 plaats naar links** schuiven. `storage-move-left` loopt **van links naar rechts** (`i` naar `j`)!
 - **Sterkte/Zwakte**: Navigatie, `length`, `last`, `peek`, `update!` zijn allemaal **$O(1)$** (en laag geheugen: **$\Theta(n)$** cellen), maar invoegen en verwijderen kosten **$O(n)$** verschuiven en de capaciteit is vast.
 
 ### Implementatie #2: Enkelgelinkt
 - **Representatie**: Header met enkel `(h head head!) (e equality)`. Elke knoop is een simpel `cons`-paar `(val . next)`.
 - **Het grote probleem ("chasing pointers")**: Een knoop weet wie zijn opvolger is (`cdr`), maar *niet* wie zijn voorganger is of wie de allerlaatste knoop is! Daarom hebben we een hulpprocedure `iter-from-head-until` nodig die met twee wijzers (`prev` en `next`) vanaf `head` loopt tot `(stop? next)` waar is:
-  ```scheme
+ ```scheme
   (define (iter-from-head-until plst stop?)
     (define frst (head plst))
     (let chasing-pointers ((prev '()) (next frst))
       (if (stop? next)
           prev
           (chasing-pointers next (list-node-next next)))))
-  ```
-  - `(last plst)` roept `(iter-from-head-until plst null?)` aan $\implies \mathbf{O(n)}$.
-  - `(previous plst pos)` roept `(iter-from-head-until plst (lambda (node) (eq? pos node)))` aan $\implies \mathbf{O(n)}$.
+ ```
+ - `(last plst)` roept `(iter-from-head-until plst null?)` aan $\implies \mathbf{O(n)}$.
+ - `(previous plst pos)` roept `(iter-from-head-until plst (lambda (node) (eq? pos node)))` aan $\implies \mathbf{O(n)}$.
 - **Sterkte/Zwakte**: Onbegrensde grootte, maar `length`, `last`, `previous`, `delete!` en `add-before!` zijn **$O(n)$**. Geheugen: **$\Theta(2n)$** cellen.
 
 ### Implementatie #3: Dubbelgelinkt
 - **Representatie**: Zelfde header `(head, equality)`, maar elke knoop is nu een record met **drie velden**: `val`, `prev` en `next` (`make-list-node`).
 - **Wat wordt beter?**
-  - `(previous plst pos)` is nu gewoon `(list-node-prev pos)` $\implies \mathbf{O(1)}$!
-  - `attach-first!`, `attach-middle!`, `detach-first!`, `detach-middle!`, `detach-last!` (met gegeven `pos`) zijn nu allemaal **$O(1)$** (vergeet nooit zowel de `next`- als `prev`-pointer van buren correct om te leggen!).
+ - `(previous plst pos)` is nu gewoon `(list-node-prev pos)` $\implies \mathbf{O(1)}$!
+ - `attach-first!`, `attach-middle!`, `detach-first!`, `detach-middle!`, `detach-last!` (met gegeven `pos`) zijn nu allemaal **$O(1)$** (vergeet nooit zowel de `next`- als `prev`-pointer van buren correct om te leggen!).
 - **Wat blijft traag?** `length`, `last` en `attach-last!` (zonder positie achteraan toevoegen) moeten nog steeds vanaf `head` wandelen $\implies \mathbf{O(n)}$. Geheugen: **$\Theta(3n)$** cellen.
 
 ### Implementatie #4: Verbeterd Dubbelgelinkt (*Augmented Double Linked*)
 - **Representatie**: Voeg **`tail`** en **`size`** toe aan de header: `(head, tail, size, equality)`.
 - **Resultaat**:
-  - `length` leest `(size plst)` $\implies \mathbf{O(1)}$!
-  - `last` leest `(tail plst)` $\implies \mathbf{O(1)}$!
-  - `attach-last!` plakt aan `(tail plst)` vast en werkt `tail` en `size` bij $\implies \mathbf{O(1)}$!
-  - *Enige aandachtspunt*: bij élke `attach-` en `detach-` moet je nu ook `tail` (als je vooraan of achteraan een lege/1-element lijst raakt!) en `size` consequent updaten.
+ - `length` leest `(size plst)` $\implies \mathbf{O(1)}$!
+ - `last` leest `(tail plst)` $\implies \mathbf{O(1)}$!
+ - `attach-last!` plakt aan `(tail plst)` vast en werkt `tail` en `size` bij $\implies \mathbf{O(1)}$!
+ - *Enige aandachtspunt*: bij élke `attach-` en `detach-` moet je nu ook `tail` (als je vooraan of achteraan een lege/1-element lijst raakt!) en `size` consequent updaten.
 - **Conclusie**: **Alles is $O(1)$**, behalve `find` (en `map`/`for-each`/`from-scheme-list` die de hele lijst verwerken). Dit toont de klassieke **Performance Trade-Off**: meer geheugen ($\Theta(n) \to \Theta(2n) \to \Theta(3n)$) kopen voor snellere uitvoeringstijd!
 
-| Operatie | Vectorieel | Enkelgelinkt | Dubbelgelinkt | Verbeterd Dubbelgelinkt |
+|Operatie |Vectorieel |Enkelgelinkt |Dubbelgelinkt |Verbeterd Dubbelgelinkt |
 | :--- | :---: | :---: | :---: | :---: |
 | `length`, `last` | $O(1)$ | $O(n)$ | $O(n)$ | **$O(1)$** |
 | `first`, `has-next?`, `next`, `has-previous?`, `peek`, `update!` | $O(1)$ | $O(1)$ | $O(1)$ | **$O(1)$** |
@@ -778,19 +778,19 @@ In alle 4 implementaties blijven de volgende **7 procedures volledig identiek** 
 
 ## 3.3 De Constructiefout & Variaties (`list-with-current` / `ranked-list`)
 
-### 💡 Het Probleem (Wat loopt er mis?)
+### Het Probleem (Wat loopt er mis?)
 Stel dat je in een vectoriële `positional-list` de posities van drie events bewaart in een gewone Scheme-lijst: `(define lectures (list pos1 pos2 pos3))`. In een vectoriële lijst zijn die posities gewoon de getallen `0`, `1` en `2`.
 Als je daarna vlak na `pos1` een nieuw event `"Go out with friends"` toevoegt, schuift de rest van de vector 1 plaats op naar rechts! Als je later met je bewaarde lijstje `(plist:peek todo-list pos2)` opvraagt, wijst `1` plots naar `"Go out with friends"` in plaats van naar les 2!
 **Oorzaak**: Posities waren conceptueel *relatief* (bepaald door buren), maar **lekten als absolute Scheme-waarden** naar buiten.
 
 ### Twee Oplossingen
 1. **`list-with-current<V>` (Geen posities lekken!)**:
-   - `P` verdwijnt volledig uit het ADT! De lijst bewaart **binnenin** één ingekapselde `current`-pointer.
-   - Navigatie en mutatie gebeuren steeds t.o.v. `current`: `set-current-to-first!`, `set-current-to-last!`, `set-current-to-next!`, `set-current-to-previous!`, `has-current?`, `find!` (zet `current` op gevonden element of invalideert hem), `peek`, `update!`, `delete!`, `add-before!`, `add-after!`.
+ - `P` verdwijnt volledig uit het ADT! De lijst bewaart **binnenin** één ingekapselde `current`-pointer.
+ - Navigatie en mutatie gebeuren steeds t.o.v. `current`: `set-current-to-first!`, `set-current-to-last!`, `set-current-to-next!`, `set-current-to-previous!`, `has-current?`, `find!` (zet `current` op gevonden element of invalideert hem), `peek`, `update!`, `delete!`, `add-before!`, `add-after!`.
 2. **`ranked-list<V>` (Posities zijn per definitie momentopnames!)**:
-   - Elke waarde heeft een **rang** (`number` $= 0 \dots n-1$, het aantal voorgaande elementen).
-   - Operaties: `find (rlst V -> number ∪ {#f})`, `peek-at-rank`, `update-at-rank!`, `delete-at-rank!`, `add-at-rank!`.
-   - Hier weet de gebruiker uitdrukkelijk dat rangen van latere elementen $+1$ of $-1$ schuiven bij toevoegen of verwijderen.
+ - Elke waarde heeft een **rang** (`number` $= 0 \dots n-1$, het aantal voorgaande elementen).
+ - Operaties: `find (rlst V -> number ∪ {#f})`, `peek-at-rank`, `update-at-rank!`, `delete-at-rank!`, `add-at-rank!`.
+ - Hier weet de gebruiker uitdrukkelijk dat rangen van latere elementen $+1$ of $-1$ schuiven bij toevoegen of verwijderen.
 
 ---
 
@@ -813,7 +813,7 @@ Als we de lijst altijd gesorteerd houden volgens een orde `<<?` (meegegeven aan 
 
 ### Verbetering 3: Binair Zoeken (*Binary Search*) in $O(\log_2 n)$!
 
-#### 💡 Intuïtie & Trace
+#### Intuïtie & Trace
 Waarom vooraan beginnen als je in een woordenboek ook in het midden opent?
 Stel we zoeken **`23`** in `#(4 9 13 15 23 25 33 37)`:
 1. `left = 0`, `right = 7` $\implies$ `mid = (quotient (+ 0 7 1) 2) = 4`. `vect[4] = 23` $\implies$ direct gevonden!
@@ -822,7 +822,7 @@ Stel we zoeken **`15`**:
 2. `left = 0`, `right = 3` $\implies$ `mid = 2` (`13`). $13 < 15 \implies$ zoek in rechterhelft `[3 .. 3]`.
 3. `left = 3`, `right = 3` $\implies$ `mid = 3` (`15`). Gevonden!
 
-#### 💻 Scheme-code
+#### Scheme-code
 ```scheme
 (define (find! slst key)
   (define ==? (equality slst))
@@ -836,7 +836,7 @@ Stel we zoeken **`15`**:
                 ((<<? (vector-ref vect mid) key) (binary-search (+ mid 1) right))
                 (else                            (binary-search left (- mid 1)))))
         (current! slst -1)))
-  slst)
+ slst)
 ```
 
 > [!IMPORTANT] De 2 Strenge Voorwaarden voor Binair Zoeken
@@ -852,10 +852,10 @@ Stel we zoeken **`15`**:
 Een **ring** is een circulaire lijst met een `current`-pointer, zonder begin of einde (denk aan *Alt-Tab* vensters wisselen of een *round-robin* CPU-scheduler).
 - **ADT `ring`**: `new`, `from-scheme-list`, `ring?`, `add-after!`, `add-before!`, `shift-forward!`, `shift-backward!`, `delete!`, `update!`, `peek`, `length`.
 - **Enkelgelinkte implementatie**: Header bevat enkel `(c current current!)`. Bij het aanmaken van de allereerste knoop wijst diens `next`-pointer naar zichzelf: `(ring-node-next! node node)`!
-  - `shift-forward!`, `peek`, `update!`, `add-after!`: **$O(1)$**.
-  - `shift-backward!`, `delete!`, `add-before!`: **$O(n)$** (moet met `iter-to-previous` helemaal rond de ring wandelen tot `next == node`).
-  - `length`: **$\Theta(n)$** (rondwandelen tot je terug bij `curr` bent).
-  - *Verbetering*: Dubbelgelinkte knopen + `size` in header maakt alle ring-operaties **$O(1)$**.
+ - `shift-forward!`, `peek`, `update!`, `add-after!`: **$O(1)$**.
+ - `shift-backward!`, `delete!`, `add-before!`: **$O(n)$** (moet met `iter-to-previous` helemaal rond de ring wandelen tot `next == node`).
+ - `length`: **$\Theta(n)$** (rondwandelen tot je terug bij `curr` bent).
+ - *Verbetering*: Dubbelgelinkte knopen + `size` in header maakt alle ring-operaties **$O(1)$**.
 
 ---
 
@@ -866,63 +866,63 @@ Een **ring** is een circulaire lijst met een `current`-pointer, zonder begin of 
 
 ## 4.1 Stacks (Stapels — LIFO)
 
-### 💡 Intuïtie & ADT
+### Intuïtie & ADT
 Een **stack** werkt zoals een stapel borden: het laatste bord dat je erop legt (**`push!`**), haal je er ook als eerste weer af (**`pop!`**). Dat heet **LIFO** (*Last In, First Out*).
 ```text
 ADT stack
-  new    ( ∅ -> stack )
-  stack? ( any -> boolean )
-  push!  ( stack any -> stack )
-  pop!   ( stack -> any )        ; leest de top EN verwijdert hem
-  top    ( stack -> any )        ; leest de top zonder te verwijderen
-  empty? ( stack -> boolean )
-  full?  ( stack -> boolean )
+ new ( ∅ -> stack )
+ stack? ( any -> boolean )
+ push! ( stack any -> stack )
+ pop! ( stack -> any ) ; leest de top EN verwijdert hem
+ top ( stack -> any ) ; leest de top zonder te verwijderen
+ empty? ( stack -> boolean )
+ full? ( stack -> boolean )
 ```
 
 ### Twee Implementaties (allebei alles **$O(1)$**)
 1. **Vectorieel**: Header `(first-free, storage)` met vaste `stack-size`.
-   - `first-free` wijst altijd naar de eerstvolgende vrije plek (`0` = leeg, `(- ff 1)` = top).
-   - *Nadeel*: vaste capaciteit (`full?` als `(= first-free (vector-length storage))`).
+ - `first-free` wijst altijd naar de eerstvolgende vrije plek (`0` = leeg, `(- ff 1)` = top).
+ - *Nadeel*: vaste capaciteit (`full?` als `(= first-free (vector-length storage))`).
 2. **Gelinkt**: Header met één veld `(scheme-list)`.
-   - `push!` = `(scheme-list! stack (cons val slst))`, `pop!` = lees `car` & zet `scheme-list!` naar `cdr`, `full?` = `#f`.
-   - *Voordeel*: flexibel; *Nadeel*: meer geheugen ($2n$ i.p.v. $n$).
+ - `push!` = `(scheme-list! stack (cons val slst))`, `pop!` = lees `car` & zet `scheme-list!` naar `cdr`, `full?` = `#f`.
+ - *Voordeel*: flexibel; *Nadeel*: meer geheugen ($2n$ i.p.v. $n$).
 
 ---
 
 ## 4.2 Queues (Wachtrijen — FIFO)
 
-### 💡 Intuïtie & ADT
+### Intuïtie & ADT
 Een **queue** werkt zoals de kassa in de supermarkt: wie als eerste aanschuift (**`enqueue!`** achteraan bij `rear`), wordt als eerste bediend (**`serve!`** vooraan bij `head`). Dat heet **FIFO** (*First In, First Out*).
 ```text
 ADT queue
-  new      ( ∅ -> queue )
-  queue?   ( any -> boolean )
-  enqueue! ( queue any -> queue )
-  serve!   ( queue -> any )      ; leest kop EN verwijdert hem
-  peek     ( queue -> any )      ; leest kop zonder te verwijderen
-  empty?   ( queue -> boolean )
-  full?    ( queue -> boolean )
+ new ( ∅ -> queue )
+ queue? ( any -> boolean )
+ enqueue! ( queue any -> queue )
+ serve! ( queue -> any ) ; leest kop EN verwijdert hem
+ peek ( queue -> any ) ; leest kop zonder te verwijderen
+ empty? ( queue -> boolean )
+ full? ( queue -> boolean )
 ```
 
 ### 1. Gelinkte Implementatie (alles **$O(1)$**)
 - Header bewaart **twee** pointers: `(head, rear)`. *(Zonder `rear` zou `enqueue!` helemaal naar achter moeten lopen $\implies O(n)$).*
 - **Let op twee randgevallen**:
-  - `enqueue!` op lege queue (`(null? (head q))`): zet zowel `head!` als `rear!` op de nieuwe node. Anders `(set-cdr! last node)` en `rear!`.
-  - `serve!` als het *laatste* element bediend wordt (`(null? (head q))` na opschuiven): zet ook `(rear! q '())` zodat je geen spookverwijzing naar een verwijderde knoop overhoudt!
+ - `enqueue!` op lege queue (`(null? (head q))`): zet zowel `head!` als `rear!` op de nieuwe node. Anders `(set-cdr! last node)` en `rear!`.
+ - `serve!` als het *laatste* element bediend wordt (`(null? (head q))` na opschuiven): zet ook `(rear! q '())` zodat je geen spookverwijzing naar een verwijderde knoop overhoudt!
 
 ### 2. Vectoriële Implementatie: De Circulaire Vector (alles **$O(1)$**)
 **Probleem met een gewone vector**: Als je telkens achteraan toevoegt en vooraan verwijdert, kruipt de hele wachtrij naar rechts en zit je op het einde vast, ook al zijn vooraan alle vakjes weer leeg!
 **Oplossing**: Plooi de vector mentaal tot een **cirkel** met `(modulo (+ idx 1) capacity)`!
 
-#### 🔍 Uitgewerkt Voorbeeld (`capacity = 5`)
+#### Uitgewerkt Voorbeeld (`capacity = 5`)
 We maken een vector van grootte `5` (`0..4`), en zetten `head = 0`, `rear = 0`.
 - **Leeg-test**: `head == rear` (`0 == 0` $\implies$ leeg!).
 - **`enqueue! 'A`**: zet `'A'` op `0`, `rear <- (0 + 1) mod 5 = 1`. (`head=0, rear=1`).
 - **`enqueue! 'B'`, `'C'`, `'D'`**: vult index `1, 2, 3`; `rear` wordt achtereenvolgens `2, 3, 4`.
 - Nu staan er **4** elementen in de vector van grootte 5 (`head=0, rear=4`). Mag er nog een 5e bij?
-  - Als we nóg eentje zouden toevoegen, zou `rear <- (4 + 1) mod 5 = 0` gelijk worden aan `head`! Dan zou `head == rear` zowel "leeg" als "vol" betekenen — en kun je ze niet meer onderscheiden!
+ - Als we nóg eentje zouden toevoegen, zou `rear <- (4 + 1) mod 5 = 0` gelijk worden aan `head`! Dan zou `head == rear` zowel "leeg" als "vol" betekenen — en kun je ze niet meer onderscheiden!
 - **Daarom is de vol-test**: `(= (modulo (+ (rear q) 1) capacity) (head q))`.
-  - Eén vakje blijft altijd als veiligheidsbuffer leeg. Een circulaire vector van grootte `capacity` kan dus maximaal **`capacity - 1`** elementen bevatten!
+ - Eén vakje blijft altijd als veiligheidsbuffer leeg. Een circulaire vector van grootte `capacity` kan dus maximaal **`capacity - 1`** elementen bevatten!
 
 ```scheme
 (define (empty? q) (= (head q) (rear q)))
@@ -933,7 +933,7 @@ We maken een vector van grootte `5` (`0..4`), en zetten `head = 0`, `rear = 0`.
   (let ((new-rear (modulo (+ (rear q) 1) capacity)))
     (vector-set! (storage q) (rear q) val)
     (rear! q new-rear))
-  q)
+ q)
 
 (define (serve! q)
   (if (empty? q) (error "empty queue (serve!)" q))
@@ -949,14 +949,14 @@ We maken een vector van grootte `5` (`0..4`), en zetten `head = 0`, `rear = 0`.
 Een **priority queue** bedient niet op volgorde van aankomst, maar op **hoogste prioriteit** (**HPFO** = *Highest Priority First Out*, bv. spoedgevallen in een ziekenhuis).
 - **ADT `priority-queue<P>`**: `new ((P P -> boolean) -> pq<P>)` *(ontvangt comparator `>>?`)*, `priority-queue?`, `enqueue! (pq any P -> pq)`, `peek`, `serve!`, `full?`, `empty?`.
 - **`pq-item` en `lift`**: Elke entry wordt verpakt als `(cons val pty)`. Omdat de onderliggende structuur twee volledige items moet vergelijken maar `>>?` alleen prioriteiten `P` kent, "tilt" `lift` de comparator op:
-  ```scheme
+ ```scheme
   (define pq-item-make cons)
   (define pq-item-val car)
   (define pq-item-priority cdr)
   (define (lift func)
     (lambda (item1 item2)
       (func (pq-item-priority item1) (pq-item-priority item2))))
-  ```
+ ```
 
 ### Waarom twee naïeve implementaties te traag zijn
 1. **Met `sorted-list`**: `peek` en `serve!` pakken vooraan in $O(1)$, maar `enqueue!` moet op volgorde invoegen in **$O(n)$**.
@@ -967,7 +967,7 @@ Aangezien elk item één keer in en één keer uit de queue gaat, kost dat $O(n^
 
 ## 4.4 Heaps & Heapify
 
-### 💡 Intuïtie: Wat is een Heap?
+### Intuïtie: Wat is een Heap?
 Eerst wat boomterminologie: een boom heeft bovenaan één **wortel (*root*)**, elke knoop (*node*) heeft nul of meer **kinderen** (*children*) en één **vader** (*parent*), onderaan liggen de **bladeren** (*leaves*, zonder kinderen).
 
 Een **volledige binaire boom** is een binaire boom die **laag per laag van links naar rechts** volledig gevuld is zonder gaten (enkel de laatste laag mag rechts onvolledig zijn).
@@ -979,7 +979,7 @@ Als we zo'n boom van boven naar beneden en van links naar rechts nummeren met $1
 > [!IMPORTANT] De Heap-voorwaarde
 > Een rij $e_1, e_2, \dots, e_n$ is een **heap** (voor comparator `<<?`) als elke ouder kleiner is dan zijn beide kinderen:
 > $$e_i < e_{2i} \quad \text{én} \quad e_i < e_{2i+1}$$
-> **Gevolg**: De wortel $e_1$ is gegarandeerd het **allerkleinste element** van de hele heap!  
+> **Gevolg**: De wortel $e_1$ is gegarandeerd het **allerkleinste element** van de hele heap! 
 > **Opgelet**: Een heap is *niet* volledig gesorteerd (er is geen relatie tussen linker- en rechterkind!). Wel is elke gesorteerde rij automatisch een geldige heap.
 
 ### Het `heap<V>` ADT
@@ -988,7 +988,7 @@ Als we zo'n boom van boven naar beneden en van links naar rechts nummeren met $1
 
 ---
 
-### 🔍 Uitgewerkt Voorbeeld: `insert!` (`sift-up`) & `delete!` (`sift-down`)
+### Uitgewerkt Voorbeeld: `insert!` (`sift-up`) & `delete!` (`sift-down`)
 
 #### 1. `insert!` met `sift-up` (Opwaarts ziften)
 Stel we hebben de min-heap (in vectorvorm, 1-gebaseerd): `[4, 9, 7, 14, 15, 11, 8, 16, 17]` en we voegen **`5`** in:
@@ -1007,7 +1007,7 @@ We verwijderen het minimum uit `[4, 5, 7, 14, 9, 11, 8, 16, 17, 15]`:
 5. Index `5` heeft nu alleen index `10` niet meer (`size = 9`), dus $2 \times 5 = 10 > 9$: het is een blad! Zet `15` neer op index `5`.
 Resultaat: `[5, 9, 7, 14, 15, 11, 8, 16, 17]`. Return `4`.
 
-### 💻 Code van `sift-up` en `sift-down` (let op 1-gebaseerde shadowing!)
+### Code van `sift-up` en `sift-down` (let op 1-gebaseerde shadowing!)
 ```scheme
 (define (sift-up heap idx)
   (let ((vector-ref  (lambda (v i) (vector-ref v (- i 1))))
@@ -1051,15 +1051,15 @@ Resultaat: `[5, 9, 7, 14, 15, 11, 8, 16, 17]`. Return `4`.
 ### De 3 Wiskundige Eigenschappen van Heaps (Met Bewijs)
 
 1. **Eigenschap 1 (Hoogte)**: Een heap met $n$ elementen heeft hoogte **$h = \lfloor \log_2 n \rfloor$**.
-   - *Bewijs*: Niveaus $0 \dots h-1$ zijn volledig gevuld en tellen $\sum_{i=0}^{h-1} 2^i = 2^h - 1$ knopen. Op het onderste niveau $h$ staan tussen $1$ en $2^h$ knopen. Dus:
+ - *Bewijs*: Niveaus $0 \dots h-1$ zijn volledig gevuld en tellen $\sum_{i=0}^{h-1} 2^i = 2^h - 1$ knopen. Op het onderste niveau $h$ staan tussen $1$ en $2^h$ knopen. Dus:
      $$2^h \le n \le 2^{h+1} - 1 < 2^{h+1} \implies h \le \log_2 n < h + 1 \implies h = \lfloor \log_2 n \rfloor$$
-   - *Gevolg*: Zowel `sift-up` als `sift-down` doen hoogstens $\log_2 n$ stappen $\implies$ **`insert!` en `delete!` zijn $O(\log n)$**!
+ - *Gevolg*: Zowel `sift-up` als `sift-down` doen hoogstens $\log_2 n$ stappen $\implies$ **`insert!` en `delete!` zijn $O(\log n)$**!
 
 2. **Eigenschap 2 (Aantal bladeren)**: Een heap met $n$ knopen heeft **$\lceil n/2 \rceil$ bladeren** (en $\lfloor n/2 \rfloor$ interne knopen).
-   - *Bewijs*: Knoop $i$ heeft geen kinderen precies als $2i > n \iff i > n/2$. Alle knopen met index $1 \dots \lfloor n/2 \rfloor$ zijn interne knopen; de overige $\lceil n/2 \rceil$ achteraan zijn bladeren.
+ - *Bewijs*: Knoop $i$ heeft geen kinderen precies als $2i > n \iff i > n/2$. Alle knopen met index $1 \dots \lfloor n/2 \rfloor$ zijn interne knopen; de overige $\lceil n/2 \rceil$ achteraan zijn bladeren.
 
 3. **Eigenschap 3 (Knopen per hoogte)**: Op hoogte $h$ (gemeten vanaf de bladeren op hoogte $0$) bevinden zich maximaal **$\lceil \frac{n}{2^{h+1}} \rceil$** knopen.
-   - *Intuïtie*: Op hoogte $0$ zijn het $\lceil n/2 \rceil$ bladeren; voor elke 2 knopen (+ eventueel 1 overschot) is er 1 ouder op hoogte $1$ ($\lceil n/4 \rceil$), enzovoort.
+ - *Intuïtie*: Op hoogte $0$ zijn het $\lceil n/2 \rceil$ bladeren; voor elke 2 knopen (+ eventueel 1 overschot) is er 1 ouder op hoogte $1$ ($\lceil n/4 \rceil$), enzovoort.
 
 ---
 
@@ -1075,14 +1075,14 @@ Als je een willekeurige vector van lengte $n$ hebt, hoe maak je er een heap van?
     (sift-down heap index)
     (if (> index 1) (iter (- index 1))))
   (iter (quotient size 2))
-  heap)
+ heap)
 ```
 
 > [!IMPORTANT] Waarom is Heapify $O(n)$ en niet $O(n \log n)$? (Examenvraag!)
 > - *Naïeve redenering (foutief te ruim)*: We doen `sift-down` ($O(\log n)$) voor $n/2$ elementen $\implies O(n \log n)$.
 > - *Exacte redenering*: De meeste knopen zitten héél laag in de boom en hoeven bijna niet te ziften! Een knoop op hoogte $h$ doet maar $O(h)$ werk, en er zijn maximaal $\lceil \frac{n}{2^{h+1}} \rceil$ knopen op hoogte $h$ (Eigenschap 3). Sommerend over alle hoogten:
->   $$O\left( \sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil \cdot h \right) = O\left( n \sum_{h=0}^{\infty} \frac{h}{2^h} \right) = O(2n) = \mathbf{O(n)}$$
->   *(omdat de oneindige reeks $\sum_{h=0}^\infty \frac{h}{2^h} = 2$ convergeert!)*
+> $$O\left( \sum_{h=0}^{\lfloor \log_2 n \rfloor} \left\lceil \frac{n}{2^{h+1}} \right\rceil \cdot h \right) = O\left( n \sum_{h=0}^{\infty} \frac{h}{2^h} \right) = O(2n) = \mathbf{O(n)}$$
+> *(omdat de oneindige reeks $\sum_{h=0}^\infty \frac{h}{2^h} = 2$ convergeert!)*
 
 ### Conclusie: Priority Queue met een Heap
 Gebruik `(make (heap:new default-size (lift >>?)))`. Daarmee behalen we voor `priority-queue`:
@@ -1095,16 +1095,16 @@ Gebruik `(make (heap:new default-size (lift >>?)))`. Daarmee behalen we voor `pr
 
 ## 5.1 Terminologie & Concepten
 
-### 💡 Intuïtie
+### Intuïtie
 Sorteren is het ordenen van een verzameling gegevens volgens een zekere totale orde `<<?` (bv. op naam of leeftijd in een Spotify-playlist of studentenlijst). Omdat je minstens elk element één keer moet bekijken, is **elke sorteermethode zeker $\Omega(n)$**.
 
 ### Kernbegrippen
 - **Records, Sleutelvelden & Satellietvelden**: Een tabel bestaat uit *records*. De velden waarop je sorteert heten **sleutelvelden** (*sorteervelden*); alle overige data die mee moet verhuizen heet **satellietvelden**.
 - **Intern vs. Extern sorteren**: Intern = alles past in het hoofdgeheugen; Extern = data op schijf (bv. met MergeSort).
 - **Verplaatsen (*Moves*) vs. Vergelijken (*Compares*)**:
-  - *By reference*: vector van pointers naar record-vectoren $\implies$ swappen is goedkoop (1 referentie verwisselen).
-  - *By copy*: aparte vector per veld $\implies$ swappen moet alle kolommen apart verhuizen (duur!).
-  - *Index-vector*: de originele records staan vast; we sorteren enkel een vector met indices `#(5 7 2 3 ...)`.
+ - *By reference*: vector van pointers naar record-vectoren $\implies$ swappen is goedkoop (1 referentie verwisselen).
+ - *By copy*: aparte vector per veld $\implies$ swappen moet alle kolommen apart verhuizen (duur!).
+ - *Index-vector*: de originele records staan vast; we sorteren enkel een vector met indices `#(5 7 2 3 ...)`.
 - **Stabiliteit**: Een sorteeralgoritme heet **stabiel** als het de **oorspronkelijke relatieve volgorde van elementen met gelijke sleutel** bewaart. *(Bv. je sorteert eerst op artiest en daarna op liedjestitel: als het algoritme stabiel is, blijven liedjes met dezelfde titel netjes per artiest geordend).*
 - **In-place**: Verbruikt geen extra geheugen dat meegroeit met $n$ naast de invoervector zelf. *(Opgelet voor recursiestack-geheugen bij QuickSort!)*.
 
@@ -1113,12 +1113,12 @@ Sorteren is het ordenen van een verzameling gegevens volgens een zekere totale o
 ## 5.2 Simpele Sorteeralgoritmen ($O(n^2)$)
 
 ### 1. Bubble Sort
-- **💡 Intuïtie**: Laat telkens in een pas door het ongesorteerde deel twee buren van plaats wisselen als ze verkeerd staan. Zo "bubbelt" het grootste element telkens naar achteraan. Als tijdens een hele pas géén enkele swap meer gebeurt (`has-changed? = #f`), staat alles al juist en stop je meteen!
-- **🔍 Trace op `#(5 1 9 4 7 3)`**:
-  - Pas 1: `5>1` swap $\to$ `1 5 9 4 7 3`; `5<9` ok; `9>4` swap $\to$ `1 5 4 9 7 3`; `9>7` swap; `9>3` swap $\to$ `1 5 4 7 3 | 9` (`9` staat vast!).
-  - Pas 2: geeft `1 4 5 3 | 7 9`. Pas 3: `1 4 3 | 5 7 9`. Pas 4: `1 3 | 4 5 7 9`. Pas 5: geen swaps (`has-changed? = #f`) $\to$ stop!
-- **💻 Code**:
-  ```scheme
+- ** Intuïtie**: Laat telkens in een pas door het ongesorteerde deel twee buren van plaats wisselen als ze verkeerd staan. Zo "bubbelt" het grootste element telkens naar achteraan. Als tijdens een hele pas géén enkele swap meer gebeurt (`has-changed? = #f`), staat alles al juist en stop je meteen!
+- ** Trace op `#(5 1 9 4 7 3)`**:
+ - Pas 1: `5>1` swap $\to$ `1 5 9 4 7 3`; `5<9` ok; `9>4` swap $\to$ `1 5 4 9 7 3`; `9>7` swap; `9>3` swap $\to$ `1 5 4 7 3 |9` (`9` staat vast!).
+ - Pas 2: geeft `1 4 5 3 |7 9`. Pas 3: `1 4 3 |5 7 9`. Pas 4: `1 3 |4 5 7 9`. Pas 5: geen swaps (`has-changed? = #f`) $\to$ stop!
+- ** Code**:
+ ```scheme
   (define (bubble-sort vector <<?)
     (define (bubble-swap vector idx1 idx2)
       (let ((keep (vector-ref vector idx1)))
@@ -1136,24 +1136,24 @@ Sorteren is het ordenen van een verzameling gegevens volgens een zekere totale o
                                     (bubble-swap vector inner-idx (+ inner-idx 1))
                                     has-changed?))))
               (outer-loop (- unsorted-idx 1))))))
-  ```
-- **⏱️ Performantie & Eigenschappen**:
-  - Best-case (reeds gesorteerd): 1 pass $\implies \mathbf{\Omega(n)}$ ($C = n-1, M = 0$).
-  - Worst-case (omgekeerd gesorteerd): $\sum_{i=1}^{n-1} (n - i) = \frac{n(n-1)}{2} \in \mathbf{O(n^2)}$ ($C = M = \frac{n(n-1)}{2}$).
-  - **Stabiel** (bij strikte `<<?`: gelijke elementen niet swappen), **In-place**. *In de praktijk te vermijden!*
+ ```
+- **⏱ Performantie & Eigenschappen**:
+ - Best-case (reeds gesorteerd): 1 pass $\implies \mathbf{\Omega(n)}$ ($C = n-1, M = 0$).
+ - Worst-case (omgekeerd gesorteerd): $\sum_{i=1}^{n-1} (n - i) = \frac{n(n-1)}{2} \in \mathbf{O(n^2)}$ ($C = M = \frac{n(n-1)}{2}$).
+ - **Stabiel** (bij strikte `<<?`: gelijke elementen niet swappen), **In-place**. *In de praktijk te vermijden!*
 
 ---
 
 ### 2. Insertion Sort
-- **💡 Intuïtie**: Zoals speelkaarten in je hand sorteren! De slides sorteren van **rechts naar links**: op index `outer-idx` (van `n-2` omlaag naar `0`) staat het in te voegen element `current`. Alles rechts ervan staat al gesorteerd. Schuif elementen naar links op zolang ze kleiner (`<<?`) zijn dan `current`, en laat `current` op de vrijgekomen plek vallen.
-- **🔍 Trace op `#(5 1 9 4 3 7)`**:
-  - `outer-idx = 4` (`current = 3`): `7` is groter dan `3` $\to$ `3` blijft voor `7` staan: `5 1 9 4 | 3 7`.
-  - `outer-idx = 3` (`current = 4`): `3 < 4` (schuif `3` naar links), `7 > 4` (stop!) $\to$ zet `4` na `3`: `5 1 9 | 3 4 7`.
-  - `outer-idx = 2` (`current = 9`): schuif `3, 4, 7` naar links $\to$ `5 1 | 3 4 7 9`.
-  - `outer-idx = 1` (`current = 1`): schuift niet $\to$ `5 | 1 3 4 7 9`.
-  - `outer-idx = 0` (`current = 5`): schuif `1, 3, 4` naar links $\to$ `1 3 4 5 7 9`.
-- **💻 Code**:
-  ```scheme
+- ** Intuïtie**: Zoals speelkaarten in je hand sorteren! De slides sorteren van **rechts naar links**: op index `outer-idx` (van `n-2` omlaag naar `0`) staat het in te voegen element `current`. Alles rechts ervan staat al gesorteerd. Schuif elementen naar links op zolang ze kleiner (`<<?`) zijn dan `current`, en laat `current` op de vrijgekomen plek vallen.
+- ** Trace op `#(5 1 9 4 3 7)`**:
+ - `outer-idx = 4` (`current = 3`): `7` is groter dan `3` $\to$ `3` blijft voor `7` staan: `5 1 9 4 |3 7`.
+ - `outer-idx = 3` (`current = 4`): `3 < 4` (schuif `3` naar links), `7 > 4` (stop!) $\to$ zet `4` na `3`: `5 1 9 |3 4 7`.
+ - `outer-idx = 2` (`current = 9`): schuif `3, 4, 7` naar links $\to$ `5 1 |3 4 7 9`.
+ - `outer-idx = 1` (`current = 1`): schuift niet $\to$ `5 |1 3 4 7 9`.
+ - `outer-idx = 0` (`current = 5`): schuif `1, 3, 4` naar links $\to$ `1 3 4 5 7 9`.
+- ** Code**:
+ ```scheme
   (define (insertion-sort vector <<?)
     (let outer-loop ((outer-idx (- (vector-length vector) 2)))
       (let ((current (vector-ref vector outer-idx)))
@@ -1168,20 +1168,20 @@ Sorteren is het ordenen van een verzameling gegevens volgens een zekere totale o
                    (inner-loop (+ inner-idx 1)))))
           current)
         (if (> outer-idx 0) (outer-loop (- outer-idx 1))))))
-  ```
-- **⏱️ Performantie & Eigenschappen**:
-  - **Aantal compares = altijd gelijk aan aantal moves** (in de inner loop).
-  - Best-case (gesorteerd): $\mathbf{\Omega(n)}$ | Average-case: $\sum_{i=1}^{n-1} \frac{i}{2} = \frac{n(n-1)}{4} \in \mathbf{O(n^2)}$ | Worst-case: $\frac{n(n-1)}{2} \in \mathbf{O(n^2)}$.
-  - **Stabiel** (bij strikte `<<?`), **In-place**, uitstekend voor bijna-gesorteerde of kleine vectoren.
+ ```
+- **⏱ Performantie & Eigenschappen**:
+ - **Aantal compares = altijd gelijk aan aantal moves** (in de inner loop).
+ - Best-case (gesorteerd): $\mathbf{\Omega(n)}$ |Average-case: $\sum_{i=1}^{n-1} \frac{i}{2} = \frac{n(n-1)}{4} \in \mathbf{O(n^2)}$ |Worst-case: $\frac{n(n-1)}{2} \in \mathbf{O(n^2)}$.
+ - **Stabiel** (bij strikte `<<?`), **In-place**, uitstekend voor bijna-gesorteerde of kleine vectoren.
 
 ---
 
 ### 3. Selection Sort
-- **💡 Intuïtie**: Loop met `outer-idx` van `0` naar `n-1`. Scan elke keer heel het resterende stuk `[outer-idx+1 .. n-1]` om de index van het *kleinste* element (`smallest-idx`) te vinden, en swap dit **één keer** naar `outer-idx`.
-- **⏱️ Performantie & Eigenschappen**:
-  - Vergelijkingen: altijd $\sum_{i=1}^{n-1} i = \frac{n(n-1)}{2} \in \mathbf{\Theta(n^2)}$ (zelfs als de lijst al gesorteerd is!).
-  - Moves/Swaps: slechts **$n - 1$ swaps $\implies \Theta(n)$**! *(Ideaal als verplaatsen extreem duur is).*
-  - **In-place**, maar **NIET stabiel!** *Tegenvoorbeeld*: `#(2a 2b 1)`: in stap 1 wordt het kleinste element (`1`) geswapt met `outer-idx = 0` (`2a`), waardoor `2a` achter `2b` springt (`#(1 2b 2a)`)!
+- ** Intuïtie**: Loop met `outer-idx` van `0` naar `n-1`. Scan elke keer heel het resterende stuk `[outer-idx+1 .. n-1]` om de index van het *kleinste* element (`smallest-idx`) te vinden, en swap dit **één keer** naar `outer-idx`.
+- **⏱ Performantie & Eigenschappen**:
+ - Vergelijkingen: altijd $\sum_{i=1}^{n-1} i = \frac{n(n-1)}{2} \in \mathbf{\Theta(n^2)}$ (zelfs als de lijst al gesorteerd is!).
+ - Moves/Swaps: slechts **$n - 1$ swaps $\implies \Theta(n)$**! *(Ideaal als verplaatsen extreem duur is).*
+ - **In-place**, maar **NIET stabiel!** *Tegenvoorbeeld*: `#(2a 2b 1)`: in stap 1 wordt het kleinste element (`1`) geswapt met `outer-idx = 0` (`2a`), waardoor `2a` achter `2b` springt (`#(1 2b 2a)`)!
 
 ---
 
@@ -1196,7 +1196,7 @@ De algoritmen QuickSort en MergeSort gebruiken **Verdeel-en-Heers (*Divide & Con
 
 ### 1. QuickSort (C.A.R. Hoare, 1959)
 
-#### 💡 Intuïtie & Trace op Papier
+#### Intuïtie & Trace op Papier
 Om een gebied `[l .. r]` te sorteren:
 1. **Sentinel swap**: Zorg eerst dat `vector[l] <= vector[r]` (als `vector[r] << vector[l]`, swap ze!). Waarom? Zo staat er op `r` altijd een waarde $\ge$ `pivot`, zodat onze linkse wijzer `i` nooit voorbij het einde van de vector schiet!
 2. Kies **`pivot = vector[l]`**.
@@ -1210,9 +1210,9 @@ Om een gebied `[l .. r]` te sorteren:
 - `i` stopt bij `9` (idx 2, want $9 \ge 5$). `j` stopt bij `4` (idx 7, want $4 \le 5$). Swap `9` en `4`: `#(5 1 4 7 3 6 2 9 8)`.
 - `i` stopt bij `7` (idx 3). `j` stopt bij `2` (idx 6). Swap `7` en `2`: `#(5 1 4 2 3 6 7 9 8)`.
 - `i` schuift door tot `6` (idx 5). `j` schuift terug tot `3` (idx 4). Nu is `i = 5 >= j = 4` $\implies$ stop partition met `m = 4`!
-- Pivot swap (`l=0` met `m=4`): `#(3 1 4 2 | 5 | 6 7 9 8)`. Nu recursief links `[0..3]` en rechts `[5..8]`.
+- Pivot swap (`l=0` met `m=4`): `#(3 1 4 2 |5 |6 7 9 8)`. Nu recursief links `[0..3]` en rechts `[5..8]`.
 
-#### 💻 Volledige R7RS Scheme-code
+#### Volledige R7RS Scheme-code
 ```scheme
 (define (quicksort vector <<?)
   (define (swap i j)
@@ -1241,25 +1241,25 @@ Om een gebied `[l .. r]` te sorteren:
   (quicksort-main 0 (- (vector-length vector) 1)))
 ```
 
-#### ⏱️ Performantie, Ontaarding & De 3 Verbeteringen
+#### ⏱ Performantie, Ontaarding & De 3 Verbeteringen
 Zij $W_i(n)$ het werk op recursiediepte $i$:
 - **Best-case** (pivot valt altijd precies in het midden $\implies$ diepte $\log_2 n$): $W_i(n) = n - (2^i - 1) \implies \sum_{i=0}^{\log_2 n} W_i(n) = n\log_2 n - (2n - 1) + \log_2 n \in \mathbf{\Omega(n \log n)}$.
 - **Average-case**: Een mix van goede en slechte pivots maakt de diepte hoogstens een constante factor (bv. 2x of 1.2x) dieper $\implies \mathbf{O(n \log n)}$.
 - **Worst-case (Ontaarding!)**: Als de vector al gesorteerd (of omgekeerd gesorteerd) is, belandt de pivot altijd op een uiteinde ($m = l$)! De diepte wordt $n - 1$: $\sum_{i=0}^{n-1} (n - i) = \frac{n(n+1)}{2} \in \mathbf{O(n^2)}$.
 - **3 Oplossingen**:
-  1. **Randomized QuickSort**: Swap `l` eerst met een willekeurig element uit `[l, r]`.
-  2. **Mediaan-van-3 (`m3-partition`)**: Sorteer `l`, `middle` en `r` zodat de kleinste naar `l+1` gaat, de grootste naar `r` (dienen als sentinels!) en de **mediaan als pivot naar `l`**; partitioneer dan `[l+1 .. r-1]`. *(Gesorteerde invoer wordt zo zelfs de best-case!)*
-  3. **Hybride met Insertion Sort**: Schakel voor kleine stukken ($n < n_0$) over op Insertion Sort wegens de grote procedure-/recursie-overhead van QuickSort.
+ 1. **Randomized QuickSort**: Swap `l` eerst met een willekeurig element uit `[l, r]`.
+ 2. **Mediaan-van-3 (`m3-partition`)**: Sorteer `l`, `middle` en `r` zodat de kleinste naar `l+1` gaat, de grootste naar `r` (dienen als sentinels!) en de **mediaan als pivot naar `l`**; partitioneer dan `[l+1 .. r-1]`. *(Gesorteerde invoer wordt zo zelfs de best-case!)*
+ 3. **Hybride met Insertion Sort**: Schakel voor kleine stukken ($n < n_0$) over op Insertion Sort wegens de grote procedure-/recursie-overhead van QuickSort.
 - **Eigenschappen**: **NIET stabiel**, **NIET volledig in-place** (verbruikt minstens $\Omega(\log n)$ tot $O(n)$ recursiestack-geheugen!).
 
 ---
 
 ### 2. MergeSort (John von Neumann, 1945)
 
-#### 💡 Intuïtie
+#### Intuïtie
 Splits de vector steeds middendoor (`q = (quotient (+ r p) 2)`) tot regio's van grootte 1 (triviale sortering). Doe bij het afdalen *niets*; alle echte sorteerwerk gebeurt tijdens het **backtracken** in **`merge`**: neem een hulpvector `working-vector` van grootte $r - p + 1$, lees het kleinste element vooraan uit de linker- (`i`) of rechterhelft (`j`), flush het overschot en kopieer terug.
 
-#### 💻 Code
+#### Code
 ```scheme
 (define (merge-sort vector <<?)
   (define (merge vector p q r)
@@ -1286,10 +1286,10 @@ Splits de vector steeds middendoor (`q = (quotient (+ r p) 2)`) tot regio's van 
           (merge-sort-rec vector (+ q 1) r)
           (merge vector p q r))))
   (merge-sort-rec vector 0 (- (vector-length vector) 1))
-  vector)
+ vector)
 ```
 
-#### ⏱️ Performantiebewijs & Eigenschappen
+#### ⏱ Performantiebewijs & Eigenschappen
 Op backtrackniveau $i \in [1 \dots \log_2 n]$ voegen we $2^{\log_2 n - i}$ paren regio's van grootte $2^{i-1}$ samen tot regio's van grootte $2^i$. Eén zo'n `merge` doet $2^{i+1}$ verplaatsingen (naar hulpvector + terug) en hoogstens $2^i - 1$ vergelijkingen $\implies M_i(n) \le 2^{i+1} + 2^i \le 2^{i+2}$.
 $$\sum_{i=1}^{\log_2 n} 2^{\log_2 n - i} \cdot M_i(n) \le \sum_{i=1}^{\log_2 n} 2^{\log_2 n - i} \cdot 2^{i+2} = \sum_{i=1}^{\log_2 n} 4 \cdot 2^{\log_2 n} = 4 n \log_2 n \in \mathbf{\Theta(n \log n)}$$
 - **Eigenschappen**: **NIET in-place** ($\Theta(n)$ hulpvector), **Stabiel** (kies niet-strikte ongelijkheid `<=` voor `<<?` zodat bij gelijke sleutels `low1` eerst gaat!), **beste keuze voor gelinkte lijsten en extern sorteren**.
@@ -1306,8 +1306,8 @@ $$\sum_{i=1}^{\log_2 n} 2^{\log_2 n - i} \cdot M_i(n) \le \sum_{i=1}^{\log_2 n} 
     (if (> idx 0) (extract (- idx 1))))
   (extract (- (vector-length vector) 1)))
 ```
-- **💡 Hoe werkt het?** Bouw met `from-scheme-vector` in **$O(n)$** een **max-heap** (door `<<?` om te keren naar `>>?`). Het grootste element zit nu aan de top! Haal met $n$ keer `delete!` telkens de top eruit ($O(\log n)$) en zet hem achteraan op index `n-1, n-2, ..., 0`.
-- **⏱️ Performantie**: $O(n) + O(n \log n) = \mathbf{O(n \log n)}$. **Wel in-place**, **NIET stabiel**.
+- ** Hoe werkt het?** Bouw met `from-scheme-vector` in **$O(n)$** een **max-heap** (door `<<?` om te keren naar `>>?`). Het grootste element zit nu aan de top! Haal met $n$ keer `delete!` telkens de top eruit ($O(\log n)$) en zet hem achteraan op index `n-1, n-2, ..., 0`.
+- **⏱ Performantie**: $O(n) + O(n \log n) = \mathbf{O(n \log n)}$. **Wel in-place**, **NIET stabiel**.
 
 ---
 
@@ -1320,9 +1320,9 @@ $$\sum_{i=1}^{\log_2 n} 2^{\log_2 n - i} \cdot M_i(n) \le \sum_{i=1}^{\log_2 n} 
 > 1. Alle mogelijke uitvoeringen van een comparatief sorteeralgoritme vormen een binaire **beslissingsboom** (elke interne knoop = één vergelijking `ja`/`nee`; elk blad = één mogelijke uitvoervolgorde).
 > 2. Omdat alle **$n!$** permutaties van $n$ elementen als output kunnen voorkomen, moet de boom minstens **$n!$ bladeren** hebben.
 > 3. Een binaire boom van hoogte $h$ heeft maximaal **$2^h$ bladeren**. Dus:
->    $$n! \le 2^h \implies \log_2(n!) \le h$$
+> $$n! \le 2^h \implies \log_2(n!) \le h$$
 > 4. **Lemma ($\log_2(n!) \in \Omega(n \log n)$)**: Voor alle $n \ge 8$ geldt ($\log(n/2) = \log n - 1$, en $\frac{\log_2 n}{3} \ge 1$):
->    $$\log_2(n!) = \sum_{i=1}^{n} \log_2(i) \ge \sum_{i=n/2}^{n} \log_2(i) \ge \frac{n}{2} \log_2\left(\frac{n}{2}\right) = \frac{1}{2} n \log_2 n - \frac{1}{2} n \ge \frac{1}{2} n \log_2 n - \frac{1}{6} n \log_2 n = \frac{1}{3} n \log_2 n$$
+> $$\log_2(n!) = \sum_{i=1}^{n} \log_2(i) \ge \sum_{i=n/2}^{n} \log_2(i) \ge \frac{n}{2} \log_2\left(\frac{n}{2}\right) = \frac{1}{2} n \log_2 n - \frac{1}{2} n \ge \frac{1}{2} n \log_2 n - \frac{1}{6} n \log_2 n = \frac{1}{3} n \log_2 n$$
 > 5. Bijgevolg is de hoogte $h$ (het minimumaantal vergelijkingen in het slechtste geval) minstens **$\Omega(n \log n)$**.
 
 ---
@@ -1332,19 +1332,19 @@ $$\sum_{i=1}^{\log_2 n} 2^{\log_2 n - i} \cdot M_i(n) \le \sum_{i=1}^{\log_2 n} 
 Om sneller dan $\Omega(n \log n)$ te sorteren, vergelijken we sleutels niet als zwarte doos maar **ontleden** of **tellen** we hun structuur!
 
 ### 1. Radix Sort ($O(k \cdot n)$)
-- **💡 Intuïtie**: Sleutels bestaan uit $k$ digits in grondtal (*radix*) $N$ (bv. $N=10$). We sorteren in $k$ rondes: **start altijd bij de MINST significante digit (`digit-k = 0`) en werk naar de meest significante!**
-  - In elke ronde verdeel (`spread`) je de lijst in 10 emmers (`sort-bins`, via `(modulo (quotient item (expt 10 digit-k)) 10)`), en verzamel (`collect`) je ze weer in één lijst.
-  - *Cruciaal*: Omdat `spread` via `cons` de volgorde in elke bin omkeert, verzamelt `collect` de bins van **`9` terug naar `0`** met opnieuw `cons` op een accumulator — dubbele omkering herstelt exact de oorspronkelijke volgorde!
+- ** Intuïtie**: Sleutels bestaan uit $k$ digits in grondtal (*radix*) $N$ (bv. $N=10$). We sorteren in $k$ rondes: **start altijd bij de MINST significante digit (`digit-k = 0`) en werk naar de meest significante!**
+ - In elke ronde verdeel (`spread`) je de lijst in 10 emmers (`sort-bins`, via `(modulo (quotient item (expt 10 digit-k)) 10)`), en verzamel (`collect`) je ze weer in één lijst.
+ - *Cruciaal*: Omdat `spread` via `cons` de volgorde in elke bin omkeert, verzamelt `collect` de bins van **`9` terug naar `0`** met opnieuw `cons` op een accumulator — dubbele omkering herstelt exact de oorspronkelijke volgorde!
 - **Eigenschappen**: **$O(k \cdot n)$**, **Stabiel** *(vereist voor correctheid!)*, **NIET in-place**.
 
 ### 2. Bucket Sort ($O(n)$)
 - Eén enkele pass van Radix Sort (**$O(n)$**). Goed voor *imperfect sorteren* (groeperen in emmers) of als *voorbereiding* voor Insertion Sort.
 
 ### 3. Counting Sort ($O(n + k)$)
-- **💡 Intuïtie**: Alle sleutels zijn gehele getallen $\in [0 .. k-1]$ (`max-key = k`).
-  1. **`fill-count-vector` ($O(n)$)**: Tel voor elke sleutel hoe vaak hij voorkomt in `count[key]`.
-  2. **`sum-vector` ($O(k)$)**: Maak cumulatieve sommen: `count[i] += count[i-1]`. Nu zegt `count[x]` op welke eindpositie het laatste element met sleutel `x` hoort!
-  3. **`spread-out-again` ($O(n)$)**: Loop van **rechts naar links** (`size - 1` naar `0`) door `in`, haal `idx = count[key] - 1`, schrijf naar `out[idx]`, en verlaag `count[key]` met 1. *(Van rechts naar links lopen maakt Counting Sort **stabiel**!)*.
+- ** Intuïtie**: Alle sleutels zijn gehele getallen $\in [0 .. k-1]$ (`max-key = k`).
+ 1. **`fill-count-vector` ($O(n)$)**: Tel voor elke sleutel hoe vaak hij voorkomt in `count[key]`.
+ 2. **`sum-vector` ($O(k)$)**: Maak cumulatieve sommen: `count[i] += count[i-1]`. Nu zegt `count[x]` op welke eindpositie het laatste element met sleutel `x` hoort!
+ 3. **`spread-out-again` ($O(n)$)**: Loop van **rechts naar links** (`size - 1` naar `0`) door `in`, haal `idx = count[key] - 1`, schrijf naar `out[idx]`, en verlaag `count[key]` met 1. *(Van rechts naar links lopen maakt Counting Sort **stabiel**!)*.
 - **Eigenschappen**: **$O(n + k)$**, **Stabiel**, **NIET in-place** (`count` van grootte $k$ + `out` van grootte $n$).
 
 ---
@@ -1371,12 +1371,12 @@ Om sneller dan $\Omega(n \log n)$ te sorteren, vergelijken we sleutels niet als 
 
 Voor bomen zijn er twee families van doorloop-algoritmen:
 1. **Depth-First Traversal (DFS — diepte-eerst)**: daalt helemaal af naar de bladeren. Impliciet via recursie, of expliciet via een **`stack`**.
-   - **Pre-order** (**Node** $\to$ Links $\to$ Rechts): levert bij een expressieboom de **prefix-notatie** (`* - 4 9 + 5 6`).
-   - **In-order** (Links $\to$ **Node** $\to$ Rechts): levert de **infix-notatie** (`4 - 9 * 5 + 6`), en bij een **BST alle elementen in gesorteerde volgorde**!
-   - **Post-order** (Links $\to$ Rechts $\to$ **Node**): levert de **postfix-notatie** (`4 9 - 5 6 + *`).
+ - **Pre-order** (**Node** $\to$ Links $\to$ Rechts): levert bij een expressieboom de **prefix-notatie** (`* - 4 9 + 5 6`).
+ - **In-order** (Links $\to$ **Node** $\to$ Rechts): levert de **infix-notatie** (`4 - 9 * 5 + 6`), en bij een **BST alle elementen in gesorteerde volgorde**!
+ - **Post-order** (Links $\to$ Rechts $\to$ **Node**): levert de **postfix-notatie** (`4 9 - 5 6 + *`).
 2. **Breadth-First Traversal (BFS — breedte-eerst)**: doorloopt de boom **laag per laag** van links naar rechts met een expliciete **`queue`**.
 
-### 💻 Recursieve vs. Iteratieve Traversals
+### Recursieve vs. Iteratieve Traversals
 ```scheme
 ;; Recursief (voorbeeld: in-order; pre/post zetten (proc (value current)) gewoon eerder/later!)
 (define (in-order tree proc)
@@ -1418,7 +1418,7 @@ Voor bomen zijn er twee families van doorloop-algoritmen:
 
 ## 6.3 Binaire Zoekbomen (BST's)
 
-### 💡 Intuïtie & de BST-voorwaarde
+### Intuïtie & de BST-voorwaarde
 Als we een gesorteerde lijst in een gelinkte boom gieten, kunnen we **binair zoeken** én toch **flexibel zonder vaste grootte** invoegen en verwijderen!
 > **De BST-voorwaarde**: Voor élke knoop $n$ geldt: alles in de linkerdeelboom van $n$ is kleiner (`<<?`) dan $n$, en alles in de rechterdeelboom van $n$ is groter (`<<?`) dan $n$.
 
@@ -1427,19 +1427,19 @@ Als we een gesorteerde lijst in een gelinkte boom gieten, kunnen we **binair zoe
 - **`find`**: Daal van wortel af (kleiner $\to$ links, groter $\to$ rechts, gelijk $\to$ gevonden, `null-tree?` $\to$ `#f`).
 - **`insert!`**: Daal af net als `find` en houd steeds `parent` + mutator-procedure **`child!`** (`root!`, `tree:left!`, `tree:right!`) bij. Op het lege blad aangekomen: `(child! parent (tree:new val tree:null-tree tree:null-tree))`. Bestaat hij al: update de waarde.
 - **`delete!`**: Zoek de knoop en behandel **3 gevallen** in `delete-node`:
-  1. **Geen linkerkind** (dus blad of enkel rechterkind): koppel de rechterdeelboom rechtstreeks aan `parent` via `child!`.
-  2. **Geen rechterkind** (enkel linkerkind): koppel de linkerdeelboom aan `parent`.
-  3. **Twee kinderen `{L, R}`**: Je kunt niet twee kinderen tegelijk aan één ouder-tak plakken! **Oplossing**: zoek met **`find-leftmost`** de **kleinste opvolger in de rechterdeelboom** (ga naar rechts en blijf dan uiterst links gaan tot `(null-tree? (left child))`). Die knoop is net iets groter dan `deleted`, dus past perfect op diens plek, én heeft **gegarandeerd géén linkerkind**! Kopieer zijn waarde naar `deleted` en koppel zijn eventuele rechterdeelboom aan zijn ouder.
+ 1. **Geen linkerkind** (dus blad of enkel rechterkind): koppel de rechterdeelboom rechtstreeks aan `parent` via `child!`.
+ 2. **Geen rechterkind** (enkel linkerkind): koppel de linkerdeelboom aan `parent`.
+ 3. **Twee kinderen `{L, R}`**: Je kunt niet twee kinderen tegelijk aan één ouder-tak plakken! **Oplossing**: zoek met **`find-leftmost`** de **kleinste opvolger in de rechterdeelboom** (ga naar rechts en blijf dan uiterst links gaan tot `(null-tree? (left child))`). Die knoop is net iets groter dan `deleted`, dus past perfect op diens plek, én heeft **gegarandeerd géén linkerkind**! Kopieer zijn waarde naar `deleted` en koppel zijn eventuele rechterdeelboom aan zijn ouder.
 
 ### Performantie & Degeneratie
-- Best-case: $\Omega(\log n)$ | Average-case: $\approx 1.39 \log_2 n$.
+- Best-case: $\Omega(\log n)$ |Average-case: $\approx 1.39 \log_2 n$.
 - **Worst-case: $O(n)$!** Als je sleutels in oplopende volgorde (`1, 2, 3, 4, 5, 6`) invoegt, groeien alle knopen rechts naar beneden en krijg je in feite een trage gelinkte lijst (**gedegenereerde boom**)! Er bestaan $\frac{1}{n+1}\binom{2n}{n}$ (Catalan) zoekbomen, waarvan $2^{n-1}$ totaal gedegenereerd zijn.
 
 ---
 
 ## 6.4 AVL-Bomen (Zelfbalancerende Zoekbomen)
 
-### 💡 Intuïtie (Adelson-Velskii & Landis, 1962)
+### Intuïtie (Adelson-Velskii & Landis, 1962)
 Een boom *na elke insert* helemaal perfect opnieuw opbouwen is te duur. Een **AVL-boom** gebruikt een slimme middenweg:
 > **AVL-voorwaarde**: Voor élke knoop mag het hoogteverschil tussen zijn linker- en rechterdeelboom **maximaal 1** bedragen.
 > Hierdoor geldt altijd: **$\lfloor \log_2 n \rfloor \le h \le 1.44 \log_2 n$**, en worden `insert!`, `delete!` én `find` **gegarandeerd $O(\log n)$ in het slechtste geval**!
@@ -1453,14 +1453,14 @@ Wordt het verschil ergens 2, dan herstellen we de balans met **$O(1)$ pointer-ro
   (define tree (left white))
   (right! black tree)
   (left! white black)
-  white)
+ white)
 
 (define (single-rotate-right! black)
   (define white (left black))
   (define tree (right white))
   (left! black tree)
   (right! white black)
-  white)
+ white)
 
 (define (double-rotate-left-then-right! black)
   (define white (left black))
@@ -1475,7 +1475,7 @@ Wordt het verschil ergens 2, dan herstellen we de balans met **$O(1)$ pointer-ro
 
 ---
 
-### 🔍 Hoe kies je de juiste rotatie & update? (Het Volledige Overzicht!)
+### Hoe kies je de juiste rotatie & update? (Het Volledige Overzicht!)
 
 Stel we hebben een schending bij knoop `black` (`child`) omdat de **rechterkant** 2 niveaus hoger is dan links (bij de linkerkant is alles spiegelbeeld!). We kijken naar zijn rechterkind **`white`** (en eventueel diens linkerkind **`grey`**):
 
@@ -1485,18 +1485,18 @@ In `check-after-insert-right` (we voegden rechts toe en die groeide):
 - Was `black` `'Lhigh` $\to$ wordt **`'balanced`**, return **`#f`**.
 - Was `black` `'balanced` $\to$ wordt **`'Rhigh`**, return **`#t`** (gegroeid!).
 - Was `black` `'Rhigh` $\to$ **schending (hoogteverschil = 2)!** Kijk naar `white = (right black)`:
-  1. **Geval I1 (`white` is `'Rhigh`)** — buitenste deelboom groeide:
+ 1. **Geval I1 (`white` is `'Rhigh`)** — buitenste deelboom groeide:
      - Doe **`single-rotate-left!`** op `black`.
      - Update: zowel `black` als `white` worden **`'balanced`**.
      - De boom keert terug naar zijn **oude hoogte** $\implies$ return **`#f`** (STOPPEN!).
-  2. **Geval I2 (`white` is `'Lhigh`)** — binnenste deelboom (`grey = left of white`) groeide:
+ 2. **Geval I2 (`white` is `'Lhigh`)** — binnenste deelboom (`grey = left of white`) groeide:
      - Doe **`double-rotate-right-then-left!`** op `black`.
      - Update (`double-rotate-right-then-left-update!`): `grey` wordt de nieuwe wortel en altijd **`'balanced`**; afhankelijk van de oude balans van `grey`:
        - Was `grey` `'Lhigh` $\to$ `white='Rhigh`, `black='balanced`.
        - Was `grey` `'balanced` $\to$ `white='balanced`, `black='balanced`.
        - Was `grey` `'Rhigh` $\to$ `white='balanced`, `black='Lhigh`.
      - De boom keert terug naar zijn **oude hoogte** $\implies$ return **`#f`** (STOPPEN!).
-  3. **Geval I3 (`white` is `'balanced`)**: **ONMOGELIJK** bij `insert!` (want dan had `white` al voor de insert een subboom van hoogte $h+1$ gehad!).
+ 3. **Geval I3 (`white` is `'balanced`)**: **ONMOGELIJK** bij `insert!` (want dan had `white` al voor de insert een subboom van hoogte $h+1$ gehad!).
 
 #### B. Na `delete!` (Mogelijk tot **$O(\log n)$** rotaties!)
 `delete!` geeft **`#t`** terug als de deelboom **gekrompen** is, **`#f`** als hij even hoog bleef.
@@ -1504,9 +1504,9 @@ In `check-after-delete-left` (we verwijderden links, waardoor links 1 niveau kro
 - Was `black` `'Lhigh` $\to$ wordt **`'balanced`**, return **`#t`** (gekrompen!).
 - Was `black` `'balanced` $\to$ wordt **`'Rhigh`**, return **`#f`** (hoogte ongewijzigd, stop!).
 - Was `black` `'Rhigh` $\to$ **schending!** Kijk naar `white = (right black)`:
-  1. **Geval D1 (`white` is `'Rhigh`)**: `single-rotate-left!` + `black='balanced`, `white='balanced`. De boom **krimpt** met 1 $\implies$ return **`#t`** (stijg verder omhoog!).
-  2. **Geval D2 (`white` is `'Lhigh`)**: `double-rotate-right-then-left!` + zelfde tabel-update als I2. De boom **krimpt** met 1 $\implies$ return **`#t`** (stijg verder omhoog!).
-  3. **Geval D3 (`white` is `'balanced` — *enkel bij delete!*)**: `single-rotate-left!` + update: **`black='Rhigh`, `white='Lhigh`**. De boom **krimpt NIET** $\implies$ return **`#f`** (stoppen!).
+ 1. **Geval D1 (`white` is `'Rhigh`)**: `single-rotate-left!` + `black='balanced`, `white='balanced`. De boom **krimpt** met 1 $\implies$ return **`#t`** (stijg verder omhoog!).
+ 2. **Geval D2 (`white` is `'Lhigh`)**: `double-rotate-right-then-left!` + zelfde tabel-update als I2. De boom **krimpt** met 1 $\implies$ return **`#t`** (stijg verder omhoog!).
+ 3. **Geval D3 (`white` is `'balanced` — *enkel bij delete!*)**: `single-rotate-left!` + update: **`black='Rhigh`, `white='Lhigh`**. De boom **krimpt NIET** $\implies$ return **`#f`** (stoppen!).
 
 ```scheme
 (define (single-rotate-left-update! black white)
@@ -1519,7 +1519,7 @@ In `check-after-delete-left` (we verwijderden links, waardoor links 1 niveau kro
 ```
 
 ### Vergelijking van Dictionary Implementaties (t/m Hoofdstuk 6)
-| Implementatie | `insert!` (worst/avg) | `delete!` (worst/avg) | `find` (worst/avg) |
+|Implementatie | `insert!` (worst/avg) | `delete!` (worst/avg) | `find` (worst/avg) |
 | :--- | :---: | :---: | :---: |
 | **Gewone Lijst** | $O(1)$ / $O(1)$ | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ |
 | **Sorted List (gelinkt)** | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ | $O(n)$ / $O(n)$ |
@@ -1533,15 +1533,15 @@ In `check-after-delete-left` (we verwijderden links, waardoor links 1 niveau kro
 
 ## 7.1 Basisidee, Load Factor & Funneling
 
-### 💡 Intuïtie: Sneller dan $O(\log n)$!
+### Intuïtie: Sneller dan $O(\log n)$!
 Zelfs met de beste AVL-boom kost elke `find`, `insert!` of `delete!` altijd $O(\log n)$ tijd (omdat een boom op vergelijkingen `<<?` steunt). Toch ken je al een datastructuur waar lezen en schrijven **$O(1)$** kosten: een gewone **vector**! Een vector is eigenlijk een dictionary waarbij de sleutels gehele getallen `0, 1, 2, ...` zijn.
 
 **Het Hashing-idee**: Gebruik een wiskundige **hashfunctie** $h$ die in **$O(1)$** een willekeurige sleutel $k$ (bv. een string `"banaan"`) omzet in een vector-index binnen tabelgrootte $M$:
 $$\text{home address} = h(k) \bmod M$$
 - **Collision (Botsing)**: Omdat er veel meer mogelijke sleutels zijn dan vakjes in onze tabel ($M$), kunnen twee verschillende sleutels $k_1 \neq k_2$ hetzelfde home address krijgen: $h(k_1) \bmod M = h(k_2) \bmod M$.
 - **Load factor ($\alpha$)**: De bezettingsgraad van een hashtabel van grootte $M$ met $n$ opgeslagen elementen:
-  $$\alpha = \frac{n}{M} \quad (\text{de tabel is } 100\alpha\% \text{ vol})$$
-  *Vuistregel*: Hou **$\alpha < 0.75$** voor open addressing. Als $\alpha$ te groot wordt, moet je een grotere tabel maken en **alle sleutels opnieuw hashen**, want de adressen hangen af van $M$!
+ $$\alpha = \frac{n}{M} \quad (\text{de tabel is } 100\alpha\% \text{ vol})$$
+ *Vuistregel*: Hou **$\alpha < 0.75$** voor open addressing. Als $\alpha$ te groot wordt, moet je een grotere tabel maken en **alle sleutels opnieuw hashen**, want de adressen hangen af van $M$!
 
 ---
 
@@ -1571,7 +1571,7 @@ Aangezien perfecte hashfuncties zelden bestaan, moeten we botsingen netjes oplos
 ```scheme
 (define-record-type external-chaining
   (make s h e)
-  dictionary?
+ dictionary?
   (s storage) (h hash-function) (e equality))
 
 (define (new ==? M h)
@@ -1599,22 +1599,22 @@ Aangezien perfecte hashfuncties zelden bestaan, moeten we botsingen netjes oplos
     (cond ((null? next) (next! prev (cons assoc '())))
           ((==? (assoc-key (car next)) key) (set-car! next assoc))
           (else (insert-in-bucket next set-cdr! (cdr next)))))
-  table)
+ table)
 ```
 *(Ook `delete!` gebruikt dit `next!`-patroon en plakt `(next! prev (cdr next))` om de gevonden knoop weg te knippen).*
 
 - **Eigenschappen**:
-  - **$\alpha > 1$ is perfect mogelijk** (want buckets kunnen groeien); tabel vergroten is strikt genomen niet verplicht.
-  - **Average-case** (bij uniforme spreiding): elke bucket heeft gemiddeld $\alpha = n/M$ elementen $\implies \mathbf{O(1 + \alpha)}$.
-  - **Worst-case**: alle $n$ sleutels botsen op dezelfde bucket $\implies \mathbf{O(n)}$.
-  - *Nota*: Het loont niet om de korte lijsten in buckets te vervangen door AVL-bomen; bij te lange lijsten is gewoon $M$ vergroten en herhashen veel efficiënter.
+ - **$\alpha > 1$ is perfect mogelijk** (want buckets kunnen groeien); tabel vergroten is strikt genomen niet verplicht.
+ - **Average-case** (bij uniforme spreiding): elke bucket heeft gemiddeld $\alpha = n/M$ elementen $\implies \mathbf{O(1 + \alpha)}$.
+ - **Worst-case**: alle $n$ sleutels botsen op dezelfde bucket $\implies \mathbf{O(n)}$.
+ - *Nota*: Het loont niet om de korte lijsten in buckets te vervangen door AVL-bomen; bij te lange lijsten is gewoon $M$ vergroten en herhashen veel efficiënter.
 
 ---
 
 ### Strategie 2: Open Addressing (OA)
 **Idee**: Geen gelinkte lijsten! Alle sleutels worden rechtstreeks in de tabelvector opgeslagen ($\implies \mathbf{\alpha \le 1}$!). Bij een botsing rekenen we achtereenvolgens nieuwe adressen uit (**probes** in een **probe sequence**) totdat een vrij vakje gevonden wordt.
 
-#### ⚠️ Het Verwijderprobleem en Tombstones (`'deleted`)
+#### Het Verwijderprobleem en Tombstones (`'deleted`)
 Stel $k_0, k_1, k_2$ botsen alle drie en komen respectievelijk op plaatsen `3`, `4` en `5` terecht. Als je nu $k_0$ op index `3` verwijdert en dat vakje weer op **`'empty`** zet, dan stopt `(find table k2)` meteen op index `3` als het `'empty` ziet — en vind je $k_2$ op index `5` **nooit meer terug**!
 
 **Oplossing — De Tombstone (`'deleted`)**:
@@ -1637,37 +1637,37 @@ Stel $k_0, k_1, k_2$ botsen alle drie en komen respectievelijk op plaatsen `3`, 
 #### De 3 Open Addressing Methoden
 
 1. **Lineaire Probing**:
-   $$h'(k, i) = (h(k) + i \cdot c) \bmod M \qquad (i = 1, 2, 3, \dots)$$
-   - Eis: **$\gcd(c, M) = 1$** ($c$ en $M$ relatief priem, meestal $c = 1$), anders krijg je funneling!
-   - *Clustering*: Lijdt aan **zowel primary als secondary clustering** (sleutels klonteren samen in lange aaneengesloten blokken).
+ $$h'(k, i) = (h(k) + i \cdot c) \bmod M \qquad (i = 1, 2, 3, \dots)$$
+ - Eis: **$\gcd(c, M) = 1$** ($c$ en $M$ relatief priem, meestal $c = 1$), anders krijg je funneling!
+ - *Clustering*: Lijdt aan **zowel primary als secondary clustering** (sleutels klonteren samen in lange aaneengesloten blokken).
 
 2. **Kwadratische Probing**:
-   $$h'(k, i) = (h(k) + c_1 i + c_2 i^2) \bmod M \qquad (i = 1, 2, 3, \dots)$$
-   - Met $c_1 = 0, c_2 = 1$ en $M$ een priemgetal van de vorm $4k + 3$: kijk je steeds op afstand $+1, +4, +9, +16, \dots$ van $h(k)$.
-   - **Scheme-truc zonder kwadrateren**: omdat het verschil tussen opeenvolgende kwadraten steeds het volgende oneven getal is ($0 \xrightarrow{+1} 1 \xrightarrow{+3} 4 \xrightarrow{+5} 9 \xrightarrow{+7} 16 \dots$), houdt `rehash-iter` gewoon een teller `odd` bij die elke stap met `2` verhoogt!
-   - *Clustering*: Vermijdt **primary clustering** (wie op een ander startadres begon, heeft nu een andere stapgrootte!), maar lijdt nog wel aan **secondary clustering**.
+ $$h'(k, i) = (h(k) + c_1 i + c_2 i^2) \bmod M \qquad (i = 1, 2, 3, \dots)$$
+ - Met $c_1 = 0, c_2 = 1$ en $M$ een priemgetal van de vorm $4k + 3$: kijk je steeds op afstand $+1, +4, +9, +16, \dots$ van $h(k)$.
+ - **Scheme-truc zonder kwadrateren**: omdat het verschil tussen opeenvolgende kwadraten steeds het volgende oneven getal is ($0 \xrightarrow{+1} 1 \xrightarrow{+3} 4 \xrightarrow{+5} 9 \xrightarrow{+7} 16 \dots$), houdt `rehash-iter` gewoon een teller `odd` bij die elke stap met `2` verhoogt!
+ - *Clustering*: Vermijdt **primary clustering** (wie op een ander startadres begon, heeft nu een andere stapgrootte!), maar lijdt nog wel aan **secondary clustering**.
 
 3. **Dubbel Herhashen (*Double Rehashing*)**:
-   $$h'(k, i) = (h_1(k) + i \cdot h_2(k)) \bmod M \qquad (i = 1, 2, 3, \dots)$$
-   - Gebruikt een **tweede hashfunctie $h_2(k)$** die voor elke sleutel een *eigen* stapgrootte berekent!
-   - Eis om de hele tabel te kunnen bezoeken: **$\gcd(h_2(k), M) = 1$** (bv. $M$ priem en $h_2(k) = 1 + (k \bmod (M-1))$, of $M = 2^m$ en $h_2(k)$ altijd oneven).
-   - *Clustering*: Vermijdt **zowel primary als secondary clustering**! (Genereert $\Theta(M^2)$ verschillende probe sequences i.p.v. $\Theta(M)$).
+ $$h'(k, i) = (h_1(k) + i \cdot h_2(k)) \bmod M \qquad (i = 1, 2, 3, \dots)$$
+ - Gebruikt een **tweede hashfunctie $h_2(k)$** die voor elke sleutel een *eigen* stapgrootte berekent!
+ - Eis om de hele tabel te kunnen bezoeken: **$\gcd(h_2(k), M) = 1$** (bv. $M$ priem en $h_2(k) = 1 + (k \bmod (M-1))$, of $M = 2^m$ en $h_2(k)$ altijd oneven).
+ - *Clustering*: Vermijdt **zowel primary als secondary clustering**! (Genereert $\Theta(M^2)$ verschillende probe sequences i.p.v. $\Theta(M)$).
 
 ---
 
-### 🔍 Uitgewerkt Voorbeeld op Papier (Hashing met $M=10$, $h(k) = k \bmod 10$)
+### Uitgewerkt Voorbeeld op Papier (Hashing met $M=10$, $h(k) = k \bmod 10$)
 Voeg achtereenvolgens in: **`4371, 1323, 6173, 4199, 4344, 9679, 1989`**.
 - **Home addresses**: `4371`$\to 1$, `1323`$\to 3$, `6173`$\to 3$ *(botsing!)*, `4199`$\to 9$, `4344`$\to 4$, `9679`$\to 9$ *(botsing!)*, `1989`$\to 9$ *(botsing!)*.
 - **External Chaining**:
-  - `1`: `(4371)` | `3`: `(1323 -> 6173)` | `4`: `(4344)` | `9`: `(4199 -> 9679 -> 1989)`.
+ - `1`: `(4371)` | `3`: `(1323 -> 6173)` | `4`: `(4344)` | `9`: `(4199 -> 9679 -> 1989)`.
 - **Linear Probing ($c=1$)**:
-  - `4371` op `1`; `1323` op `3`; `6173` botst op `3` $\to$ naar `4`; `4199` op `9`; `4344` botst op `4` $\to$ naar `5`; `9679` botst op `9` $\to (9+1)\bmod 10 = 0$; `1989` botst op `9, 0, 1` $\to$ naar `2`!
-  - Als we nu `6173` (op `4`) verwijderen, wordt vak `4` **`'deleted`** zodat `(find tbl 4344)` vanaf `4` doorzoekt en `4344` op `5` nog terugvindt!
+ - `4371` op `1`; `1323` op `3`; `6173` botst op `3` $\to$ naar `4`; `4199` op `9`; `4344` botst op `4` $\to$ naar `5`; `9679` botst op `9` $\to (9+1)\bmod 10 = 0$; `1989` botst op `9, 0, 1` $\to$ naar `2`!
+ - Als we nu `6173` (op `4`) verwijderen, wordt vak `4` **`'deleted`** zodat `(find tbl 4344)` vanaf `4` doorzoekt en `4344` op `5` nog terugvindt!
 
-### ⏱️ Performantieformules (Verwacht Aantal Probes)
+### ⏱ Performantieformules (Verwacht Aantal Probes)
 *(Opmerking: `delete!` is een succesvolle opzoeking; `insert!` is een onsuccesvolle opzoeking).*
 
-| Strategie | Succesvolle opzoeking | Onsuccesvolle opzoeking (`insert!`) |
+|Strategie |Succesvolle opzoeking |Onsuccesvolle opzoeking (`insert!`) |
 | :--- | :---: | :---: |
 | **Linear Probing** | $\frac{1}{2}\left(1 + \frac{1}{1-\alpha}\right)$ | $\frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)$ |
 | **Double / Quadratic Rehashing** | $-\frac{1}{\alpha} \ln(1 - \alpha)$ | $\frac{1}{1 - \alpha}$ |
@@ -1679,15 +1679,15 @@ Voeg achtereenvolgens in: **`4371, 1323, 6173, 4199, 4344, 9679, 1989`**.
 
 - **Perfecte hashfuncties** ($h(k) = h(k') \implies k = k'$, nul botsingen): door de **verjaardagsparadox** (bij 23 mensen al 50% kans op dezelfde verjaardag, bij 60 mensen 99%) nagenoeg onmogelijk te vinden voor algemene data. Enkel zinvol als alle mogelijke sleutels vooraf vastliggen (bv. gereserveerde keywords `'define`, `'lambda`, `'if`, ... in een Scheme-vertaler).
 - **De 3 eigenschappen van een goede hashfunctie**:
-  1. **Snel** (anders verlies je je $O(1)$-voordeel).
-  2. **Sterk** (elke tabelpositie maakt evenveel kans $1/M$).
-  3. **Simpel** (zodat je funneling en clustering kunt analyseren).
+ 1. **Snel** (anders verlies je je $O(1)$-voordeel).
+ 2. **Sterk** (elke tabelpositie maakt evenveel kans $1/M$).
+ 3. **Simpel** (zodat je funneling en clustering kunt analyseren).
 - **Strings omzetten naar getallen**: `to-number` (bv. `"bar"` $\to 256^2 \cdot 98 + 256^1 \cdot 97 + 256^0 \cdot 114$), zodat we verder altijd met gehele getallen werken.
 - **4 Methodes**:
-  1. **Folding**: Tel cijfers op ($d_1 + d_2 + \dots$). *Slecht*: `12345`, `32451`, `54321` botsen allemaal!
-  2. **Digit Selection**: Selecteer specifieke cijfers met weinig correlatie om **avalanche** te bereiken (1 bit verschil in input verandert $\sim 50\%$ van de output-bits). *Pas op voor voorvoegsels zoals netnummers of studentencodes!*
-  3. **Division**: $h(k) = k \bmod M$. Kies $M$ **priem** (tabel hersizen vereist priemlijst) of $M = 2^a$ *(gevaarlijk: kijkt enkel naar laatste $a$ bits!)*.
-  4. **Multiplication**: $h(k) = \lfloor M \cdot (kC \bmod 1) \rfloor$ met $0 < C < 1$ (klassiek $C = \frac{\sqrt{5}-1}{2} \approx 0.618034$). Hier verzorgt $C$ de spreiding, dus $M = 2^a$ werkt nu wél uitstekend en snel!
+ 1. **Folding**: Tel cijfers op ($d_1 + d_2 + \dots$). *Slecht*: `12345`, `32451`, `54321` botsen allemaal!
+ 2. **Digit Selection**: Selecteer specifieke cijfers met weinig correlatie om **avalanche** te bereiken (1 bit verschil in input verandert $\sim 50\%$ van de output-bits). *Pas op voor voorvoegsels zoals netnummers of studentencodes!*
+ 3. **Division**: $h(k) = k \bmod M$. Kies $M$ **priem** (tabel hersizen vereist priemlijst) of $M = 2^a$ *(gevaarlijk: kijkt enkel naar laatste $a$ bits!)*.
+ 4. **Multiplication**: $h(k) = \lfloor M \cdot (kC \bmod 1) \rfloor$ met $0 < C < 1$ (klassiek $C = \frac{\sqrt{5}-1}{2} \approx 0.618034$). Hier verzorgt $C$ de spreiding, dus $M = 2^a$ werkt nu wél uitstekend en snel!
 
 ---
 
@@ -1698,7 +1698,7 @@ Voeg achtereenvolgens in: **`4371, 1323, 6173, 4199, 4344, 9679, 1989`**.
 
 ---
 
-# ⚙️ Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen
+# Aparte Sectie: De Core Procedures & Scheme-Idiomen Begrijpen
 
 Als je de R7RS Scheme-code in deze cursus voor het eerst leest, zie je vaak patronen terugkeren. Dit zijn de **7 bouwstenen** die je door heel Hoofdstuk 1 t/m 7 ziet:
 
@@ -1706,15 +1706,15 @@ Als je de R7RS Scheme-code in deze cursus voor het eerst leest, zie je vaak patr
 1. **R7RS Libraries & Records**: `(define-library (...) (export ...) (import ...) (begin (define-record-type ...)))` schermt de interne data volledig af (enforced encapsulation).
 2. **Hogere-orde Constructoren**: Constructoren zoals `(new ==? <<?)` slaan vergelijkings- of hashfuncties op in het header-record, zodat dezelfde code voor getallen, strings én eigen records werkt.
 3. **De `lift`-truc**: Als je `(key . value)`-paren of `(value . priority)`-items opslaat in een generieke structuur (zoals een `heap` of `bst`), tilt `lift` de comparator op:
-   ```scheme
+ ```scheme
    (define (lift func)
      (lambda (item1 item2) (func (get-key item1) (get-key item2))))
-   ```
+ ```
 4. **Pointer Chasing (`iter-from-head-until`)**: Gebruikt `prev` en `next` die één stap achter elkaar lopen in enkelgelinkte lijsten om de voorganger of het einde te vinden.
 5. **Hogere-orde Mutator-doorgave (`child!` / `next!`)**: Dit zie je in BST's, AVL-bomen én External Chaining! In plaats van aparte `if`-code voor het eerste element (in de header `root!` / `vector-set!`) versus latere elementen (`tree:left!` / `tree:right!` / `set-cdr!`), geef je gewoon **de mutator mee als parameter**:
-   - Bij de start: `(child! (lambda (ignore child) (root! bst child)))`
-   - Bij het afdalen: `(insert-iter child tree:right! (tree:right child))`
-   - Bij de aanpassing: `(child! parent nieuwe-knoop)` werkt nu voor *alle* gevallen tegelijk!
+ - Bij de start: `(child! (lambda (ignore child) (root! bst child)))`
+ - Bij het afdalen: `(insert-iter child tree:right! (tree:right child))`
+ - Bij de aanpassing: `(child! parent nieuwe-knoop)` werkt nu voor *alle* gevallen tegelijk!
 6. **1-gebaseerde Index-Shadowing**: In Heaps (`sift-up` / `sift-down`) herschrijft een `let` lokaal `vector-ref` en `vector-set!` naar `(- i 1)`, zodat alle boomwiskunde netjes 1-gebaseerd blijft (`2i`, `2i+1`, `quotient i 2`).
 7. **Expliciete `stack` / `queue` voor Iteratie**: Vervangt impliciete recursie (call-stack) door expliciete datastructuren, zoals bij `iterative-pre-order`, `iterative-in-order`, `iterative-post-order` en `breadth-first`.
 
@@ -1747,9 +1747,9 @@ In post-order (**Links $\to$ Rechts $\to$ Node**) kom je elke knoop potentieel *
 ### 3. AVL `insert!` vs. `delete!` Return-booleans
 - Bij **`insert!`**: `insert-rec` retourneert `#t` als de deelboom **gegroeid** is. Zodra een knoop naar `'balanced` springt óf één keer roteert (**I1** of **I2**), keert de hoogte terug naar vroeger $\implies$ retourneert **`#f`**, waardoor hogerop niets meer hoeft te gebeuren!
 - Bij **`delete!`**: `find-node` retourneert `#t` als de deelboom **gekrompen** is.
-  - Was de knoop eerst `'balanced` en wordt hij `'Rhigh`, dan bleef de totale hoogte hetzelfde $\implies$ **`#f`** (stop!).
-  - Bij **D1** (`right` was `'Rhigh`) en **D2** (`right` was `'Lhigh`) wordt de deelboom na rotatie 1 niveau **korter** $\implies$ **`#t`** (waardoor een voorouder mogelijk opnieuw moet roteren, max $O(\log n)$ keer!).
-  - Enkel bij **D3** (`right` was `'balanced`) behoudt de geroteerde deelboom dezelfde hoogte $\implies$ **`#f`** (`(not (eq? right-bal balanced))`).
+ - Was de knoop eerst `'balanced` en wordt hij `'Rhigh`, dan bleef de totale hoogte hetzelfde $\implies$ **`#f`** (stop!).
+ - Bij **D1** (`right` was `'Rhigh`) en **D2** (`right` was `'Lhigh`) wordt de deelboom na rotatie 1 niveau **korter** $\implies$ **`#t`** (waardoor een voorouder mogelijk opnieuw moet roteren, max $O(\log n)$ keer!).
+ - Enkel bij **D3** (`right` was `'balanced`) behoudt de geroteerde deelboom dezelfde hoogte $\implies$ **`#f`** (`(not (eq? right-bal balanced))`).
 
 ### 4. Linear Probing Proper Deletion (`storage-move` bij $c=1$)
 ```scheme
@@ -1768,7 +1768,7 @@ In post-order (**Links $\to$ Rechts $\to$ Node**) kom je elke knoop potentieel *
 
 ---
 
-# 📖 Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)
+# Aparte Sectie: Volledige Woordenlijst (Glossary H1–H7)
 
 ### Hoofdstuk 1
 - **Abstract Datatype (ADT)**: Naam voor een datatype + reeks proceduretypes voor constructoren, accessoren, mutatoren en operaties, onafhankelijk van representatie.
@@ -1877,7 +1877,7 @@ In post-order (**Links $\to$ Rechts $\to$ Node**) kom je elke knoop potentieel *
 
 ---
 
-# ⚡ Aparte Sectie: Master Cheatsheet
+# Aparte Sectie: Master Cheatsheet
 
 ## 1. Complexiteiten & Formules
 - **Hiërarchie**: $1 < \log(n) < \sqrt{n} < n < n\log(n) < n^{k-1} < n^k < 2^n < n! < n^n$.
@@ -1885,31 +1885,31 @@ In post-order (**Links $\to$ Rechts $\to$ Node**) kom je elke knoop potentieel *
 - **Sommaties**: $\sum_{i=1}^n i = \frac{n(n+1)}{2} \in \Theta(n^2)$ | $\sum_{i=0}^{h-1} 2^i = 2^h - 1$ | $\sum_{h=0}^\infty \frac{h}{2^h} = 2$ | $\log_2(n!) \in \Omega(n \log n)$.
 
 ## 2. Patroonherkenning (H2)
-| Algoritme | Preprocessing | Best-case | Worst-case | Shift |
+|Algoritme |Preprocessing |Best-case |Worst-case |Shift |
 | :--- | :---: | :---: | :---: | :--- |
 | **Brutekracht** | — | $\Omega(n_t)$ | $O(n_t \cdot n_p)$ | $+1$, reset `i-p=0` |
 | **QuickSearch** | $O(\max(\delta_p, n_p))$ | $O(N + \frac{n_t}{n_p+1})$ | $O(n_t \cdot n_p)$ | `shift(t[i_t + n_p])` (meest rechts, default $n_p+1$) |
 | **KMP** | $O(n_p)$ | $\Omega(n_t + n_p)$ | **$O(n_t + n_p)$** | `i_t += i_p - σ(i_p)`, `i_p = max(0, σ(i_p))` ($\sigma(0)=-1$) |
 
 ## 3. Lineaire Structuren & ADT's (H3 & H4)
-- **Positionele Lijsten**: Vectorieel (nav $O(1)$, mutaties $O(n)$, $\Theta(n)$) | Enkelgelinkt ($O(n)$ achteruit/einde, $\Theta(2n)$) | Dubbelgelinkt (`previous`/`delete!` $O(1)$, `length`/`last` $O(n)$, $\Theta(3n)$) | **Verbeterd Dubbelgelinkt** (**alles $O(1)$** behalve `find`, $\Theta(3n)$).
+- **Positionele Lijsten**: Vectorieel (nav $O(1)$, mutaties $O(n)$, $\Theta(n)$) |Enkelgelinkt ($O(n)$ achteruit/einde, $\Theta(2n)$) |Dubbelgelinkt (`previous`/`delete!` $O(1)$, `length`/`last` $O(n)$, $\Theta(3n)$) | **Verbeterd Dubbelgelinkt** (**alles $O(1)$** behalve `find`, $\Theta(3n)$).
 - **Stack (LIFO)** & **Queue (FIFO)**: Vectorieel & Gelinkt alles **$O(1)$**. Circulaire vector Queue: leeg `head=rear`, vol `(mod (+ rear 1) cap)=head`, max `cap - 1` items.
 - **Heap (1-gebaseerd!)**: `insert!` (`sift-up`) $O(\log n)$, `delete!` (`sift-down`) $O(\log n)$, `peek` $O(1)$, `heapify` **$O(n)$**.
-  - Hoogte $h = \lfloor \log_2 n \rfloor$ | Bladeren $\lceil n/2 \rceil$ | Max knopen op hoogte $h$: $\lceil \frac{n}{2^{h+1}} \rceil$.
+ - Hoogte $h = \lfloor \log_2 n \rfloor$ |Bladeren $\lceil n/2 \rceil$ |Max knopen op hoogte $h$: $\lceil \frac{n}{2^{h+1}} \rceil$.
 - **Priority Queue (HPFO)**: Sorted List (`enqueue!` $O(n)$) vs. Positional List (`serve!` $O(n)$) vs. **Heap** (`enqueue!`/`serve!` **$O(\log n)$**, `peek` **$O(1)$**).
 
 ## 4. Sorteren (H5)
-| Algoritme | Best | Avg | Worst | Stabiel? | In-place? |
+|Algoritme |Best |Avg |Worst |Stabiel? |In-place? |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Bubble Sort** | $\Omega(n)$ | $O(n^2)$ | $O(n^2)$ | Ja (`<`) | Ja |
-| **Insertion Sort** | $\Omega(n)$ | $O(n^2)$ | $O(n^2)$ | Ja (`<`) | Ja |
-| **Selection Sort** | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | **Nee** | Ja *(slechts $n-1$ swaps)* |
+| **Bubble Sort** | $\Omega(n)$ | $O(n^2)$ | $O(n^2)$ |Ja (`<`) |Ja |
+| **Insertion Sort** | $\Omega(n)$ | $O(n^2)$ | $O(n^2)$ |Ja (`<`) |Ja |
+| **Selection Sort** | $\Theta(n^2)$ | $\Theta(n^2)$ | $\Theta(n^2)$ | **Nee** |Ja *(slechts $n-1$ swaps)* |
 | **QuickSort** | $\Omega(n \log n)$ | $O(n \log n)$ | $O(n^2)$ | **Nee** | **Nee** *(stack $\Omega(\log n)$–$O(n)$)* |
-| **MergeSort** | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ | Ja (`<=`) | **Nee** *($\Theta(n)$ buffer)* |
-| **HeapSort** | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | **Nee** | Ja |
-| **Radix Sort** | $O(k \cdot n)$ | $O(k \cdot n)$ | $O(k \cdot n)$ | Ja | **Nee** *(LSD-first!)* |
-| **Bucket Sort** | $O(n)$ | $O(n)$ | $O(n)$ | Ja | **Nee** |
-| **Counting Sort** | $O(n+k)$ | $O(n+k)$ | $O(n+k)$ | Ja | **Nee** *(spread r $\to$ l)* |
+| **MergeSort** | $\Theta(n \log n)$ | $\Theta(n \log n)$ | $\Theta(n \log n)$ |Ja (`<=`) | **Nee** *($\Theta(n)$ buffer)* |
+| **HeapSort** | $O(n \log n)$ | $O(n \log n)$ | $O(n \log n)$ | **Nee** |Ja |
+| **Radix Sort** | $O(k \cdot n)$ | $O(k \cdot n)$ | $O(k \cdot n)$ |Ja | **Nee** *(LSD-first!)* |
+| **Bucket Sort** | $O(n)$ | $O(n)$ | $O(n)$ |Ja | **Nee** |
+| **Counting Sort** | $O(n+k)$ | $O(n+k)$ | $O(n+k)$ |Ja | **Nee** *(spread r $\to$ l)* |
 
 ## 5. AVL-Rotaties & Dictionaries (H6 & H7)
 **Bij schending rechts aan `black` (`black` was `'Rhigh`)**:
@@ -1920,14 +1920,14 @@ In post-order (**Links $\to$ Rechts $\to$ Node**) kom je elke knoop potentieel *
 - **D2 (`delete!`, `white='Lhigh`)**: `double-rotate-right-then-left!` $\to$ update uit `grey` $\to$ **BLIJF KLIMMEN (`#t`)**.
 - **D3 (`delete!`, `white='B`)**: `single-rotate-left!` $\to$ `black='Rhigh`, `white='Lhigh` $\to$ **STOP (`#f`)**.
 
-| Dictionary | `insert!` | `delete!` | `find` | Geordend (`<<?`)? |
+|Dictionary | `insert!` | `delete!` | `find` |Geordend (`<<?`)? |
 | :--- | :---: | :---: | :---: | :---: |
-| **Sorted List (vector)** | $O(n)$ | $O(n)$ | $O(\log n)$ | Ja |
-| **BST (worst / avg)** | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | Ja |
-| **AVL-boom** | **$O(\log n)$** | **$O(\log n)$** | **$O(\log n)$** | Ja |
+| **Sorted List (vector)** | $O(n)$ | $O(n)$ | $O(\log n)$ |Ja |
+| **BST (worst / avg)** | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ | $O(n)$ / $O(\log n)$ |Ja |
+| **AVL-boom** | **$O(\log n)$** | **$O(\log n)$** | **$O(\log n)$** |Ja |
 | **Hashing (avg / worst)** | **$O(1)$** / $O(n)$ | **$O(1)$** / $O(n)$ | **$O(1)$** / $O(n)$ | **Nee** |
 
 **Hashing Probes ($\alpha = n/M < 0.75$ voor OA; `'deleted` = doorgaan bij `find`/`delete!`, schrijven bij `insert!`)**:
-- **External Chaining**: Succes $1 + \frac{1}{2}\alpha$ | Onsucces $1 + \alpha$ ($\alpha > 1$ ok).
-- **Linear Probing** ($\gcd(c, M)=1$): Succes $\frac{1}{2}(1 + \frac{1}{1-\alpha})$ | Onsucces $\frac{1}{2}(1 + \frac{1}{(1-\alpha)^2})$ *(Primary + Secondary clustering)*.
-- **Double / Quadratic** ($\gcd(h_2, M)=1$): Succes $-\frac{1}{\alpha}\ln(1-\alpha)$ | Onsucces $\frac{1}{1-\alpha}$ *(Quadratic: alleen Secondary; Double: geen clustering!)*.
+- **External Chaining**: Succes $1 + \frac{1}{2}\alpha$ |Onsucces $1 + \alpha$ ($\alpha > 1$ ok).
+- **Linear Probing** ($\gcd(c, M)=1$): Succes $\frac{1}{2}(1 + \frac{1}{1-\alpha})$ |Onsucces $\frac{1}{2}(1 + \frac{1}{(1-\alpha)^2})$ *(Primary + Secondary clustering)*.
+- **Double / Quadratic** ($\gcd(h_2, M)=1$): Succes $-\frac{1}{\alpha}\ln(1-\alpha)$ |Onsucces $\frac{1}{1-\alpha}$ *(Quadratic: alleen Secondary; Double: geen clustering!)*.

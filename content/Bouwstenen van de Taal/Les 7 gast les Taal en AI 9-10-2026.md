@@ -1,14 +1,14 @@
 ---
 title: "Les 7: Gastles Taal en AI (9-10-2026)"
 tags:
-  - unief
-  - bouwstenen-van-de-taal
-  - hoorcollege
-  - ai
-  - nlp
-  - machine-learning
-  - neurale-netwerken
-  - embeddings
+ - unief
+ - bouwstenen-van-de-taal
+ - hoorcollege
+ - ai
+ - nlp
+ - machine-learning
+ - neurale-netwerken
+ - embeddings
 ---
 
 ## Definitie van AI
@@ -42,10 +42,10 @@ NLP is heel breed:
 
 ## Hoe leert een computer taal?
 
-| Aanpak | Uitleg |
+|Aanpak |Uitleg |
 |---|---|
-| **Regelgebaseerd (top down)** | Aan de hand van regels die door experten worden opgesteld. Veel werk en moeilijk te schalen. |
-| **Datagebaseerd (bottom up)** | We geven de computer data en die leert zelf door kennis te halen uit data. |
+| **Regelgebaseerd (top down)** |Aan de hand van regels die door experten worden opgesteld. Veel werk en moeilijk te schalen. |
+| **Datagebaseerd (bottom up)** |We geven de computer data en die leert zelf door kennis te halen uit data. |
 
 ## Componenten van (huidige) datagebaseerde methoden
 

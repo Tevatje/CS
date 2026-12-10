@@ -4,13 +4,13 @@ vak: Structuur van Computerprogramma's
 les: 4
 datum: 2026-09-29
 tags:
-  - structuur-van-computerprogrammas
-  - hoorcollege
-  - scheme
-  - if-cond
-  - recursie
-  - lokale-definities
-  - debuggen
+ - structuur-van-computerprogrammas
+ - hoorcollege
+ - scheme
+ - if-cond
+ - recursie
+ - lokale-definities
+ - debuggen
 ---
 
 Een programma kan beslissingen nemen door middel van `if`- en `cond`-expressies.

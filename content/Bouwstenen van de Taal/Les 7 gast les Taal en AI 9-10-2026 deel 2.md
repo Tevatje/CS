@@ -1,23 +1,23 @@
 ---
 title: "Les 7 – Gastles Taal en AI (deel 2)"
 tags:
-  - unief
-  - bouwstenen-van-de-taal
-  - hoorcollege
-  - gastles
-  - ai
-  - nlp
-  - prompting
-  - taal-en-ai
-  - hallucinaties
-  - semiotiek
+ - unief
+ - bouwstenen-van-de-taal
+ - hoorcollege
+ - gastles
+ - ai
+ - nlp
+ - prompting
+ - taal-en-ai
+ - hallucinaties
+ - semiotiek
 datum: 2026-10-09
 vak: Bouwstenen van de taal
 les: 7
 ---
 
 > [!info] Overzicht
-> 📅 9-10-2026 · 🎓 Bouwstenen van de taal · 🎤 Gastles
+> 9-10-2026 · Bouwstenen van de taal · Gastles
 > **Thema's:** [[#Prompting]] · [[#Kritisch omgaan met AI]] · [[#Patronen in AI-tekst]] · [[#Risico's en nadelen]] · [[#Begrijpt AI taal?]] · [[#Mensen vs. AI: taal leren]]
 
 ---
@@ -60,12 +60,12 @@ les: 7
 
 ## Risico's en nadelen
 
-| Probleem | Uitleg |
+|Probleem |Uitleg |
 |---|---|
-| **Hallucinaties** | AI kan heel zeker dingen zeggen die fout zijn |
-| **Energieverbruik** | AI gebruikt veel energie → hoge kosten |
-| **Auteursrechten** | juridische en ethische problemen |
-| **Privacy** | privacyissues |
+| **Hallucinaties** |AI kan heel zeker dingen zeggen die fout zijn |
+| **Energieverbruik** |AI gebruikt veel energie → hoge kosten |
+| **Auteursrechten** |juridische en ethische problemen |
+| **Privacy** |privacyissues |
 
 ---
 
@@ -73,7 +73,7 @@ les: 7
 
 Is het mogelijk om taal te *begrijpen*? Twee gedachte-experimenten:
 
-- 🐙 **Octopustest**
+- **Octopustest**
 - 🀄 **Chinese room** (Searle)
 
 ### Gerelateerde begrippen
@@ -85,7 +85,7 @@ Is het mogelijk om taal te *begrijpen*? Twee gedachte-experimenten:
 ## Mensen vs. AI: taal leren
 
 - Mensen leren taal **anders** dan AI.
-- 📎 Zie de slides voor hoe mensen taal leren.
+- Zie de slides voor hoe mensen taal leren.
 
 ---
 

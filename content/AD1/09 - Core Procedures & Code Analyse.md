@@ -2,18 +2,18 @@
 title: "Core Procedures & Code Analyse (R7RS Scheme)"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 tags:
-  - AD1
-  - scheme
-  - R7RS
-  - core-procedures
-  - code-analyse
+ - AD1
+ - scheme
+ - R7RS
+ - core-procedures
+ - code-analyse
 aliases:
-  - Core Procedures
-  - Scheme Procedures
-  - Code Analyse
+ - Core Procedures
+ - Scheme Procedures
+ - Code Analyse
 ---
 
-[[00 - Voorblad & Studiestrategie|⬅️ Voorblad]] | [[08 - Woordenlijst (Glossary)|Woordenlijst]] | [[10 - Cheatsheet|Cheatsheet]]
+[[00 - Voorblad & Studiestrategie|← Voorblad]] | [[08 - Woordenlijst (Glossary)|Woordenlijst]] | [[10 - Cheatsheet|Cheatsheet]]
 
 ---
 
@@ -27,16 +27,16 @@ aliases:
 1. **R7RS Inkapseling (`define-library` + `define-record-type`)**: Verbergt interne getters/setters van de structuur door alleen de publieke ADT-operaties te `export`en.
 2. **Hogere-orde Constructoren & Genericiteit (`==?`, `<<?`, `h`)**: Elke generische datastructuur bewaart zijn vergelijkings- en hashfuncties in zijn eigen header-record.
 3. **De `lift`-truc (H4, H6)**: Als een ADT (`heap`, `sorted-list`, `bst`) op waarden `V` werkt, maar we willen `(val . priority)`- of `(key . val)`-paren opslaan, tilt `lift` de comparator op:
-   ```scheme
+ ```scheme
    (define (lift func)
      (lambda (item1 item2)
        (func (get-key item1) (get-key item2))))
-   ```
+ ```
 4. **Pointer Chasing (`iter-from-head-until`, H3)**: Houdt steeds een paar `(prev, next)` bij in enkelgelinkte structuren om vlak vóór een doelpositie te kunnen stoppen.
 5. **Hogere-orde Mutator-doorgave (`child!` / `next!`, H6 & H7)**: De krachtigste abstractie in het hele boek! In plaats van aparte `if`-code te schrijven voor "pas de `root` / `head` in de header aan" versus "pas `left`/`right`/`cdr` in een ouder-knoop aan", geef je de mutator mee als parameter:
-   - Bij de start: `(parent null-tree)` en `(child! (lambda (ignore child) (root! tree child)))`
-   - Bij afdalen links/rechts: `(insert-iter child tree:left! (tree:left child))`
-   - Aan de basis: `(child! parent new-node)` werkt *altijd* uniform, zowel voor de wortel als voor elk kind!
+ - Bij de start: `(parent null-tree)` en `(child! (lambda (ignore child) (root! tree child)))`
+ - Bij afdalen links/rechts: `(insert-iter child tree:left! (tree:left child))`
+ - Aan de basis: `(child! parent new-node)` werkt *altijd* uniform, zowel voor de wortel als voor elk kind!
 6. **Lokale Index-Shadowing (H4)**: Heaps gebruiken 1-gebaseerde formules ($2i$, $2i+1$, $\lfloor i/2 \rfloor$), terwijl Scheme-vectoren 0-gebaseerd zijn. In `sift-up` en `sift-down` herschrijft een `let` lokaal `vector-ref` en `vector-set!` zodat ze `(- i 1)` gebruiken.
 7. **Expliciete `stack` / `queue` voor Traversals (H6)**: Vervangt de impliciete call-stack van recursie door een echte `stack` (DFS) of `queue` (BFS) om boomtraversals iteratief te maken.
 
@@ -74,10 +74,10 @@ aliases:
           (+ n-p 1)))))
 ```
 - **Anatomie**:
-  - `(- max-ascii min-ascii -1)` is simpelweg $\text{max} - \text{min} + 1$ (de exacte spanwijdte $\delta_p$!).
-  - Alle vakjes krijgen standaard de maximale sprong `(+ n-p 1)`.
-  - `fill-table` loopt strikt **van `0` naar `n-p - 1`** zodat een rechts voorkomen van een letter zijn eerdere (linkse) waarde overschrijft $\implies$ garandeert de **meest rechtse** positie (kleinste shift, nooit overshooten!).
-  - In `match`: `(string-ref t (modulo (+ i-t n-p) n-t))` zorgt ervoor dat als `i-t + n-p == n-t` (laatst mogelijke alignment op het einde van `t`), de `string-ref` toch niet crasht op index-out-of-bounds.
+ - `(- max-ascii min-ascii -1)` is simpelweg $\text{max} - \text{min} + 1$ (de exacte spanwijdte $\delta_p$!).
+ - Alle vakjes krijgen standaard de maximale sprong `(+ n-p 1)`.
+ - `fill-table` loopt strikt **van `0` naar `n-p - 1`** zodat een rechts voorkomen van een letter zijn eerdere (linkse) waarde overschrijft $\implies$ garandeert de **meest rechtse** positie (kleinste shift, nooit overshooten!).
+ - In `match`: `(string-ref t (modulo (+ i-t n-p) n-t))` zorgt ervoor dat als `i-t + n-p == n-t` (laatst mogelijke alignment op het einde van `t`), de `string-ref` toch niet crasht op index-out-of-bounds.
 - **Complexiteit**: Preprocessing $O(\max(\delta_p, n_p))$; Matchen best-case $O(N + \frac{n_t}{n_p+1})$, worst-case $O(n_t \cdot n_p)$.
 
 ---
@@ -103,10 +103,10 @@ aliases:
   (lambda (q) (vector-ref sigma-table q)))
 ```
 - **Anatomie & Invariant**:
-  - Bij aanvang van elke iteratie geldt de **lus-invariant**: $k = \sigma(i_p - 1)$, dus $k$ is de lengte van het langste echte prefix van $p$ dat een suffix is van $p_{0 \to i_p - 2}$.
-  - Merk op dat het nieuw te checken karakter in de suffix op index **`(- i-p 1)`** zit, en het eerstvolgende karakter van de prefix op **`k`**.
-  - Bij mismatch en `k > 0`: `i-p` blijft gelijk, maar we vallen terug naar `k <- (vector-ref sigma-table k)` omdat we binnen het stuk van lengte `k` de op één na langste pre/suffix zoeken!
-  - Let op het einde: `(vector-set! sigma-table 0 -1)` gebeurt *buiten* de lus (zo verstoort `-1` de terugval naar `0` tijdens de lus niet!).
+ - Bij aanvang van elke iteratie geldt de **lus-invariant**: $k = \sigma(i_p - 1)$, dus $k$ is de lengte van het langste echte prefix van $p$ dat een suffix is van $p_{0 \to i_p - 2}$.
+ - Merk op dat het nieuw te checken karakter in de suffix op index **`(- i-p 1)`** zit, en het eerstvolgende karakter van de prefix op **`k`**.
+ - Bij mismatch en `k > 0`: `i-p` blijft gelijk, maar we vallen terug naar `k <- (vector-ref sigma-table k)` omdat we binnen het stuk van lengte `k` de op één na langste pre/suffix zoeken!
+ - Let op het einde: `(vector-set! sigma-table 0 -1)` gebeurt *buiten* de lus (zo verstoort `-1` de terugval naar `0` tijdens de lus niet!).
 - **Gebruik in `match`**: Bij mismatch schuift `i-t` op met `(- i-p (sigma i-p))` (voor `i-p = 0` wordt dit `(+ i-t 1)` dankzij $\sigma(0)=-1$!), en `i-p` wordt `(if (> i-p 0) (sigma i-p) 0)`.
 - **Complexiteit**: $O(n_p)$ preprocessing + $O(n_t)$ zoeken = **$O(n_t + n_p)$**.
 
@@ -138,13 +138,13 @@ aliases:
         (chasing-pointers next (list-node-next next)))))
 ```
 - **Briljante flexibiliteit via `stop?`**:
-  - Laatste node vinden (`last` / `attach-last!`): `(iter-from-head-until plst null?)` $\implies$ `prev` is de laatste node (of `'()` als lijst leeg is!).
-  - Voorganger van `pos` vinden (`previous` / `detach-middle!`): `(iter-from-head-until plst (lambda (node) (eq? pos node)))` $\implies$ `prev` is de node vlak vóór `pos`!
+ - Laatste node vinden (`last` / `attach-last!`): `(iter-from-head-until plst null?)` $\implies$ `prev` is de laatste node (of `'()` als lijst leeg is!).
+ - Voorganger van `pos` vinden (`previous` / `detach-middle!`): `(iter-from-head-until plst (lambda (node) (eq? pos node)))` $\implies$ `prev` is de node vlak vóór `pos`!
 
 #### 3. `sentinel search` vs. `binary search`
 - **Sentinel Search** in `positional-list`: `(attach-last! plst key)` $\implies$ zoeklus heeft enkel `(if (==? (peek plst curr) key) curr ...)` nodig $\implies$ test op einde met `(has-next? plst pos)` $\implies$ vergeet achteraf NOOIT `(detach-last! plst (last plst))`! **Eis**: `attach-last!` & `detach-last!` moeten $O(1)$ zijn.
 - **Binair Zoeken** in vectoriële `sorted-list`:
-  ```scheme
+ ```scheme
   (let binary-search ((left 0) (right (- free 1)))
     (if (<= left right)
         (let ((mid (quotient (+ left right 1) 2)))
@@ -152,8 +152,8 @@ aliases:
                 ((<<? (vector-ref vect mid) key) (binary-search (+ mid 1) right))
                 (else (binary-search left (- mid 1)))))
         (current! slst -1)))
-  ```
-  - **Invariant**: Als `key` bestaat, zit hij altijd in `[left, right]`. Stopvoorwaarde `left > right` zet `current` op `-1` (ongeldig). Halveert elke stap $\implies O(\log_2 n)$.
+ ```
+ - **Invariant**: Als `key` bestaat, zit hij altijd in `[left, right]`. Stopvoorwaarde `left > right` zet `current` op `-1` (ongeldig). Halveert elke stap $\implies O(\log_2 n)$.
 
 ---
 
@@ -184,9 +184,9 @@ aliases:
 ```
 - **Optimalisatie in zowel `sift-up` als `sift-down`**: In plaats van telkens 3 vector-schrijfoperaties te doen (een volledige `swap`), houdt `sift-iter` de op te schuiven waarde bij in `element`, schuift de verplaatste ouders/kinderen maar met **1 write** door naar de lege plek, en schrijft `element` pas helemaal op het einde één keer weg!
 - **3-weg vs 2-weg vergelijking in `sift-down`**:
-  - `(< childL size)`: zowel `childL` als `childR` ($= 2p+1 \le \text{size}$) bestaan! Kies de kleinste van `(element, childL, childR)`.
-  - `(= childL size)`: enkel het linkerkind bestaat (want de boom heeft $n$ knopen en $2p = n$). Vergelijk enkel `element` met `childL`.
-  - `(else parent)`: `childL > size`, dus `parent` is een **blad** $\implies$ klaar!
+ - `(< childL size)`: zowel `childL` als `childR` ($= 2p+1 \le \text{size}$) bestaan! Kies de kleinste van `(element, childL, childR)`.
+ - `(= childL size)`: enkel het linkerkind bestaat (want de boom heeft $n$ knopen en $2p = n$). Vergelijk enkel `element` met `childL`.
+ - `(else parent)`: `childL > size`, dus `parent` is een **blad** $\implies$ klaar!
 
 ---
 
@@ -269,10 +269,10 @@ aliases:
   (loop-down))
 ```
 - **Geheim van de 3 lussen**: Bij post-order kom je een knoop 3x tegen:
-  1. **1e keer (via ouder $\to$ `loop-down`)**: duik altijd zo ver mogelijk naar links zonder `proc` uit te voeren.
-  2. **2e keer (terug uit links $\to$ `loop-up-left`)**: heeft `node` nog een rechterdeelboom? Duw `node` terug op de stack, duw `(right node)` erbovenop en start `loop-down` voor die rechterdeelboom! Zoniet, pas `proc` nu al toe en klim verder (naar `loop-up-right` als `node` een rechterkind van `stack:top` is, anders blijf in `loop-up-left`).
-  3. **3e keer (terug uit rechts $\to$ `loop-up-right`)**: je hebt zowel links als rechts al gehad, dus pas `proc` toe en klim omhoog!
-  *(Nota over het einde van de boom bij de wortel: als `stack` leeg wordt, voldoen de tweede en derde `cond`-takken niet en stopt de recursie — let op: als de wortel geen rechterkind had, controleert `loop-up-left` in de laatste cond `((not (stack:empty? stack)) ...)` wat voor de wortel zelf `#f` is als de stack al leeg gepopt was; in het cursusboek wordt `loop-up-left` daarom gebruikt bij niet-triviale bomen met een rechterdeelboom bij de wortel of een aangepaste laatste tak die `proc` alsnog op de wortel uitvoert als `(stack:empty? stack)`!)*
+ 1. **1e keer (via ouder $\to$ `loop-down`)**: duik altijd zo ver mogelijk naar links zonder `proc` uit te voeren.
+ 2. **2e keer (terug uit links $\to$ `loop-up-left`)**: heeft `node` nog een rechterdeelboom? Duw `node` terug op de stack, duw `(right node)` erbovenop en start `loop-down` voor die rechterdeelboom! Zoniet, pas `proc` nu al toe en klim verder (naar `loop-up-right` als `node` een rechterkind van `stack:top` is, anders blijf in `loop-up-left`).
+ 3. **3e keer (terug uit rechts $\to$ `loop-up-right`)**: je hebt zowel links als rechts al gehad, dus pas `proc` toe en klim omhoog!
+ *(Nota over het einde van de boom bij de wortel: als `stack` leeg wordt, voldoen de tweede en derde `cond`-takken niet en stopt de recursie — let op: als de wortel geen rechterkind had, controleert `loop-up-left` in de laatste cond `((not (stack:empty? stack)) ...)` wat voor de wortel zelf `#f` is als de stack al leeg gepopt was; in het cursusboek wordt `loop-up-left` daarom gebruikt bij niet-triviale bomen met een rechterdeelboom bij de wortel of een aangepaste laatste tak die `proc` alsnog op de wortel uitvoert als `(stack:empty? stack)`!)*
 
 #### 2. BST `delete!` & `find-leftmost`
 ```scheme
@@ -297,7 +297,7 @@ aliases:
   (define tree (left white))
   (right! black tree)
   (left! white black)
-  white)
+ white)
 
 (define (double-rotate-right-then-left! black)
   (define white (right black))
@@ -305,8 +305,8 @@ aliases:
   (single-rotate-left! black))
 ```
 - **De cruciale return-booleans in AVL**:
-  - In **`insert!`**: `#t` betekent **"mijn deelboom is 1 hoger geworden"**. Zodra een knoop naar `'balanced` gaat óf een rotatie uitvoert (**I1** of **I2**), wordt de hoogte terug hersteld naar de oude hoogte $\implies$ retourneert **`#f`**, waardoor alle voorouders erboven *niets* meer hoeven te checken!
-  - In **`delete!`**: `#t` betekent **"mijn deelboom is 1 lager/gekrompen geworden"**.
+ - In **`insert!`**: `#t` betekent **"mijn deelboom is 1 hoger geworden"**. Zodra een knoop naar `'balanced` gaat óf een rotatie uitvoert (**I1** of **I2**), wordt de hoogte terug hersteld naar de oude hoogte $\implies$ retourneert **`#f`**, waardoor alle voorouders erboven *niets* meer hoeven te checken!
+ - In **`delete!`**: `#t` betekent **"mijn deelboom is 1 lager/gekrompen geworden"**.
     - Als `child` `'Lhigh` was en we verwijderden links: hij wordt `'balanced`, dus hij *is gekrompen* $\implies$ **`#t`**.
     - Als `child` `'balanced` was en we verwijderden links: hij wordt `'Rhigh`, dus de totale hoogte bleef gelijk $\implies$ **`#f`**.
     - Na rotatie in `check-after-delete-left`: bij **D1** (`right` was `'Rhigh`) en **D2** (`right` was `'Lhigh`) krimpt de boom $\implies$ **`#t`**; bij **D3** (`right` was `'balanced`) behoudt de nieuwe boom dezelfde hoogte $\implies$ **`#f`** (daarom `(not (eq? right-bal balanced))`!).
@@ -321,10 +321,10 @@ Net als in BST's gebruiken deze procedures een hogere-orde **`next!`** mutator o
 #### 2. Open Addressing `find`, `insert!`, `delete!` met Tombstones
 Let op het ene verschil tussen `find` en `insert!`:
 - In **`find`** en **`delete!`**:
-  - `'empty` $\implies$ stop en return `#f` (sleutel zit niet in tabel).
-  - `'deleted` $\implies$ **ga door!** `(rehash-iter ...)`.
+ - `'empty` $\implies$ stop en return `#f` (sleutel zit niet in tabel).
+ - `'deleted` $\implies$ **ga door!** `(rehash-iter ...)`.
 - In **`insert!`**:
-  - `(or (eq? assoc 'empty) (eq? assoc 'deleted))` $\implies$ schrijf meteen `new-assoc` op deze plek!
+ - `(or (eq? assoc 'empty) (eq? assoc 'deleted))` $\implies$ schrijf meteen `new-assoc` op deze plek!
 
 #### 3. Quadratic Probing zonder vermenigvuldigen
 De cursus gebruikt het wiskundige feit dat $i^2 - (i-1)^2 = 2i - 1$:
@@ -342,9 +342,9 @@ De cursus gebruikt het wiskundige feit dat $i^2 - (i-1)^2 = 2i - 1$:
            (storage-move next (rehash next M))))
 ```
 - Waarom 3 `between`-gevallen? Door het `modulo M` rondlopen kan het interval van `prev` naar `next` door index `0` heen wikkelen (*wrap-around*). Deze 3 condities testen circulair of `home` zich tussen `(prev, next]` bevindt:
-  - *Als dat zo is*: het element op `next` is een begin van een *andere* probe sequence dat nooit over `prev` heeft gesprongen $\implies$ **laat staan**, schuif alleen `next` op!
-  - *Anders*: het element op `next` was ooit langs `prev` gerehasht $\implies$ verplaats het naar het vrijgekomen gat `prev` en schuif het gat op naar `next`!
+ - *Als dat zo is*: het element op `next` is een begin van een *andere* probe sequence dat nooit over `prev` heeft gesprongen $\implies$ **laat staan**, schuif alleen `next` op!
+ - *Anders*: het element op `next` was ooit langs `prev` gerehasht $\implies$ verplaats het naar het vrijgekomen gat `prev` en schuif het gat op naar `next`!
 
 ---
 
-[[08 - Woordenlijst (Glossary)|⬅️ Woordenlijst]] | [[10 - Cheatsheet|Cheatsheet ➡️]]
+[[08 - Woordenlijst (Glossary)|← Woordenlijst]] | [[10 - Cheatsheet|Cheatsheet →]]

@@ -7,15 +7,15 @@ hoofdstuk: 6
 datum: 2026-10-15
 sicp: "1.3.1 – 1.3.4, 2.2.1"
 tags:
-  - structuur-van-computerprogrammas
-  - unief
-  - samenvatting
-  - scheme
-  - hogere-orde-procedures
-  - lambda
-  - let
-  - map-filter-accumulate
-  - sicp
+ - structuur-van-computerprogrammas
+ - unief
+ - samenvatting
+ - scheme
+ - hogere-orde-procedures
+ - lambda
+ - let
+ - map-filter-accumulate
+ - sicp
 ---
 
 > [!abstract] H6 in één oogopslag
@@ -53,10 +53,10 @@ flowchart LR
 (kwadraat 10)                   ; → 100
 ```
 
-| Taal | Procedures zijn… | Wat kan je ermee? |
+|Taal |Procedures zijn… |Wat kan je ermee? |
 | --- | --- | --- |
-| **C** | tweederangsburgers | opschrijven en oproepen, maar **niet doorgeven** |
-| **Scheme** | **eersterangsburgers** | doorgeven als argument én teruggeven als resultaat (net als getallen, booleans, strings…) |
+| **C** |tweederangsburgers |opschrijven en oproepen, maar **niet doorgeven** |
+| **Scheme** | **eersterangsburgers** |doorgeven als argument én teruggeven als resultaat (net als getallen, booleans, strings…) |
 
 ### De orde van een procedure
 
@@ -66,7 +66,7 @@ flowchart LR
 
 ### Motivatie: vier keer bijna dezelfde code
 
-| Oproep | Berekening |
+|Oproep |Berekening |
 | --- | --- |
 | `(sum-integers 5 9)` | $5 + 6 + 7 + 8 + 9 = 35$ |
 | `(sum-squares 5 9)` | $5^2 + 6^2 + 7^2 + 8^2 + 9^2 = 255$ |
@@ -89,7 +89,7 @@ flowchart LR
 
 De vier oplossingen verschillen maar op twee plaatsen:
 
-| Procedure | **term**: wat tel je op? | **next**: hoe ga je verder? |
+|Procedure | **term**: wat tel je op? | **next**: hoe ga je verder? |
 | --- | --- | --- |
 | `sum-ints` | `a` | `(+ a 1)` |
 | `sum-sqrs` | `(square a)` | `(+ a 1)` |
@@ -156,11 +156,11 @@ Met kleine **miniprocedures** om in de hogere orde procedure te pluggen:
 ### `lambda` in de praktijk
 
 ```scheme
-> (lambda (x) (* 2 x))                  ; procedure maken (meteen opgeruimd na het printen)
+> (lambda (x) (* 2 x)) ; procedure maken (meteen opgeruimd na het printen)
 #<procedure>
-> ((lambda (x) (* 2 x)) 5)              ; procedure maken én meteen oproepen
+> ((lambda (x) (* 2 x)) 5) ; procedure maken én meteen oproepen
 10
-> (define double (lambda (x) (* 2 x)))  ; variabele double binden aan een procedure
+> (define double (lambda (x) (* 2 x))) ; variabele double binden aan een procedure
 > (double 5)
 10
 ```
@@ -180,9 +180,9 @@ Typisch gebruik: naamloze procedures **direct als argument doorgeven**.
 
 ```scheme
 (lambda (<naam1> <naam2> ... <naamn>)
-  <uitdrukking1>
-  ...
-  <uitdrukkingm>)
+ <uitdrukking1>
+ ...
+ <uitdrukkingm>)
 ```
 
 - Neemt een **lijst van parameters** en een **reeks body-expressies**.
@@ -328,15 +328,15 @@ Naast `f1` en `f2` zijn er nog drie versies, allemaal met **dezelfde uitkomst**:
 > [!important] `let` is syntactische suiker: een `let` is een lambda die meteen wordt opgeroepen
 > ```scheme
 > (let ((<naam1> <uitdr1>)
->       ...
->       (<naamn> <uitdrn>))
->   <body>)
+> ...
+> (<naamn> <uitdrn>))
+> <body>)
 >
 > ;; =
 >
 > ((lambda (<naam1> ... <naamn>)
->    <body>)
->  <uitdr1> ... <uitdrn>)
+> <body>)
+> <uitdr1> ... <uitdrn>)
 > ```
 
 ### Valkuil: `let`-bindingen gebeuren "allemaal tegelijk"
@@ -398,22 +398,22 @@ flowchart BT
 > [!important] `let*` is ook syntactische suiker: geneste lambda's
 > ```scheme
 > (let* ((<naam1> <uitdr1>)
->        (<naam2> <uitdr2>)
->        ...
->        (<naamn> <uitdrn>))
->   <body>)
+> (<naam2> <uitdr2>)
+> ...
+> (<naamn> <uitdrn>))
+> <body>)
 >
 > ;; =
 >
 > ((lambda (<naam1>)
->    ((lambda (<naam2>)
->       ...
->         ((lambda (<naamn>)
->            <body>)
->          <uitdrn>)
->       ...)
->     <uitdr2>))
->  <uitdr1>)
+> ((lambda (<naam2>)
+> ...
+> ((lambda (<naamn>)
+> <body>)
+> <uitdrn>)
+> ...)
+> <uitdr2>))
+> <uitdr1>)
 > ```
 > Het argument van de $i$-de applicatie staat genest in de $j$-de lambda ($i > j$). Door **lexicale scoping** ziet de body alle variabelen.
 
@@ -444,7 +444,7 @@ Met `letrec` zijn **mutuele (recursieve) afhankelijkheden toegestaan**:
                     (* n (fac (- n 1)))))))
   (fac 5))      ; → 120
 
-fac             ; ✖✖ fac: undefined → fac bestaat alleen binnen de letrec
+fac ; ✖✖ fac: undefined → fac bestaat alleen binnen de letrec
 ```
 
 > [!note]- Evaluator 4.3 (= 4.2 + `letrec`)
@@ -457,11 +457,11 @@ fac             ; ✖✖ fac: undefined → fac bestaat alleen binnen de letrec
 
 ### Overzicht: `let` vs `let*` vs `letrec`
 
-| | Waar worden de uitdrukkingen geëvalueerd? | Mag een binding een andere gebruiken? | Syntactische suiker voor |
+| |Waar worden de uitdrukkingen geëvalueerd? |Mag een binding een andere gebruiken? |Syntactische suiker voor |
 | --- | --- | --- | --- |
-| `let` | in de **originele** omgeving | ✖ nee, alles "tegelijk" | een lambda die meteen opgeroepen wordt |
-| `let*` | telkens in de **vorige uitbreiding** | ✔ alleen eerdere bindingen (boven → onder) | geneste lambda's |
-| `letrec` | in de **nieuwe uitbreiding zelf** | ✔ alle bindingen, ook (wederzijds) recursief | (wordt later uitgelegd) |
+| `let` |in de **originele** omgeving | ✖ nee, alles "tegelijk" |een lambda die meteen opgeroepen wordt |
+| `let*` |telkens in de **vorige uitbreiding** | ✔ alleen eerdere bindingen (boven → onder) |geneste lambda's |
+| `letrec` |in de **nieuwe uitbreiding zelf** | ✔ alle bindingen, ook (wederzijds) recursief | (wordt later uitgelegd) |
 
 > [!tip] Uit de les: "lambda is sterker dan let"
 > Elke `let` en `let*` kan je herschrijven met `lambda` (ze zijn maar suiker). Omgekeerd lukt niet: een lambda die je doorgeeft of teruggeeft is geen `let`.
@@ -556,7 +556,7 @@ $$y_1^{\text{gedempt}} = \frac{y_0 + y_1}{2} = \frac{y_0 + \frac{x}{y_0}}{2} \qu
 ```
 
 > [!tip] Herkenning
-> Dit is precies de `improve`-stap van Newton uit H3 (zie [[Les 4 deel 2 H3  29-09-2026 Complexe procedures|Les 4, deel 2]]). De slide zegt dat dit nog weinig bijbrengt over programmeren; het nut voor de structuur van je code zie je in 6.5.
+> Dit is precies de `improve`-stap van Newton uit H3 (zie [[Les 4 deel 2 H3 29-09-2026 Complexe procedures|Les 4, deel 2]]). De slide zegt dat dit nog weinig bijbrengt over programmeren; het nut voor de structuur van je code zie je in 6.5.
 
 ---
 
@@ -694,14 +694,14 @@ Abstraheren geeft **`map`** (zit ingebouwd in R5RS):
 > ```scheme
 > ;; ✖ nodeloze herhaling van wat je al weet: meer code, meer onderhoud, meer leeswerk
 > (define (scale-list1 lst factor)
->   (if (null? lst)
->       '()
->       (cons (* (car lst) factor)
->             (scale-list1 (cdr lst) factor))))
+> (if (null? lst)
+> '()
+> (cons (* (car lst) factor)
+> (scale-list1 (cdr lst) factor))))
 >
 > ;; ✔ zegt eenvoudig en declaratief wat herschalen inhoudt
 > (define (scale-list2 lst factor)
->   (map (lambda (x) (* factor x)) lst))
+> (map (lambda (x) (* factor x)) lst))
 > ```
 > Zelfde functionaliteit: allebei geven ze `(10 -20 30 -40)` voor `(list 1 -2 3 -4)` en factor `10`.
 
@@ -768,7 +768,7 @@ Je kan bewijzen dat **bijna alle functies op lijsten** met `accumulate` te schri
   (accumulate lst (lambda (x old) (if (> x old) x old)) -inf.0))
 ```
 
-| Oproep | Resultaat |
+|Oproep |Resultaat |
 | --- | --- |
 | `(length-1 (list 1 2 3 4))` | `4` |
 | `(length-1 '())` | `0` |
@@ -826,11 +826,11 @@ Je kan bewijzen dat **bijna alle functies op lijsten** met `accumulate` te schri
 
 ### Overzicht: de drie bekende hogere orde procedures op lijsten
 
-| Procedure | Wat doet het? | Neemt | Geeft | Schema |
+|Procedure |Wat doet het? |Neemt |Geeft |Schema |
 | --- | --- | --- | --- | --- |
-| **`map`** | elk element **transformeren** | procedure + lijst | lijst van **dezelfde lengte** | `(e1 … en)` → `((f e1) … (f en))` |
-| **`filter`** | elementen **selecteren** | predicaat + lijst | lijst die **even lang of korter** is | hou `ei` als `(pred ei)` waar is |
-| **`accumulate`** | alle elementen **combineren** | lijst + procedure + startwaarde | **één waarde** | `(op e1 (op e2 … (op en zero)))` |
+| **`map`** |elk element **transformeren** |procedure + lijst |lijst van **dezelfde lengte** | `(e1 … en)` → `((f e1) … (f en))` |
+| **`filter`** |elementen **selecteren** |predicaat + lijst |lijst die **even lang of korter** is |hou `ei` als `(pred ei)` waar is |
+| **`accumulate`** |alle elementen **combineren** |lijst + procedure + startwaarde | **één waarde** | `(op e1 (op e2 … (op en zero)))` |
 
 ---
 
@@ -914,11 +914,11 @@ Er zijn uiteindelijk 2 procedures, omdat de regels voor bachelors en schakelprog
            "gebuisd"))))
 ```
 
-| Regel | Voorwaarden |
+|Regel |Voorwaarden |
 | --- | --- |
-| 1 | gemiddelde ≥ 10 (50%) en **geen** buizen |
-| 2 | gemiddelde ≥ 11 (55%), maximaal 2 buizen, maximaal één 8, laagste punt ≥ 8, gpt ≤ 18 |
-| anders | gebuisd |
+|1 |gemiddelde ≥ 10 (50%) en **geen** buizen |
+|2 |gemiddelde ≥ 11 (55%), maximaal 2 buizen, maximaal één 8, laagste punt ≥ 8, gpt ≤ 18 |
+|anders |gebuisd |
 
 **Schakelprogramma (`sch-proclamatie-proc`):** dezelfde structuur, maar de gpt-grens hangt af van de **omvang van het programma**: `(<= (gpt punten) (* programma (/ 18 90)))` met `(define programma (accumulate gewichten + 0))`.
 
@@ -986,16 +986,16 @@ flowchart LR
 
 ### Wat neemt en geeft elke procedure?
 
-| Procedure | Neemt | Geeft |
+|Procedure |Neemt |Geeft |
 | --- | --- | --- |
-| `sum` | 2 getallen + 2 procedures (`term`, `next`) | getal |
-| `zero` | procedure + 2 getallen | getal |
-| `fixpoint` | procedure | getal |
-| `maak-schaler`, `maak-machtsverheffer`, `make-sqrt` | getal | **procedure** |
-| `average-damp` | procedure | **procedure** |
-| `map`, `filter` | procedure + lijst | lijst |
-| `accumulate` | lijst + procedure + startwaarde | waarde |
-| `ba-proclamatie-proc` | lijst (gewichten) | **procedure** |
+| `sum` |2 getallen + 2 procedures (`term`, `next`) |getal |
+| `zero` |procedure + 2 getallen |getal |
+| `fixpoint` |procedure |getal |
+| `maak-schaler`, `maak-machtsverheffer`, `make-sqrt` |getal | **procedure** |
+| `average-damp` |procedure | **procedure** |
+| `map`, `filter` |procedure + lijst |lijst |
+| `accumulate` |lijst + procedure + startwaarde |waarde |
+| `ba-proclamatie-proc` |lijst (gewichten) | **procedure** |
 
 ### Zelftest
 

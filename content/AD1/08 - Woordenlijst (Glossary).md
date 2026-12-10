@@ -2,16 +2,16 @@
 title: "Woordenlijst (Glossary) — Hoofdstuk 1 t/m 7"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 tags:
-  - AD1
-  - woordenlijst
-  - glossary
-  - definities
+ - AD1
+ - woordenlijst
+ - glossary
+ - definities
 aliases:
-  - Woordenlijst
-  - Glossary
+ - Woordenlijst
+ - Glossary
 ---
 
-[[00 - Voorblad & Studiestrategie|⬅️ Voorblad]] | [[09 - Core Procedures & Code Analyse|Core Procedures]] | [[10 - Cheatsheet|Cheatsheet]]
+[[00 - Voorblad & Studiestrategie|← Voorblad]] | [[09 - Core Procedures & Code Analyse|Core Procedures]] | [[10 - Cheatsheet|Cheatsheet]]
 
 ---
 
@@ -20,40 +20,40 @@ aliases:
 
 ---
 
-## 🔍 Alfabetische Snelindex
+## Alfabetische Snelindex
 
-| A–C | D–G | H–M | N–R | S–Z |
+|A–C |D–G |H–M |N–R |S–Z |
 | :--- | :--- | :--- | :--- | :--- |
-| Abstract Datatype (ADT) | Data-abstractie | Hashfunctie | Naakte vector/lijst | Satellietveld |
-| Abstractiebarrière | Dataconstructor | Hashtabel | Named let | Schildwacht (Sentinel) |
-| Accessor (Getter) | Datastructuur | Headed list/vector | Niet-comparatief sorteren | Secondary clustering |
-| Algemeenheid | Datatype | Heap | O-notatie (Grote O) | Selection Sort |
-| Algoritme | Degeneratie | Heapify | Omega-notatie (Grote $\Omega$) | Separation of Concerns |
-| Algoritmische constructor | Depth-First Traversal | HeapSort | Open Addressing | Shift / Offset |
-| Alignment | Dictionary | Heapvoorwaarde | Operatie | Shift-tabel |
-| Amortised analyse | Digit Selection | Home address | Opslagdatastructuur | Sift-down / Sift-up |
-| Ariteit | Dispatcher-functie | Hoogte (boom/heap) | Order (Totale orde) | Sigma-functie ($\sigma$) |
-| Associatie | Divide & Conquer | HPFO | Overshooten | Sleutelveld |
-| Augmented list | Division method | Immutabel | Patroonherkenning | Sorted List |
-| Avalanche | Double Rehashing | Index-vector | Perfecte hashfunctie | Stabiliteit |
-| Average-case analyse | Dubbel roteren | Infix / Prefix / Postfix | Performantiekarakteristiek | Stack |
-| AVL-boom | Dubbelgelinkte lijst | In-order traversal | Positionele lijst | String |
-| Balansfactor | Echte prefix/suffix | In-place | Post-order traversal | Sublineair |
-| Berekenbaarheid | Enkel roteren | Insertion Sort | Prefix / Suffix | Suffix |
-| Beslissingsboom | Enkelgelinkte lijst | Interne knoop | Pre-order traversal | Theta-notatie (Grote $\Theta$) |
-| Best-case analyse | Enforced encapsulation | Iteratief proces | Preprocessing | Threaded tree |
-| Binair zoeken | Expressieboom | $k$-aire boom | Primary clustering | Tombstone |
-| Binaire boom | External Chaining | KMP-algoritme | Primitief algoritme | Verjaardagsparadox |
-| Binaire zoekboom (BST) | Extern sorteren | Kwadratisch prober | Primitieve datawaarde | Volledige boom |
-| Blad (Leaf) | Failure function ($\sigma$) | LIFO / FIFO | Priority Queue | Vooruitgangsmaat |
-| Breadth-First Traversal | Folding method | Linear Probing | Probe / Probe sequence | Worst-case analyse |
-| Brutekracht algoritme | Funneling | Lineaire datastructuur | Procedurele abstractie | Wortel (Root) |
-| Bubble Sort | Genericiteit | Load factor ($\alpha$) | Proceduretype | |
-| Bucket / Bucket Sort | Geordende dictionary | MergeSort | QuickSearch | |
-| Chasing pointers | Grote $O$ / $\Omega$ / $\Theta$ | Mismatch | QuickSort | |
-| Circulaire vector | | Multiplication method | Radix / Radix Sort | |
-| Clustering | | Mutator (Setter) | Ranked list | |
-| Collision / Resolution | | | Recursief proces | |
+|Abstract Datatype (ADT) |Data-abstractie |Hashfunctie |Naakte vector/lijst |Satellietveld |
+|Abstractiebarrière |Dataconstructor |Hashtabel |Named let |Schildwacht (Sentinel) |
+|Accessor (Getter) |Datastructuur |Headed list/vector |Niet-comparatief sorteren |Secondary clustering |
+|Algemeenheid |Datatype |Heap |O-notatie (Grote O) |Selection Sort |
+|Algoritme |Degeneratie |Heapify |Omega-notatie (Grote $\Omega$) |Separation of Concerns |
+|Algoritmische constructor |Depth-First Traversal |HeapSort |Open Addressing |Shift / Offset |
+|Alignment |Dictionary |Heapvoorwaarde |Operatie |Shift-tabel |
+|Amortised analyse |Digit Selection |Home address |Opslagdatastructuur |Sift-down / Sift-up |
+|Ariteit |Dispatcher-functie |Hoogte (boom/heap) |Order (Totale orde) |Sigma-functie ($\sigma$) |
+|Associatie |Divide & Conquer |HPFO |Overshooten |Sleutelveld |
+|Augmented list |Division method |Immutabel |Patroonherkenning |Sorted List |
+|Avalanche |Double Rehashing |Index-vector |Perfecte hashfunctie |Stabiliteit |
+|Average-case analyse |Dubbel roteren |Infix / Prefix / Postfix |Performantiekarakteristiek |Stack |
+|AVL-boom |Dubbelgelinkte lijst |In-order traversal |Positionele lijst |String |
+|Balansfactor |Echte prefix/suffix |In-place |Post-order traversal |Sublineair |
+|Berekenbaarheid |Enkel roteren |Insertion Sort |Prefix / Suffix |Suffix |
+|Beslissingsboom |Enkelgelinkte lijst |Interne knoop |Pre-order traversal |Theta-notatie (Grote $\Theta$) |
+|Best-case analyse |Enforced encapsulation |Iteratief proces |Preprocessing |Threaded tree |
+|Binair zoeken |Expressieboom | $k$-aire boom |Primary clustering |Tombstone |
+|Binaire boom |External Chaining |KMP-algoritme |Primitief algoritme |Verjaardagsparadox |
+|Binaire zoekboom (BST) |Extern sorteren |Kwadratisch prober |Primitieve datawaarde |Volledige boom |
+|Blad (Leaf) |Failure function ($\sigma$) |LIFO / FIFO |Priority Queue |Vooruitgangsmaat |
+|Breadth-First Traversal |Folding method |Linear Probing |Probe / Probe sequence |Worst-case analyse |
+|Brutekracht algoritme |Funneling |Lineaire datastructuur |Procedurele abstractie |Wortel (Root) |
+|Bubble Sort |Genericiteit |Load factor ($\alpha$) |Proceduretype | |
+|Bucket / Bucket Sort |Geordende dictionary |MergeSort |QuickSearch | |
+|Chasing pointers |Grote $O$ / $\Omega$ / $\Theta$ |Mismatch |QuickSort | |
+|Circulaire vector | |Multiplication method |Radix / Radix Sort | |
+|Clustering | |Mutator (Setter) |Ranked list | |
+|Collision / Resolution | | |Recursief proces | |
 
 ---
 
@@ -253,4 +253,4 @@ aliases:
 
 ---
 
-[[00 - Voorblad & Studiestrategie|⬅️ Voorblad]] | [[09 - Core Procedures & Code Analyse|Core Procedures ➡️]]
+[[00 - Voorblad & Studiestrategie|← Voorblad]] | [[09 - Core Procedures & Code Analyse|Core Procedures →]]

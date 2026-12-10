@@ -1,19 +1,19 @@
 ---
-title: "🗣️ Bouwstenen van de taal: Les 4 (Deel 2)"
+title: "Bouwstenen van de taal: Les 4 (Deel 2)"
 vak: Bouwstenen van de taal
 datum: 2026-10-02
 hoofdstuk: Les 4 (Deel 2)
 tags:
-  - unief
-  - bouwstenen-van-de-taal
-  - hoorcollege
-  - taalkunde
-  - fonetiek
-  - fonologie
-  - ipa
-  - coarticulatie
-  - prosodie
-  - logopedie
+ - unief
+ - bouwstenen-van-de-taal
+ - hoorcollege
+ - taalkunde
+ - fonetiek
+ - fonologie
+ - ipa
+ - coarticulatie
+ - prosodie
+ - logopedie
 ---
 
 > [!todo] Actiepunten & Vragen aan de docent
@@ -61,8 +61,8 @@ Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te
 ## 3. Coarticulatie
 **Coarticulatie** verwijst naar de manier waarop de realisatie van een spraakklank wordt beïnvloed door de naburige klanken in een gesproken boodschap.
 
-- ➡️ **Anticiperende (voorwaartse) coarticulatie:** De articulatie van een spraakklank wordt beïnvloed door de klanken die *volgen*.
-- ⬅️ **Overdragende / behoudende (achterwaartse) coarticulatie:** De articulatie van een spraakklank wordt beïnvloed door de spraakklanken die *eerder gearticuleerd* zijn.
+- → **Anticiperende (voorwaartse) coarticulatie:** De articulatie van een spraakklank wordt beïnvloed door de klanken die *volgen*.
+- ← **Overdragende / behoudende (achterwaartse) coarticulatie:** De articulatie van een spraakklank wordt beïnvloed door de spraakklanken die *eerder gearticuleerd* zijn.
 
 *(Extra: VUB heeft/had een "Emma machine" die gebruikt wordt/werd voor onderzoek naar articulatie).*
 
@@ -72,14 +72,14 @@ Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te
 **Isochronie** is de aanname dat uitspraken van elke gesproken taal kunnen worden onderverdeeld in gelijke ritmische delen. Traditioneel wordt er onderscheid gemaakt tussen talen met een klemtoonritme en talen met een lettergreepritme:
 
 1. **Klemtoonritme (Stress-timed)**
-   - Beklemtoonde lettergrepen komen met ongeveer regelmatige tussenpozen voor.
-   - *Voorbeelden:* Nederlands, Engels, Duits, Thais.
+ - Beklemtoonde lettergrepen komen met ongeveer regelmatige tussenpozen voor.
+ - *Voorbeelden:* Nederlands, Engels, Duits, Thais.
 2. **Lettergreepritme (Syllable-timed)**
-   - Elke lettergreep neemt ongeveer evenveel tijd in beslag.
-   - *Voorbeelden:* Frans, Italiaans, Spaans, Mandarijn-Chinees.
+ - Elke lettergreep neemt ongeveer evenveel tijd in beslag.
+ - *Voorbeelden:* Frans, Italiaans, Spaans, Mandarijn-Chinees.
 3. **Op mora's gebaseerd (Mora-timed)**
-   - Elke mora (een eenheid die kleiner is dan een lettergreep) neemt ongeveer evenveel tijd in beslag.
-   - *Voorbeelden:* Japans, Slowaaks.
+ - Elke mora (een eenheid die kleiner is dan een lettergreep) neemt ongeveer evenveel tijd in beslag.
+ - *Voorbeelden:* Japans, Slowaaks.
 
 ### Nuance op isochronie
 > [!warning] Niet zwart-wit

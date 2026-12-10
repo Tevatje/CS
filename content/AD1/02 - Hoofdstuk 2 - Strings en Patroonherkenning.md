@@ -3,18 +3,18 @@ title: "Hoofdstuk 2: Strings en Patroonherkenning"
 vak: "Algoritmen en Datastructuren 1 (AD1)"
 hoofdstuk: 2
 tags:
-  - AD1
-  - H2
-  - strings
-  - QuickSearch
-  - KMP
-  - pattern-matching
+ - AD1
+ - H2
+ - strings
+ - QuickSearch
+ - KMP
+ - pattern-matching
 aliases:
-  - Hoofdstuk 2
-  - Strings en Patroonherkenning
+ - Hoofdstuk 2
+ - Strings en Patroonherkenning
 ---
 
-Vorige: [[01 - Hoofdstuk 1 - Inleiding]] | [[00 - Voorblad & Studiestrategie|Voorblad]] | Volgende: [[03 - Hoofdstuk 3 - Lineaire Datastructuren]]
+Vorige: [[01 - Hoofdstuk 1 - Inleiding]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[03 - Hoofdstuk 3 - Lineaire Datastructuren]]
 
 ---
 
@@ -35,9 +35,9 @@ Een **string** is een eindige sequentie van karakters.
 - **Constructoren**: letterlijk `"..."`, `(make-string n c)`, `(string c1 c2 ...)`.
 - **Immutabel**: letterlijke strings zijn in R7RS/DrRacket onveranderlijk (`string-set!` geeft op letterlijke strings een contract violation).
 - **Complexiteit van Scheme string-operaties**:
-  - `string-length`, `string-ref`: **$O(1)$**
-  - `string-append`, `substring`, `string->list`, `list->string`: **$O(n)$**
-  - `string=?`, `string<?`, `string-ci=?`, ... (lexicografische orde): **$O(\min(n, m))$**
+ - `string-length`, `string-ref`: **$O(1)$**
+ - `string-append`, `substring`, `string->list`, `list->string`: **$O(n)$**
+ - `string=?`, `string<?`, `string-ci=?`, ... (lexicografische orde): **$O(\min(n, m))$**
 
 ---
 
@@ -47,10 +47,10 @@ Gegeven een tekst $t$ ("hooiberg") met lengte $n_t = |t|$ en een patroon $p$ ("n
 
 - **Proceduretype**: `match`: `(string string -> number ∪ {#f})`
 - **Notaties**:
-  - $s_k$: het $k$-de karakter van string $s$ (0-gebaseerd).
-  - $s_{i \to j}$: deelstring van index $i$ tot en met $j$.
-  - $s = u \cdot v$: $u$ is een **prefix** van $s$, $v$ is een **suffix** van $s$.
-  - Een **echte prefix/suffix** (*proper prefix/suffix*) is ongelijk aan `""` en ongelijk aan de volledige string $s$.
+ - $s_k$: het $k$-de karakter van string $s$ (0-gebaseerd).
+ - $s_{i \to j}$: deelstring van index $i$ tot en met $j$.
+ - $s = u \cdot v$: $u$ is een **prefix** van $s$, $v$ is een **suffix** van $s$.
+ - Een **echte prefix/suffix** (*proper prefix/suffix*) is ongelijk aan `""` en ongelijk aan de volledige string $s$.
 
 ---
 
@@ -73,7 +73,7 @@ Probeert elke mogelijke startpositie $i_t$ van links naar rechts ($0 \dots n_t -
 ```
 
 - **Performantie**: De body is $b(n_t, n_p) \in O(1)$. De lus doet in het ergste geval $n_t - n_p + 1$ alignments $\times$ $n_p$ karaktervergelijkingen $\implies r(n_t, n_p) \in O(n_t \cdot n_p)$.
-  - **Worst-case**: **$O(n_t \cdot n_p)$** (bv. $t = \text{"aaaaa...aab"}$, $p = \text{"aab"}$).
+ - **Worst-case**: **$O(n_t \cdot n_p)$** (bv. $t = \text{"aaaaa...aab"}$, $p = \text{"aab"}$).
 
 ---
 
@@ -98,8 +98,8 @@ Probeert elke mogelijke startpositie $i_t$ van links naar rechts ($0 \dots n_t -
 ### Performantie van QuickSearch
 - **Preprocessing (`compute-shift-function`)**: $O(\max(\delta_p, n_p)) = O(N)$, waarbij $\delta_p$ de alfabet-spanwijdte van $p$ is.
 - **Best-case / Praktijk**: **Sublineair**! Als $c_t$ telkens niet in $p$ zit en mismatch direct optreedt, bekijkt het maar 1 op de $n_p + 1$ karakters:
-  $$O\left(N + \frac{n_t}{n_p + 1}\right) \quad \text{met } N = \max(\delta_p, n_p)$$
-  *In de praktijk het snelste gekende algoritme op gewone tekst (zoals Engels).*
+ $$O\left(N + \frac{n_t}{n_p + 1}\right) \quad \text{met } N = \max(\delta_p, n_p)$$
+ *In de praktijk het snelste gekende algoritme op gewone tekst (zoals Engels).*
 - **Worst-case**: **$O(n_t \cdot n_p)$** (bv. als bijna alle karakters gelijk zijn: $t = \text{"aaaaa...ab"}$, $p = \text{"baaa"}$).
 - **Nadeel**: Doordat QuickSearch tekens overslaat, is het **niet bruikbaar** als je elk karakter van de tekst toch moet inspecteren (bv. om ook woorden/spaties te tellen).
 
@@ -111,11 +111,11 @@ Probeert elke mogelijke startpositie $i_t$ van links naar rechts ($0 \dots n_t -
 Bij een mismatch op positie $i_p$ in het patroon weten we dat de vorige $i_p$ karakters $p_{0 \to i_p - 1}$ overeenkwamen met $t_{i_t \to i_t + i_p - 1}$.
 - **Kinderversie (naïef)**: schuif $p$ meteen zover door dat $p_0$ op de mismatch-positie $i_t + i_p$ komt. *Probleem*: als het patroon herhalingen bevat, overshoot je oplossingen!
 - **KMP-oplossing**: keer vanuit die naïeve positie zoveel karakters naar links terug als nodig is: $k = \sigma(i_p)$.
-  - Nieuwe startpositie in tekst: $i_t' = i_t + i_p - \sigma(i_p)$
-  - Nieuwe index in patroon: $i_p' = \sigma(i_p)$ (of $0$ als $i_p = 0$), want de eerste $\sigma(i_p)$ karakters zijn al gegarandeerd gematcht!
+ - Nieuwe startpositie in tekst: $i_t' = i_t + i_p - \sigma(i_p)$
+ - Nieuwe index in patroon: $i_p' = \sigma(i_p)$ (of $0$ als $i_p = 0$), want de eerste $\sigma(i_p)$ karakters zijn al gegarandeerd gematcht!
 
 ### De Failure Function $\sigma$
-> **Definitie:** Voor $i_p \ge 1$ is $\sigma(i_p)$ de **lengte $k$ van het langste echte prefix van $p$ dat ook een suffix is van $p_{0 \to i_p - 1}$**.  
+> **Definitie:** Voor $i_p \ge 1$ is $\sigma(i_p)$ de **lengte $k$ van het langste echte prefix van $p$ dat ook een suffix is van $p_{0 \to i_p - 1}$**. 
 > Per conventie geldt altijd: **$\sigma(0) = -1$** en **$\sigma(1) = 0$**.
 
 Waarom $\sigma(0) = -1$? Omdat bij een mismatch op $i_p = 0$ de verschuiving gelijk moet zijn aan $1$: $0 - \sigma(0) = 0 - (-1) = 1$.
@@ -124,7 +124,7 @@ Waarom $\sigma(0) = -1$? Omdat bij een mismatch op $i_p = 0$ de verschuiving gel
 | $i_p$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | $p[i_p]$ | `l` | `a` | `l` | `a` | `l` | `a` | `n` | `d` |
-| Gematcht stuk $p_{0 \to i_p-1}$ | `""` | `"l"` | `"la"` | `"lal"` | `"lala"` | `"lalal"` | `"lalala"` | `"lalalan"` |
+|Gematcht stuk $p_{0 \to i_p-1}$ | `""` | `"l"` | `"la"` | `"lal"` | `"lala"` | `"lalal"` | `"lalala"` | `"lalalan"` |
 | **$\sigma(i_p)$** | **$-1$** | **$0$** | **$0$** | **$1$** | **$2$** | **$3$** | **$4$** | **$0$** |
 
 #### Hoe rekent `compute-failure-function` $\sigma$ efficiënt uit?
@@ -136,14 +136,14 @@ Het patroon wordt met zichzelf vergeleken voor $i_p$ van $2$ tot $n_p - 1$, met 
 ### Performantiebewijs van KMP (2 Fasen)
 
 > [!IMPORTANT] Het KMP Lineariteitsbewijs (Examenvraag!)
-> **Fase 1: Opstellen van $\sigma$ is $O(n_p)$**  
+> **Fase 1: Opstellen van $\sigma$ is $O(n_p)$** 
 > Beschouw de grootheid $i_p - k$ (die altijd voldoet aan $0 \le i_p - k \le i_p \le n_p$, want $\sigma(k) < k$):
 > - Tak 1 (match): $(i_p + 1) - (k + 1) = i_p - k$ ($i_p - k$ blijft gelijk, maar $i_p$ stijgt met $1$).
 > - Tak 2 (terugval $k \leftarrow \sigma(k)$): $i_p - \sigma(k) > i_p - k$ ($i_p - k$ stijgt strikt, want $\sigma(k) < k$).
 > - Tak 3 ($k = 0$): $(i_p + 1) - 0 > i_p - k$ (zowel $i_p$ als $i_p - k$ stijgen).
 > In **elke** iteratie stijgt $i_p$ (max $n_p$ keer) óf stijgt $i_p - k$ (max $n_p$ keer). De lus draait dus hoogstens **$2 n_p$** keer $\implies \mathbf{O(n_p)}$.
 >
-> **Fase 2: Het matchen zelf is $O(n_t)$**  
+> **Fase 2: Het matchen zelf is $O(n_t)$** 
 > Beschouw de som $i_t + i_p$ (die nooit daalt en begrensd is door $n_t$):
 > - Bij een match: $i_t + (i_p + 1) > i_t + i_p$ ($i_t + i_p$ stijgt met $1$).
 > - Bij een mismatch: nieuwe $i_t' + i_p' = (i_t + i_p - \sigma(i_p)) + \sigma(i_p) = i_t + i_p$ (voor $i_p > 0$; voor $i_p=0$ stijgt $i_t$ met $1$ en $i_p'=0$). Omdat $\sigma(i_p) < i_p$, stijgt $i_t$ altijd strikt!
@@ -155,15 +155,15 @@ Het patroon wordt met zichzelf vergeleken voor $i_p$ van $2$ tot $n_p - 1$, met 
 
 ## 2.6 Vergelijking & Moraal van Hoofdstuk 2
 
-| Algoritme | Preprocessing | Worst-case | Best / Praktijk | Slaat tekens over? |
+|Algoritme |Preprocessing |Worst-case |Best / Praktijk |Slaat tekens over? |
 | :--- | :---: | :---: | :---: | :---: |
-| **Brutekracht** | geen | $O(n_t \cdot n_p)$ | $\Omega(n_t)$ | Nee |
+| **Brutekracht** |geen | $O(n_t \cdot n_p)$ | $\Omega(n_t)$ |Nee |
 | **QuickSearch** | $O(N)$ met $N=\max(\delta_p, n_p)$ | $O(n_t \cdot n_p)$ | **$O(N + \frac{n_t}{n_p+1})$** *(sublineair!)* | **Ja** |
-| **Knuth-Morris-Pratt** | $O(n_p)$ | **$O(n_t + n_p)$** *(lineair!)* | $\Omega(n_t + n_p)$ | Nee |
+| **Knuth-Morris-Pratt** | $O(n_p)$ | **$O(n_t + n_p)$** *(lineair!)* | $\Omega(n_t + n_p)$ |Nee |
 
 > [!NOTE] Moraal van Hoofdstuk 2
 > Strings aan elkaar plakken is makkelijk, maar strings weer ontleden (patroonherkenning) is tijdrovend en moeilijk. Gebruik strings daarom **enkel voor communicatie met gebruikers** — *strings vormen de armste datastructuur die er bestaat*.
 
 ---
 
-[[01 - Hoofdstuk 1 - Inleiding|⬅️ Hoofdstuk 1]] | [[03 - Hoofdstuk 3 - Lineaire Datastructuren|Hoofdstuk 3 ➡️]]
+[[01 - Hoofdstuk 1 - Inleiding|← Hoofdstuk 1]] | [[03 - Hoofdstuk 3 - Lineaire Datastructuren|Hoofdstuk 3 →]]
