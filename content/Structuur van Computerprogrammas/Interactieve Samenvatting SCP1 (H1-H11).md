@@ -10,10 +10,10 @@ tags:
 ---
 
 > [!tip] Volledig scherm aanbevolen
-> 👉 **[Open de Interactieve Samenvatting (H1–H11) op volledig scherm ↗](/CS/static/apps/samenvatting-scp1-h1-h11.html)** *(inclusief zoekfunctie, SVG-diagrammen, kopieerbare Scheme-code en interactieve Kennen & Kunnen-checklist)*
+> 👉 **[Open de Interactieve Samenvatting (H1–H11) op volledig scherm ↗](https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html)** *(inclusief zoekfunctie, SVG-diagrammen, kopieerbare Scheme-code en interactieve Kennen & Kunnen-checklist)*
 
 <iframe
-  src="/CS/static/apps/samenvatting-scp1-h1-h11.html"
+  src="https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html"
   width="100%"
   height="820"
   style="border: 1px solid var(--lightgray); border-radius: 10px; background: var(--light);"

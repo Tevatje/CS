@@ -27,7 +27,7 @@ tags:
 > - De drie bekende hogere orde procedures op lijsten: **`map`**, **`filter`** en **`accumulate`**.
 
 > [!tip] Interactieve uitleg
-> Snap je een stuk niet? In het [Interactief Lambda-lab H6 ↗](/CS/static/apps/lambda-lab-h6.html) zie je elk idee stap voor stap gebeuren, met een zelftest van 10 vragen.
+> Snap je een stuk niet? In het [Interactief Lambda-lab H6 ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html) zie je elk idee stap voor stap gebeuren, met een zelftest van 10 vragen.
 
 ```mermaid
 flowchart LR
