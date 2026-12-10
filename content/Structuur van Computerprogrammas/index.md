@@ -9,11 +9,13 @@ tags:
 
 Welkom bij de cursusmap voor **Structuur van Computerprogramma's** (Scheme / Racket & SICP).
 
-## 🚀 Samenvattingen, Studiegids & Oefenexamen
+## 🚀 Samenvattingen, Interactieve Apps & Oefenexamen
+- ✨ **[[Interactieve Samenvatting SCP1 (H1-H11)|Interactieve Samenvatting H1–H11 (App + Checklist)]]** · *([Direct fullscreen openen ↗](/CS/static/apps/samenvatting-scp1-h1-h11.html))*
+- 🧪 **[Interactief Lambda-lab H6 (Zelftest & Visualisatie) ↗](/CS/static/apps/lambda-lab-h6.html)**
 - 📘 **[[Samenvatting Structuur van Computerprogramma's|Volledige Samenvatting (Les 1–12)]]**
 - 📗 **[[Samenvatting Les 1-5|Samenvatting Les 1–5 (Evaluator, Scope & Recursie)]]**
 - 📙 **[[Samenvatting Structuur van Computerprogramma's 1 - H4-H8|Samenvatting Hoofdstukken 4–8]]**
-- 🧠 **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 — Hogere-orde & Anonieme Procedures]]** *(incl. [[Lambda-lab H6.html|Interactief Lambda-lab H6]])*
+- 🧠 **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 — Hogere-orde & Anonieme Procedures]]**
 - 🧭 **[[Studiegids|Studiegids (Les 1–5)]]**
 - 📝 **[[Oefenexamen Les 1-5|Oefenexamen (Les 1–5)]]**
 
