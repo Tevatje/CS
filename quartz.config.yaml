@@ -155,6 +155,18 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      title: "✨ Interactieve Apps"
+      rootFolder: Interactieve Apps
+      folderDefaultState: open
+    layout:
+      position: left
+      priority: 45
+      display: desktop-only
+  - source: "@quartz-community/explorer"
+    enabled: true
+    options:
+      title: "📚 Vakken & Notities"
     layout:
       position: left
       priority: 50
