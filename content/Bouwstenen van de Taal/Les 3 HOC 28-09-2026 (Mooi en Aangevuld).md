@@ -1,15 +1,19 @@
 ---
+publish: true
 title: "Les 3: Fonetiek en Fonologie (Hoorcollege)"
+created: 2026-10-09T09:25:28.605Z
+modified: 2026-12-10T12:22:34.747Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - taalkunde
- - fonetiek
- - fonologie
- - ipa
- - spelling
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - taalkunde
+  - fonetiek
+  - fonologie
+  - ipa
+  - spelling
 ---
+
 
 **Datum:** 28-09-2026
 	**Vak:** Bouwstenen van de taal

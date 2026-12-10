@@ -1,11 +1,15 @@
 ---
+publish: true
 title: Bouwstenen van de Taal
 description: Samenvattingen (NL & EN) en hoorcollegenotities voor Taalkunde, Fonetiek, Fonologie, Semantiek, Pragmatiek en Syntaxis (VUB)
+created: 2026-12-10T11:38:15.862Z
+modified: 2026-12-10T12:13:36.449Z
 tags:
- - bouwstenen-van-de-taal
- - taalkunde
- - VUB
+  - bouwstenen-van-de-taal
+  - taalkunde
+  - VUB
 ---
+
 
 Welkom bij de cursusmap voor **Bouwstenen van de Taal**.
 

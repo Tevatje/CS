@@ -1,11 +1,14 @@
 ---
-title: "Samenvatting Algo & Data — Code & Implementaties"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
+publish: true
+title: Samenvatting Algo & Data — Code & Implementaties
+created: 2026-12-06T09:39:33.752Z
+modified: 2026-12-10T12:13:36.437Z
 tags:
- - AD1
- - samenvatting
- - scheme
+  - AD1
+  - samenvatting
+  - scheme
 ---
+
 
 Omwille van het feit dat er veel code is in dit onderdeel o.a. van algoritmen en datastructuren, ga ik de verwerking van code hier doen.
 
@@ -135,11 +138,11 @@ Stel dat er op de huidige alignering `i-t` een *mismatch* optreedt. Dan moet het
 - **Komt $c_t$ helemaal niet voor in het patroon $p$?** Dan kan geen enkele alignering die over $c_t$ heen ligt ooit een match vormen. We mogen het patroon dus in één keer **voorbij** $c_t$ schuiven: een sprong van $N_p + 1$.
 - **Komt $c_t$ wél voor in het patroon $p$?** Dan schuiven we het patroon precies zo ver op dat het **meest rechtse voorkomen** van die letter in $p$ mooi uitgelijnd komt te staan onder $c_t$ (sprong van $N_p - \text{index}$). Kijken we niet naar het meest rechtse voorkomen maar naar een eerder voorkomen in $p$, dan schuiven we te ver door (*overshooten*) en kunnen we een geldige match missen:
 
-![[Pasted image 20261206112822.png]]
+![[PICS/Pasted image 20261206112822.png]]
 
 Hieronder zie je datzelfde principe toegepast op een volledige zin:
 
-![[Pasted image 20261206112855.png]]
+![[PICS/Pasted image 20261206112855.png]]
 
 ### Hoe werkt `compute-shift-function`?
 Om tijdens het zoeken in $O(1)$ de juiste sprong op te vragen zonder telkens heel het patroon opnieuw te doorlopen, bouwt `compute-shift-function` vooraf een compacte opzoektabel (`shift-table`) op in 3 stappen:
@@ -147,12 +150,12 @@ Om tijdens het zoeken in $O(1)$ de juiste sprong op te vragen zonder telkens hee
 1. **Bereik bepalen en tabel aanmaken (`create-table`):**
  Overloopt het patroon om de kleinste (`min-ascii`) en grootste (`max-ascii`) ASCII-waarde in $p$ te vinden. In plaats van een grote tabel voor alle mogelijke ASCII-tekens te maken, maakt hij een zo klein mogelijke vector van lengte `max-ascii - min-ascii + 1`, initieel volledig gevuld met de maximale sprong $N_p + 1$. Door telkens `min-ascii` af te trekken van de ASCII-waarde van een letter, wordt het eerste teken afgebeeld op index `0`:
 
- ![[Pasted image 20261206112920.png]]
+ ![[PICS/Pasted image 20261206112920.png]]
 
 2. **Tabel invullen (`fill-table`):**
  Overloopt het patroon van links naar rechts (index $0$ tot $N_p - 1$) en schrijft op positie `ascii - min-ascii` de sprong `n-p - index` weg. Als een letter meerdere keren in $p$ voorkomt (zoals `a` in `acfa`), overschrijft het latere voorkomen automatisch de eerdere waarde, zodat enkel het **meest rechtse voorkomen** (de kleinste, veilige sprong) bewaard blijft:
 
- ![[Pasted image 20261206112940.png]]
+ ![[PICS/Pasted image 20261206112940.png]]
 
 3. **Opzoekfunctie teruggeven (`lambda`) — wat als een karakter binnen of buiten de tabel valt?**
  Omdat `shift-table` enkel vakjes heeft van `min-ascii` t.e.m. `max-ascii`, mogen we niet zomaar elk willekeurig tekstkarakter `c` in de vector opzoeken. De teruggegeven `lambda` controleert daarom eerst `(>= max-ascii ascii min-ascii)`:

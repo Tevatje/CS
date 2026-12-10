@@ -1,19 +1,21 @@
 ---
-title: "Hoofdstuk 6: Bomen"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 6
-tags:
- - AD1
- - H6
- - bomen
- - traversals
- - BST
- - AVL
- - dictionary
+publish: true
 aliases:
- - Hoofdstuk 6
- - Bomen
+  - Hoofdstuk 6
+  - Bomen
+title: "Hoofdstuk 6: Bomen"
+created: 2026-11-24T14:27:18.951Z
+modified: 2026-12-10T12:13:36.433Z
+tags:
+  - AD1
+  - H6
+  - bomen
+  - traversals
+  - BST
+  - AVL
+  - dictionary
 ---
+
 
 Vorige: [[05 - Hoofdstuk 5 - Sorteren]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[07 - Hoofdstuk 7 - Hashing]]
 

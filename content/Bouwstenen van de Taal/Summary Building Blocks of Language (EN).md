@@ -1,19 +1,19 @@
 ---
+publish: true
 title: "Building Blocks of Language: Full Summary (EN)"
-vak: Bouwstenen van de taal
-type: summary
-language: English
+created: 2026-10-12T09:00:40.084Z
+modified: 2026-12-10T12:13:36.449Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - summary
- - english
- - taalkunde
- - fonetiek
- - fonologie
- - ai
-sources:
+  - unief
+  - bouwstenen-van-de-taal
+  - summary
+  - english
+  - taalkunde
+  - fonetiek
+  - fonologie
+  - ai
 ---
+
 
 > [!abstract] At a glance
 > - **Human language** is more than communication: it is productive, creative, hierarchical and can talk about itself.
@@ -64,7 +64,7 @@ sources:
 
 ### 2.3 Language diversity and endangered languages
 - About **7,170 languages** today. It used to seem fewer because many languages were not yet discovered or documented (often in remote communities).
-- A language dies out **every two weeks**; **~40%** of all languages are endangered.
+- A language dies out **every two weeks**; **\~40%** of all languages are endangered.
 - **Ayapaneco** (Mexico) had only two speakers left. **Dialect loss**: West Flemish is being pushed out by the standard language.
 - If a language is no longer passed on at home, language loss is almost irreversible.
 
@@ -266,7 +266,7 @@ Often a **political/social** choice rather than purely linguistic:
 - **Vowels:** free, unobstructed airflow; breathing, resonance and voicing matter most; almost always voiced. **Consonants:** obstruction of airflow; articulation matters most (where and how).
 - **Airstream mechanisms:** **pulmonary egressive** (from the lungs; nearly all Dutch sounds); **glottal egressive** (ejectives, larynx moves up); **lingual/velaric** (clicks, suction movement of the tongue); **ingressive** (air sucked in, e.g. implosives).
 - **Air pressure:** pitch and loudness depend on **subglottal air pressure**. **Doubling** the pressure gives a **fourfold** increase in sound pressure.
-- **Glottis** = space between the vocal folds. **Open:** air flows freely, no vibration → **voiceless**, normal breathing. **(Nearly) closed:** pressure builds, folds blown apart and fall back; this **vibration** is the **voice**. Vibrates ~**100×/s** in men, **200+×/s** in women and children. Try [mː] (voiced) vs. [sː] (voiceless).
+- **Glottis** = space between the vocal folds. **Open:** air flows freely, no vibration → **voiceless**, normal breathing. **(Nearly) closed:** pressure builds, folds blown apart and fall back; this **vibration** is the **voice**. Vibrates \~**100×/s** in men, **200+×/s** in women and children. Try [mː] (voiced) vs. [sː] (voiceless).
 - **Formants:** acoustic resonance peaks in the vocal tract (key for recognising vowels). In a perfectly cylindrical tract, roughly one formant **every 1000 Hz** (≈ 500, 1500, 2500 Hz for a neutral schwa).
 
 ---
@@ -375,7 +375,7 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 |7–12 months |long sound strings, gestures, **first words** (*mama, dada*) around the first birthday |
 
 - **Acquisition of consonants:** early (2–3 yrs) /p m h n w b/; then /k g d/, then /t ŋ f j/; late (up to 7–8 yrs) /r l s/, /tʃ ʃ z dʒ v/; last /θ ð ʒ/.
-- Children struggle with long words and **consonant clusters** (a main cause of pronunciation errors). Phoneme development takes long; learning **speaking rules** (a social concept) stays hard until ~12–13 years. **Pragmatics** = correct social language use.
+- Children struggle with long words and **consonant clusters** (a main cause of pronunciation errors). Phoneme development takes long; learning **speaking rules** (a social concept) stays hard until \~12–13 years. **Pragmatics** = correct social language use.
 - **Autism:** less eye contact → less visual speech information from faces/mouths → possibly reduced verbal development.
 - Treatment: a mirror can give visual feedback on mouth movements, but doesn't work for all sounds.
 
@@ -489,7 +489,7 @@ Children use these to make speaking easier; uncorrected sounds can lead to lifel
 |Double articulation |Meaningless sounds combine into meaningful units |
 |Embedding |Vector representation of a word/token |
 |Eliza effect |Anthropomorphising AI |
-|Formant |Frequency peak in the spectrum (F1 ~ height, F2 ~ front/back) |
+|Formant |Frequency peak in the spectrum (F1 \~ height, F2 \~ front/back) |
 |Fricative |Turbulent airflow through a constriction |
 |Glottis |Space between the vocal folds |
 |Hallucination |AI confidently producing false output |

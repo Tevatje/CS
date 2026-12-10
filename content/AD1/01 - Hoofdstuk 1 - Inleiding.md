@@ -1,17 +1,19 @@
 ---
-title: "Hoofdstuk 1: Inleiding"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 1
-tags:
- - AD1
- - H1
- - ADT
- - complexiteit
- - genericiteit
+publish: true
 aliases:
- - Hoofdstuk 1
- - Inleiding
+  - Hoofdstuk 1
+  - Inleiding
+title: "Hoofdstuk 1: Inleiding"
+created: 2026-11-24T14:25:45.443Z
+modified: 2026-12-10T12:13:36.430Z
+tags:
+  - AD1
+  - H1
+  - ADT
+  - complexiteit
+  - genericiteit
 ---
+
 
 [[00 - Voorblad & Studiestrategie]] |Volgende: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[08 - Woordenlijst (Glossary)|Woordenlijst]] | [[09 - Core Procedures & Code Analyse|Core Procedures]] | [[10 - Cheatsheet|Cheatsheet]]
 

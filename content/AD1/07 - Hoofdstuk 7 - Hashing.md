@@ -1,19 +1,21 @@
 ---
-title: "Hoofdstuk 7: Hashing"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 7
-tags:
- - AD1
- - H7
- - hashing
- - funneling
- - clustering
- - tombstones
- - dictionary
+publish: true
 aliases:
- - Hoofdstuk 7
- - Hashing
+  - Hoofdstuk 7
+  - Hashing
+title: "Hoofdstuk 7: Hashing"
+created: 2026-11-24T14:27:20.386Z
+modified: 2026-12-10T12:13:36.433Z
+tags:
+  - AD1
+  - H7
+  - hashing
+  - funneling
+  - clustering
+  - tombstones
+  - dictionary
 ---
+
 
 Vorige: [[06 - Hoofdstuk 6 - Bomen]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[08 - Woordenlijst (Glossary)]]
 

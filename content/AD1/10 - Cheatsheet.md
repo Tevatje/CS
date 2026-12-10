@@ -1,15 +1,18 @@
 ---
-title: "Master Cheatsheet — Algoritmen en Datastructuren 1"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-tags:
- - AD1
- - cheatsheet
- - examen
- - overzicht
+publish: true
 aliases:
- - Cheatsheet
- - Spiekbrief
+  - Cheatsheet
+  - Spiekbrief
+title: Master Cheatsheet — Algoritmen en Datastructuren 1
+created: 2026-11-24T14:29:04.844Z
+modified: 2026-12-10T12:13:36.435Z
+tags:
+  - AD1
+  - cheatsheet
+  - examen
+  - overzicht
 ---
+
 
 [[00 - Voorblad & Studiestrategie|← Voorblad]] | [[08 - Woordenlijst (Glossary)|Woordenlijst]] | [[09 - Core Procedures & Code Analyse|Core Procedures]]
 

@@ -1,18 +1,20 @@
 ---
-title: "Hoofdstuk 3: Lineaire Datastructuren"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 3
-tags:
- - AD1
- - H3
- - positionele-lijsten
- - binary-search
- - ringen
- - gelinkte-lijsten
+publish: true
 aliases:
- - Hoofdstuk 3
- - Lineaire Datastructuren
+  - Hoofdstuk 3
+  - Lineaire Datastructuren
+title: "Hoofdstuk 3: Lineaire Datastructuren"
+created: 2026-11-24T14:25:48.382Z
+modified: 2026-12-10T12:13:36.431Z
+tags:
+  - AD1
+  - H3
+  - positionele-lijsten
+  - binary-search
+  - ringen
+  - gelinkte-lijsten
 ---
+
 
 Vorige: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[04 - Hoofdstuk 4 - Lineaire ADTs]]
 

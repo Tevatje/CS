@@ -1,15 +1,19 @@
 ---
+publish: true
 title: "Les 3: Bouwstenen van de taal (HOC deel 2) - Aangevuld"
+created: 2026-10-09T09:25:31.213Z
+modified: 2026-12-10T12:13:36.444Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - taalkunde
- - fonetiek
- - fonologie
- - ipa
- - spraakproductie
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - taalkunde
+  - fonetiek
+  - fonologie
+  - ipa
+  - spraakproductie
 ---
+
 
 *Datum: 28-09-2026*
 *(Dit is een uitgebreide kopie met extra context en uitleg bij de begrippen)*

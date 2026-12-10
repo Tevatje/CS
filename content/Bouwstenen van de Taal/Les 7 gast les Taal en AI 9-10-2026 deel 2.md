@@ -1,20 +1,21 @@
 ---
-title: "Les 7 – Gastles Taal en AI (deel 2)"
+publish: true
+title: Les 7 – Gastles Taal en AI (deel 2)
+created: 2026-10-09T10:29:53.858Z
+modified: 2026-12-10T12:13:36.445Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - gastles
- - ai
- - nlp
- - prompting
- - taal-en-ai
- - hallucinaties
- - semiotiek
-datum: 2026-10-09
-vak: Bouwstenen van de taal
-les: 7
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - gastles
+  - ai
+  - nlp
+  - prompting
+  - taal-en-ai
+  - hallucinaties
+  - semiotiek
 ---
+
 
 > [!info] Overzicht
 > 9-10-2026 · Bouwstenen van de taal · Gastles

@@ -1,17 +1,20 @@
 ---
-title: "Core Procedures & Code Analyse (R7RS Scheme)"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-tags:
- - AD1
- - scheme
- - R7RS
- - core-procedures
- - code-analyse
+publish: true
 aliases:
- - Core Procedures
- - Scheme Procedures
- - Code Analyse
+  - Core Procedures
+  - Scheme Procedures
+  - Code Analyse
+title: Core Procedures & Code Analyse (R7RS Scheme)
+created: 2026-11-24T14:29:03.686Z
+modified: 2026-12-10T12:13:36.435Z
+tags:
+  - AD1
+  - scheme
+  - R7RS
+  - core-procedures
+  - code-analyse
 ---
+
 
 [[00 - Voorblad & Studiestrategie|← Voorblad]] | [[08 - Woordenlijst (Glossary)|Woordenlijst]] | [[10 - Cheatsheet|Cheatsheet]]
 

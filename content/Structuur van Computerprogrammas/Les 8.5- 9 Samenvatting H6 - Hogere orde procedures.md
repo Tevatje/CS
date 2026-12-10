@@ -1,22 +1,20 @@
 ---
+publish: true
 title: "Hoofdstuk 6: Hogere orde procedures en anonieme procedures"
-vak: Structuur van Computerprogramma's
-les: 9
-type: samenvatting
-hoofdstuk: 6
-datum: 2026-10-15
-sicp: "1.3.1 – 1.3.4, 2.2.1"
+created: 2026-10-15T09:47:17.271Z
+modified: 2026-12-10T12:23:35.996Z
 tags:
- - structuur-van-computerprogrammas
- - unief
- - samenvatting
- - scheme
- - hogere-orde-procedures
- - lambda
- - let
- - map-filter-accumulate
- - sicp
+  - structuur-van-computerprogrammas
+  - unief
+  - samenvatting
+  - scheme
+  - hogere-orde-procedures
+  - lambda
+  - let
+  - map-filter-accumulate
+  - sicp
 ---
+
 
 > [!abstract] H6 in één oogopslag
 > - Procedures zijn in Scheme **eersterangsburgers**: je kan ze doorgeven als argument en teruggeven als resultaat, net als getallen.

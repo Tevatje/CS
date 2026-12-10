@@ -1,20 +1,22 @@
 ---
-title: "Hoofdstuk 5: Sorteren"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 5
-tags:
- - AD1
- - H5
- - sorteren
- - quicksort
- - mergesort
- - heapsort
- - radixsort
- - countingsort
+publish: true
 aliases:
- - Hoofdstuk 5
- - Sorteren
+  - Hoofdstuk 5
+  - Sorteren
+title: "Hoofdstuk 5: Sorteren"
+created: 2026-11-24T14:27:17.717Z
+modified: 2026-12-10T12:13:36.432Z
+tags:
+  - AD1
+  - H5
+  - sorteren
+  - quicksort
+  - mergesort
+  - heapsort
+  - radixsort
+  - countingsort
 ---
+
 
 Vorige: [[04 - Hoofdstuk 4 - Lineaire ADTs]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[06 - Hoofdstuk 6 - Bomen]]
 

@@ -1,15 +1,18 @@
 ---
+publish: true
 title: "Propositielogica: Semantiek en Geldig gevolg"
-vak: Logica en formele systemen (VUB, 2026-2027)
+created: 2026-10-09T09:25:31.239Z
+modified: 2026-12-10T12:13:36.453Z
 tags:
- - unief
- - logica
- - samenvatting
- - propositielogica
- - waarheidstabellen
- - semantiek
- - geldig-gevolg
+  - unief
+  - logica
+  - samenvatting
+  - propositielogica
+  - waarheidstabellen
+  - semantiek
+  - geldig-gevolg
 ---
+
 
 > [!abstract] De grote lijn
 > Een formule krijgt in elke situatie de waarde 1 (waar) of 0 (vals). Elk begrip hieronder zegt iets over *in welke situaties* een formule waar is.

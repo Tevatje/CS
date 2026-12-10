@@ -1,16 +1,17 @@
 ---
+publish: true
 title: "Les 1 – Inleiding: praktische info & Scheme"
-vak: Structuur van Computerprogramma's
-les: 1
-datum: 2026-09-21
+created: 2026-11-09T11:01:50.918Z
+modified: 2026-12-10T12:13:36.457Z
 tags:
- - structuur-van-computerprogrammas
- - hoorcollege
- - scheme
- - inleiding
- - syntax
- - evaluator
+  - structuur-van-computerprogrammas
+  - hoorcollege
+  - scheme
+  - inleiding
+  - syntax
+  - evaluator
 ---
+
 
 ## 1. Praktische informatie & organisatie
 

@@ -1,11 +1,15 @@
 ---
+publish: true
 title: Foundations of AI
 description: Lecture notes on the history, philosophy, and foundational techniques of Artificial Intelligence (Prof. Geraint A. Wiggins, VUB)
+created: 2026-12-10T11:38:15.853Z
+modified: 2026-12-10T12:13:36.450Z
 tags:
- - foundations-of-ai
- - AI
- - VUB
+  - foundations-of-ai
+  - AI
+  - VUB
 ---
+
 
 Welcome to the course notes for **Foundations of AI** (Prof. Geraint A. Wiggins).
 
