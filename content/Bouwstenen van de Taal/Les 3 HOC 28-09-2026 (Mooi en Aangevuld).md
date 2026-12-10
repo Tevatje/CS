@@ -59,7 +59,6 @@ Omdat spelling en uitspraak vaak niet één op één overeenkomen (zeker in het 
 * **Klinkerdriehoek / Vocaaldriehoek:** *(Aangevuld)* Een overzichtsschema dat laat zien waar de tong zich bevindt bij de uitspraak van klinkers (hoog/laag, en voor/achter in de mond).
 * Verschillende 'e'-klanken: De IPA maakt mooi het onderscheid tussen bijvoorbeeld de korte en de lange 'e'.
 
-*(Afbeelding uit slides: `Pasted image 20260928145506.png`)*
 
 ## Talige Variatie en Orthografische Systemen (Spelling)
 - **Transparantie van schrift:**

@@ -39,8 +39,7 @@ De spraakontwikkeling evolueert van **vegetatieve geluiden** (bij een baby) tot 
 - **Langdurig proces:** Foneemontwikkeling duurt relatief lang. Ook het aanleren van **spreekregels** (een sociaal concept) blijft voor kinderen vaak moeilijk tot ze 12-13 jaar oud zijn.
 - **Pragmatiek:** Dit omvat het correcte sociale taalgebruik.
 
-*(Afbeelding uit slides: `Pasted image 20261002110923.png`)*
-*(Afbeelding uit slides: `Pasted image 20261002111232.png`)*
+
 
 ### Fonologische Processen
 Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te maken (bijv. klanken weglaten). 
@@ -54,7 +53,6 @@ Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te
 - *Begrip:* **Velum** = zachte gehemelte.
 - *Gouden tip:* Laat je tijdens het transcriberen niet te veel afleiden door het schrift/de spelling!
 
-*(Afbeelding uit slides: `Pasted image 20261002111604.png`)*
 
 ---
 

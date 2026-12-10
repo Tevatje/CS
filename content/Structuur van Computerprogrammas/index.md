@@ -34,14 +34,3 @@ Welkom bij de cursusmap voor **Structuur van Computerprogramma's** (Scheme / Rac
 12. [[Les 14.5 19-11-2026|Les 14.5 — Variabele ariteit, apply & OOP (H10)]]
 13. [[Les 15 26-11-2026|Les 15 — Hoofdstuk 11: Bomen en procedures op bomen]]
 14. [[Les 16 3-12-2026|Les 16 — Promises & streams (uitgestelde evaluatie)]]
-
-## Slides & Boeken (PDF)
-- [[SICP Boek.pdf|SICP Handboek (PDF)]] · [[r5rs.pdf|R5RS Scheme Standaard (PDF)]]
-- [[Hoofdstuk 4 - Soorten Recursie en Soorten Processen.key.pdf|H4 — Soorten Recursie & Processen]]
-- [[Hoofdstuk 5 - Lijsten en Symbolische Data.key.pdf|H5 — Lijsten & Symbolische Data]]
-- [[Hoofdstuk 6 - Hogere Orde Procedures.key.pdf|H6 — Hogere-orde Procedures]]
-- [[Hoofdstuk 7 - Imperatief Programmeren.key.pdf|H7 — Imperatief Programmeren]]
-- [[Hoofdstuk 8 - Abstracte Data Types(ADTs).key.pdf|H8 — Abstracte Data Types (ADT's)]]
-- [[Hoofdstuk 9 - Closures en Omgevingsdiagrammen.key.pdf|H9 — Closures & Omgevingsdiagrammen]]
-- [[Hoofdstuk 10 - Objectgericht Programmeren.key.pdf|H10 — Objectgericht Programmeren]]
-- [[Hoofdstuk 11 - Bomen en Procedures op Bomen.pdf|H11 — Bomen en Procedures op Bomen]]

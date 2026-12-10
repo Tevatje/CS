@@ -39,7 +39,6 @@ tags:
 ## Inhoudelijke inleiding
 
 ### Leerdoelstellingen
-*(Afbeelding uit slides: `Pasted image 20260921142617.png`)*
 * Begrijpen wat taal is en taal wetenschappelijk kunnen analyseren.
 
 ---
@@ -53,7 +52,6 @@ tags:
  * Menselijke communicatie is fundamenteel complexer, creatiever en productiever.
  * *Conclusie:* Menselijke taal valt niet gelijk te stellen aan dierentaal of loutere signaaloverdracht.
 
-*(Afbeelding uit slides: `Pasted image 20260921143519.png`)*
 
 #### 2. Kunsttalen (Synthetische of Geconstrueerde talen)
 * **Niet-natuurlijke talen:** Hebben geen natuurlijke ontstaansgeschiedenis en geen oorspronkelijke moedertaalgemeenschap (*native speakers*).
