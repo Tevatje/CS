@@ -226,7 +226,7 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub (Tevatje/CS): https://github.com/Tevatje/CS
+        GitHub: https://github.com/Tevatje/CS
     layout:
       position: footer
       priority: 50
