@@ -36,7 +36,6 @@ flowchart LR
 
 > [!info]- Bronnen
 > - Slides: *Hoofdstuk 6 — Hogere Orde Procedures*
-> - Vorige samenvatting: [[Samenvatting Les 1-5]]
 > - SICP: §1.3.1 – §1.3.4 en §2.2.1
 
 ---
