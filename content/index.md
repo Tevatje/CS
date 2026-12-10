@@ -3,11 +3,13 @@ publish: true
 title: CS & AI — VUB Study Hub
 description: Centrale kennisbank en blog voor Computer Science & Artificial Intelligence aan de VUB
 created: 2026-12-09T07:48:37.572Z
-modified: 2026-12-10T12:23:35.970Z
+modified: 2026-12-10T12:47:54.227Z
 ---
 
 
-Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, vakken of blogposts te navigeren.
+Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, vakken of blogposts te navigeren. 
+
+Er is AI gebruikt om het visueel aantrekklijk te maken en de interactieve tools zijn ook door AI gegenereerd, maar de notieties en blog  zijn van mij.
 
 ---
 
@@ -16,6 +18,8 @@ Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisban
 > [!tip] Interactief studeren, oefenen & testen — **[[Interactieve Apps/index|Bekijk alle Interactieve Apps →]]**
 > - **[[Interactieve Samenvatting SCP1 (H1-H11)|Interactieve Samenvatting SCP1 (H1–H11)]]** — Hoofdstukken H1–H11, alle Scheme-code & patronen, SVG-diagrammen, A–Z woordenlijst en afvinkbare *Kennen & Kunnen*-checklist · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html)**
 > - **[[Lambda-lab H6 (Hogere-orde Procedures)|Lambda-lab H6 — Hogere-orde Procedures]]** — Stap-voor-stap omgevingsdiagrammen, `lambda` & closures visualisatie + zelftest van 10 vragen · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html)**
+
+PS: Reload de pagina om het goed te zien , zo niet is er een visuele bug...
 
 ---
 
@@ -34,7 +38,7 @@ Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisban
 ## Blog
 
 Schrijfwerk, projecten en persoonlijke inzichten buiten de vakken om vind je in **[[Blog/index|Blog →]]**:
-- **[[2026-12-10-welkom|Welkom op mijn CS & AI Blog]]** *(10 dec 2026)* — Over deze site en hoe je nieuwe posts toevoegt.
+- **[[2026-12-10-welkom|Welkom op mijn CS & AI Blog]]** *(10 dec 2026)* 
 
 ---
 
