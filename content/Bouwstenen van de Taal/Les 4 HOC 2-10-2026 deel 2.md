@@ -1,20 +1,21 @@
 ---
+publish: true
 title: "Bouwstenen van de taal: Les 4 (Deel 2)"
-vak: Bouwstenen van de taal
-datum: 2026-10-02
-hoofdstuk: Les 4 (Deel 2)
+created: 2026-10-09T09:25:31.216Z
+modified: 2026-12-10T12:22:34.747Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - taalkunde
- - fonetiek
- - fonologie
- - ipa
- - coarticulatie
- - prosodie
- - logopedie
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - taalkunde
+  - fonetiek
+  - fonologie
+  - ipa
+  - coarticulatie
+  - prosodie
+  - logopedie
 ---
+
 
 > [!todo] Actiepunten & Vragen aan de docent
 > - [ ] **Vraag docent:** Hoe noteer je een transcriptie in het IPA wat betreft spaties of woordonderbrekingen? (Worden woorden aan elkaar geplakt?)

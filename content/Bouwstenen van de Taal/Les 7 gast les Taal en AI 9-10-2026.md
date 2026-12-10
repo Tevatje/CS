@@ -1,15 +1,19 @@
 ---
+publish: true
 title: "Les 7: Gastles Taal en AI (9-10-2026)"
+created: 2026-10-09T09:25:28.545Z
+modified: 2026-12-10T12:13:36.445Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - ai
- - nlp
- - machine-learning
- - neurale-netwerken
- - embeddings
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - ai
+  - nlp
+  - machine-learning
+  - neurale-netwerken
+  - embeddings
 ---
+
 
 ## Definitie van AI
 

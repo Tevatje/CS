@@ -1,25 +1,20 @@
 ---
-title: "Bouwstenen van de taal"
-vak: Bouwstenen van de taal
-type: samenvatting
-datum: 2026-10-03
-bronnen:
- - Les 1 21-09-2026 Inleiding.pdf
- - Mensentaal H3-4 (De Saussure, structuralisme)
- - Mensentaal H6 (Chomsky)
- - Fonetiek _ fonologie 1 (pptx)
- - Deel 2 fonologie en fonetiek (pdf)
+publish: true
+title: Bouwstenen van de taal
+created: 2026-10-09T09:25:31.224Z
+modified: 2026-12-10T12:13:36.447Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - samenvatting
- - taalkunde
- - de-saussure
- - structuralisme
- - chomsky
- - fonetiek
- - fonologie
+  - unief
+  - bouwstenen-van-de-taal
+  - samenvatting
+  - taalkunde
+  - de-saussure
+  - structuralisme
+  - chomsky
+  - fonetiek
+  - fonologie
 ---
+
 
 > [!abstract] In één oogopslag
 > - **Menselijke taal** is meer dan communicatie: ze is productief, creatief, hiërarchisch en kan over zichzelf praten.

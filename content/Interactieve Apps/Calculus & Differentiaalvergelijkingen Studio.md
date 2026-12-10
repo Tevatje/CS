@@ -1,4 +1,5 @@
 ---
+publish: true
 title: "Calculus & Differentiaalvergelijkingen Studio"
 description: Interactieve visuele tool voor raaklijnenvelden, limieten, afgeleiden, integralen en examenstappenplannen bij Differentiaalvergelijkingen
 vak: "Wiskunde (Calculus)"

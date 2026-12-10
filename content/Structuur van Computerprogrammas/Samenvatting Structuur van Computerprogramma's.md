@@ -1,20 +1,20 @@
 ---
-title: "Samenvatting – Structuur van Computerprogramma's (Les 1–12)"
-vak: Structuur van Computerprogramma's
-type: samenvatting
-lessen: 1-12
-datum: 2026-11-09
+publish: true
+title: Samenvatting – Structuur van Computerprogramma's (Les 1–12)
+created: 2026-11-09T11:15:13.370Z
+modified: 2026-12-10T12:23:36.007Z
 tags:
- - structuur-van-computerprogrammas
- - samenvatting
- - scheme
- - evaluator
- - recursie
- - lijsten
- - hogere-orde-procedures
- - imperatief-programmeren
- - adt
+  - structuur-van-computerprogrammas
+  - samenvatting
+  - scheme
+  - evaluator
+  - recursie
+  - lijsten
+  - hogere-orde-procedures
+  - imperatief-programmeren
+  - adt
 ---
+
 
 > [!abstract] De volledige cursus in één oogopslag
 > - **H1–H2 · Expressies, Evaluator & Omgeving:** Alles in Scheme is een **S-expressie** in **prefix-notatie**. De evaluator rekent uit met 3 basisregels, behalve bij **special forms** (`define`, `if`, `cond`, `lambda`, `let`, `do`, `set!`, `begin`). Namen leven in de **omgeving**.

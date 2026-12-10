@@ -1,10 +1,14 @@
 ---
+publish: true
 title: Algoritmen en Datastructuren 1 (AD1)
 description: Volledige kennisbank, hoofdstukken 1–7, R7RS Scheme code-analyses, cheatsheets en lesnotities voor AD1 (VUB)
+created: 2026-12-10T11:25:03.290Z
+modified: 2026-12-10T12:13:36.443Z
 tags:
- - AD1
- - VUB
+  - AD1
+  - VUB
 ---
+
 
 Welkom bij de cursusmap voor **Algoritmen en Datastructuren 1 (AD1)**.
 

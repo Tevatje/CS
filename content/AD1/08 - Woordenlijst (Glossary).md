@@ -1,15 +1,18 @@
 ---
-title: "Woordenlijst (Glossary) — Hoofdstuk 1 t/m 7"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-tags:
- - AD1
- - woordenlijst
- - glossary
- - definities
+publish: true
 aliases:
- - Woordenlijst
- - Glossary
+  - Woordenlijst
+  - Glossary
+title: Woordenlijst (Glossary) — Hoofdstuk 1 t/m 7
+created: 2026-11-24T14:29:02.165Z
+modified: 2026-12-10T12:13:36.434Z
+tags:
+  - AD1
+  - woordenlijst
+  - glossary
+  - definities
 ---
+
 
 [[00 - Voorblad & Studiestrategie|← Voorblad]] | [[09 - Core Procedures & Code Analyse|Core Procedures]] | [[10 - Cheatsheet|Cheatsheet]]
 

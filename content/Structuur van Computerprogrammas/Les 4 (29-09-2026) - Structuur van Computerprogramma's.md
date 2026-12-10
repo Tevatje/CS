@@ -1,17 +1,18 @@
 ---
-title: "Les 4 – Types, Racket-bibliotheken & afbeeldingen"
-vak: Structuur van Computerprogramma's
-les: 4
-datum: 2026-09-29
+publish: true
+title: Les 4 – Types, Racket-bibliotheken & afbeeldingen
+created: 2026-11-09T11:01:50.936Z
+modified: 2026-12-10T12:13:36.460Z
 tags:
- - structuur-van-computerprogrammas
- - hoorcollege
- - scheme
- - racket
- - datatypes
- - libraries
- - afbeeldingen
+  - structuur-van-computerprogrammas
+  - hoorcollege
+  - scheme
+  - racket
+  - datatypes
+  - libraries
+  - afbeeldingen
 ---
+
 
 ## 1. Herhaling vorige lessen
 

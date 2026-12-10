@@ -1,4 +1,5 @@
 ---
+publish: true
 title: Wiskunde — Calculus
 description: Samenvatting, formularium en interactieve visualisatietool voor Calculus & Differentiaalvergelijkingen (Semester 1, VUB)
 tags:

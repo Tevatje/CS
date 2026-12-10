@@ -1,4 +1,5 @@
 ---
+publish: true
 title: "Samenvatting Calculus — Semester 1"
 description: Volledige samenvatting en stappenplannen voor Limieten, Continuïteit, Afgeleiden, Integralen en Differentiaalvergelijkingen
 vak: "Wiskunde (Calculus)"

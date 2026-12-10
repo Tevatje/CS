@@ -1,14 +1,17 @@
 ---
-title: "Lambda-lab H6 — Hogere-orde Procedures & Zelftest"
+publish: true
+title: Lambda-lab H6 — Hogere-orde Procedures & Zelftest
 description: Interactieve visualisatie van lambda-expressies, closures, omgevingen en zelftest van 10 vragen (Hoofdstuk 6)
-vak: "Structuur van Computerprogramma's"
+created: 2026-12-10T12:03:26.684Z
+modified: 2026-12-10T12:13:36.450Z
 tags:
- - structuur-van-computerprogrammas
- - hogere-orde-procedures
- - interactief
- - zelftest
- - scheme
+  - structuur-van-computerprogrammas
+  - hogere-orde-procedures
+  - interactief
+  - zelftest
+  - scheme
 ---
+
 
 > [!tip] Volledig scherm aanbevolen
 > **[Open het Lambda-lab H6 op volledig scherm ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html)** *(stapsgewijze omgevingsvisualisaties, interactieve code-stations en zelftest van 10 vragen)*

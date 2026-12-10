@@ -1,14 +1,18 @@
 ---
+publish: true
 title: "Les 1: Inleiding — Bouwstenen van de taal (21-09-2026)"
+created: 2026-10-09T09:25:28.598Z
+modified: 2026-12-10T12:22:34.746Z
 tags:
- - unief
- - bouwstenen-van-de-taal
- - hoorcollege
- - taalkunde
- - inleiding
- - taaldiversiteit
- - taalverandering
+  - unief
+  - bouwstenen-van-de-taal
+  - hoorcollege
+  - taalkunde
+  - inleiding
+  - taaldiversiteit
+  - taalverandering
 ---
+
 
 ## Praktische informatie & Organisatie
 

@@ -1,18 +1,20 @@
 ---
-title: "Hoofdstuk 4: Lineaire Abstracte Datatypes"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 4
-tags:
- - AD1
- - H4
- - stack
- - queue
- - priority-queue
- - heap
+publish: true
 aliases:
- - Hoofdstuk 4
- - Lineaire ADTs
+  - Hoofdstuk 4
+  - Lineaire ADTs
+title: "Hoofdstuk 4: Lineaire Abstracte Datatypes"
+created: 2026-11-24T14:27:16.426Z
+modified: 2026-12-10T12:13:36.432Z
+tags:
+  - AD1
+  - H4
+  - stack
+  - queue
+  - priority-queue
+  - heap
 ---
+
 
 Vorige: [[03 - Hoofdstuk 3 - Lineaire Datastructuren]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[05 - Hoofdstuk 5 - Sorteren]]
 

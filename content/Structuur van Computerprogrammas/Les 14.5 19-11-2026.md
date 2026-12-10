@@ -1,15 +1,16 @@
 ---
-title: "Les 14.5 — Variabele Ariteit, Apply & Objectgericht Programmeren (H10)"
-vak: "Structuur van Computerprogramma's"
-les: 14.5
-datum: 2026-11-19
+publish: true
+title: Les 14.5 — Variabele Ariteit, Apply & Objectgericht Programmeren (H10)
+created: 2026-11-19T10:06:13.899Z
+modified: 2026-12-10T12:13:36.458Z
 tags:
- - structuur-van-computerprogrammas
- - scheme
- - OOP
- - closures
- - apply
+  - structuur-van-computerprogrammas
+  - scheme
+  - OOP
+  - closures
+  - apply
 ---
+
 
 > [!tip] Studietip
 > Herhaal **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 (Hogere-orde procedures & fixpunten)]]** grondig als basis voor dit hoofdstuk!

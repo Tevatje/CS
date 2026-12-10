@@ -1,14 +1,16 @@
 ---
+publish: true
 title: "Studiegids: Structuur van Computerprogramma's"
-vak: Structuur van Computerprogramma's
-type: gids
+created: 2026-10-09T09:25:34.581Z
+modified: 2026-12-10T12:13:36.457Z
 tags:
- - structuur-van-computerprogrammas
- - unief
- - studiegids
- - scheme
- - sicp
+  - structuur-van-computerprogrammas
+  - unief
+  - studiegids
+  - scheme
+  - sicp
 ---
+
 
 Deze gids is een volledige, stapsgewijze handleiding gebaseerd op de eerste vijf lessen van het vak. Het is ontworpen om je niet alleen de theorie te geven, maar ook om te dienen als referentiewerk tijdens het studeren en programmeren.
 

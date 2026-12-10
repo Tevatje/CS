@@ -1,20 +1,21 @@
 ---
-title: "Les 6 – Indirecte recursie en overzicht procedures vs. processen (deel 2, H4)"
-vak: Structuur van Computerprogramma's
-les: 6
-datum: 2026-10-08
+publish: true
+title: Les 6 – Indirecte recursie en overzicht procedures vs. processen (deel 2, H4)
+created: 2026-11-09T11:01:37.281Z
+modified: 2026-12-10T12:13:36.461Z
 tags:
- - structuur-van-computerprogrammas
- - hoorcollege
- - scheme
- - recursie
- - iteratie
- - procedures-vs-processen
+  - structuur-van-computerprogrammas
+  - hoorcollege
+  - scheme
+  - recursie
+  - iteratie
+  - procedures-vs-processen
 ---
+
 
 ## 1. Directe vs. indirecte recursie
 
-![[Pasted image 20261008142823.png]]
+![[PICS/Pasted image 20261008142823.png]]
 
 > [!abstract] Kern
 > Soms gaat een recursieve oproep **via een andere procedure**.
@@ -60,7 +61,7 @@ Voorbeeld van de uitvoering van `(my-even? 3)`:
 
 ## 2. Procedures vs. processen: overzicht
 
-![[Pasted image 20261008142838.png]]
+![[PICS/Pasted image 20261008142838.png]]
 
 Het schema bestaat uit **twee niveaus**:
 

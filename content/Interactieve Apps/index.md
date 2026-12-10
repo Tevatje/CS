@@ -1,10 +1,14 @@
 ---
-title: "Interactieve Apps & Labs"
+publish: true
+title: Interactieve Apps & Labs
 description: Alle interactieve samenvattingen, visualisaties, checklists en oefenlabs op één plek
+created: 2026-12-10T12:03:26.696Z
+modified: 2026-12-10T12:13:36.450Z
 tags:
   - interactief
   - VUB
 ---
+
 
 Hier vind je alle **interactieve studietools, visualisaties, checklists en zelftests** van deze kennisbank overzichtelijk bij elkaar. Je kunt elke tool **binnen Quartz** bekijken of met één klik **op volledig scherm** openen.
 

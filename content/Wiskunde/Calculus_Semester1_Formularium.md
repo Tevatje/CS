@@ -1,4 +1,5 @@
 ---
+publish: true
 title: "Formularium Calculus — Semester 1"
 description: Compact naslagwerk voor Limieten, Continuïteit, Afgeleiden, Integralen en Differentiaalvergelijkingen
 vak: "Wiskunde (Calculus)"

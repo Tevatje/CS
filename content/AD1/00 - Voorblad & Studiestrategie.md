@@ -1,17 +1,19 @@
 ---
-title: "Algoritmen en Datastructuren 1 — Voorblad & Studiestrategie"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-taal: "Nederlands / R7RS Scheme"
-tags:
- - AD1
- - MOC
- - studiestrategie
- - obsidian
+publish: true
 aliases:
- - Voorblad
- - AD1 Overzicht
- - Studiestrategie
+  - Voorblad
+  - AD1 Overzicht
+  - Studiestrategie
+title: Algoritmen en Datastructuren 1 — Voorblad & Studiestrategie
+created: 2026-11-24T14:25:44.038Z
+modified: 2026-12-10T12:13:36.430Z
+tags:
+  - AD1
+  - MOC
+  - studiestrategie
+  - obsidian
 ---
+
 
 > **Volledige Obsidian Kennisbank (Hoofdstuk 1 t/m 7)** 
 > *Gebaseerd op de Nederlandstalige collegeslides (Hoofdstuk 1–7), het handboek "Algorithms and Data Structures in Scheme" (Wolfgang De Meuter & Jens Nicolay) en de R7RS-standaard.*

@@ -1,17 +1,18 @@
 ---
-title: "Volledige Studiecursus AD1 (Hoofdstuk 1–7) — All-in-One"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-doelgroep: "Eerste keer studeren — volledig zelfstandig te lezen"
-taal: "Nederlands / R7RS Scheme"
-tags:
- - AD1
- - studieboek
- - all-in-one
- - obsidian
+publish: true
 aliases:
- - Volledige Studiecursus AD1
- - AD1 All-in-One
+  - Volledige Studiecursus AD1
+  - AD1 All-in-One
+title: Volledige Studiecursus AD1 (Hoofdstuk 1–7) — All-in-One
+created: 2026-11-24T14:33:45.929Z
+modified: 2026-12-10T12:13:36.443Z
+tags:
+  - AD1
+  - studieboek
+  - all-in-one
+  - obsidian
 ---
+
 
 > [!TIP] Welkom bij dit All-in-One Studieboek!
 > Dit document is speciaal geschreven om de leerstof **voor de allereerste keer** grondig en intuïtief te bestuderen. Alles zit in één overzichtelijk Obsidian-bestand:

@@ -1,16 +1,16 @@
 ---
+publish: true
 title: Propositielogica – Afleidingen
-vak: Logica en formele systemen
-docent: Prof. dr. Doryan Temmerman
-academiejaar: 2026-2027
-hoofdstuk: 2.5
+created: 2026-10-13T11:19:19.769Z
+modified: 2026-12-10T12:13:36.451Z
 tags:
- - unief
- - logica
- - propositielogica
- - natuurlijke-deductie
- - samenvatting
+  - unief
+  - logica
+  - propositielogica
+  - natuurlijke-deductie
+  - samenvatting
 ---
+
 
 > [!abstract] In één zin
 > Bij [[Propositielogica - Semantiek en Geldig gevolg|geldig gevolg]] controleerden we gevolgtrekkingen **semantisch** (waarheidstabellen, tableaus, $\Sigma \models \varphi$). Nu werken we **syntactisch**: we **leiden de conclusie af** uit de aannames met puur formele regels ($\Sigma \vdash \varphi$).

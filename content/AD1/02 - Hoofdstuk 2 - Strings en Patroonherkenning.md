@@ -1,18 +1,20 @@
 ---
-title: "Hoofdstuk 2: Strings en Patroonherkenning"
-vak: "Algoritmen en Datastructuren 1 (AD1)"
-hoofdstuk: 2
-tags:
- - AD1
- - H2
- - strings
- - QuickSearch
- - KMP
- - pattern-matching
+publish: true
 aliases:
- - Hoofdstuk 2
- - Strings en Patroonherkenning
+  - Hoofdstuk 2
+  - Strings en Patroonherkenning
+title: "Hoofdstuk 2: Strings en Patroonherkenning"
+created: 2026-11-24T14:25:46.531Z
+modified: 2026-12-10T12:13:36.431Z
+tags:
+  - AD1
+  - H2
+  - strings
+  - QuickSearch
+  - KMP
+  - pattern-matching
 ---
+
 
 Vorige: [[01 - Hoofdstuk 1 - Inleiding]] | [[00 - Voorblad & Studiestrategie|Voorblad]] |Volgende: [[03 - Hoofdstuk 3 - Lineaire Datastructuren]]
 

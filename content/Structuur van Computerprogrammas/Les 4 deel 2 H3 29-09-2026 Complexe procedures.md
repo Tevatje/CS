@@ -1,17 +1,18 @@
 ---
+publish: true
 title: "Les 4 (deel 2) – H3: Complexe procedures"
-vak: Structuur van Computerprogramma's
-les: 4
-datum: 2026-09-29
+created: 2026-11-09T11:01:50.939Z
+modified: 2026-12-10T12:13:36.460Z
 tags:
- - structuur-van-computerprogrammas
- - hoorcollege
- - scheme
- - if-cond
- - recursie
- - lokale-definities
- - debuggen
+  - structuur-van-computerprogrammas
+  - hoorcollege
+  - scheme
+  - if-cond
+  - recursie
+  - lokale-definities
+  - debuggen
 ---
+
 
 Een programma kan beslissingen nemen door middel van `if`- en `cond`-expressies.
 
