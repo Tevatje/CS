@@ -20,8 +20,6 @@ Vorige: [[04 - Hoofdstuk 4 - Lineaire ADTs]] | [[00 - Voorblad & Studiestrategie
 
 ---
 
-# Hoofdstuk 5: Sorteren
-
 > [!NOTE] Doel van Hoofdstuk 5
 > We ordenen records volgens een totale orde `<<?` op hun sleutelvelden. We analyseren trage ($O(n^2)$), snelle comparatieve ($O(n \log n)$) en lineaire niet-comparatieve ($O(n)$) sorteeralgoritmen — en bewijzen waarom **geen enkel comparatief algoritme sneller kan dan $\Omega(n \log n)$**.
 

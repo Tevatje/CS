@@ -15,8 +15,6 @@ aliases:
 
 ---
 
-# ⚡ Master Cheatsheet — AD1 (Hoofdstuk 1 t/m 7)
-
 ---
 
 ## 1. Complexiteitsanalyse & Wiskundige Formules (H1, H4, H5)

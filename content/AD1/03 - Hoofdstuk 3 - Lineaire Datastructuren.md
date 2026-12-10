@@ -18,8 +18,6 @@ Vorige: [[02 - Hoofdstuk 2 - Strings en Patroonherkenning]] | [[00 - Voorblad & 
 
 ---
 
-# Hoofdstuk 3: Lineaire Datastructuren
-
 > [!NOTE] Doel van Hoofdstuk 3
 > We onderzoeken datastructuren waarvan de elementen **lineair in het geheugen** georganiseerd zijn: van Scheme's gebrekkige "naakte" lijsten en vectoren tot **4 implementaties van positionele lijsten**, **alternatieve positioneringsmodellen**, **geoptimaliseerd zoeken** (Sentinel & Binary Search) en **ringen**.
 

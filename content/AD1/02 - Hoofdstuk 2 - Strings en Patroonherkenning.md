@@ -18,8 +18,6 @@ Vorige: [[01 - Hoofdstuk 1 - Inleiding]] | [[00 - Voorblad & Studiestrategie|Voo
 
 ---
 
-# Hoofdstuk 2: Strings en Patroonherkenning
-
 > [!NOTE] Doel van Hoofdstuk 2
 > We bestuderen hoe tekst (strings) wordt voorgesteld in Scheme en hoe we zo efficiënt mogelijk een patroon $p$ zoeken in een tekst $t$: via **Brutekracht**, **QuickSearch** (snelst in de praktijk) en **Knuth-Morris-Pratt** (gegarandeerd lineair in het slechtste geval).
 

@@ -13,7 +13,6 @@ aliases:
   - Studiestrategie
 ---
 
-# Algoritmen en Datastructuren 1 (AD1)
 > **Volledige Obsidian Kennisbank (Hoofdstuk 1 t/m 7)**  
 > *Gebaseerd op de Nederlandstalige collegeslides (Hoofdstuk 1–7), het handboek "Algorithms and Data Structures in Scheme" (Wolfgang De Meuter & Jens Nicolay) en de R7RS-standaard.*
 

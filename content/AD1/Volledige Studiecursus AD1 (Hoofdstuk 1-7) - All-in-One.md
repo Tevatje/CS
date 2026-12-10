@@ -13,8 +13,6 @@ aliases:
   - AD1 All-in-One
 ---
 
-# 📘 Algoritmen en Datastructuren 1 — Volledige Studiecursus (H1–H7)
-
 > [!TIP] Welkom bij dit All-in-One Studieboek!
 > Dit document is speciaal geschreven om de leerstof **voor de allereerste keer** grondig en intuïtief te bestuderen. Alles zit in één overzichtelijk Obsidian-bestand:
 > - **Geen sprongen**: elk concept start bij de *intuïtie* ("waarom bestaat dit?") voordat we naar de wiskunde of code gaan.

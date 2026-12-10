@@ -1,3 +1,12 @@
+---
+title: "Samenvatting Algo & Data — Code & Implementaties"
+vak: "Algoritmen en Datastructuren 1 (AD1)"
+tags:
+  - AD1
+  - samenvatting
+  - scheme
+---
+
 Omwille van het feit dat er veel code is in dit onderdeel o.a. van algoritmen en datastructuren, ga ik de verwerking van code hier doen.
 
 ---

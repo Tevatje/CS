@@ -19,8 +19,6 @@ Vorige: [[06 - Hoofdstuk 6 - Bomen]] | [[00 - Voorblad & Studiestrategie|Voorbla
 
 ---
 
-# Hoofdstuk 7: Hashing
-
 > [!NOTE] Doel van Hoofdstuk 7
 > Om de $\Omega(\log n)$-barrière van boom-gebaseerde dictionaries te doorbreken naar **$O(1)$**, veralgemenen we het idee van directe vector-indexering naar willekeurige sleutels via **hashfuncties** en **collision resolution strategieën**.
 

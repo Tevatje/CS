@@ -15,8 +15,6 @@ aliases:
 
 ---
 
-# 📖 Woordenlijst (Glossary) — Algoritmen en Datastructuren 1
-
 > [!TIP] Hoe gebruik je deze woordenlijst?
 > Alle kernbegrippen uit **Hoofdstuk 1 t/m 7** staan hier **thematisch per hoofdstuk** én **alfabetisch** gegroepeerd, telkens met Engelse vakterm, exacte definitie uit de cursus en link naar het bijhorende hoofdstuk. Gebruik in Obsidian `Cmd/Ctrl + F` (of de Quick Switcher `Cmd/Ctrl + O`) om direct naar elk begrip te springen.
 

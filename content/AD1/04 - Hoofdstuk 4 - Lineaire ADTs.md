@@ -18,8 +18,6 @@ Vorige: [[03 - Hoofdstuk 3 - Lineaire Datastructuren]] | [[00 - Voorblad & Studi
 
 ---
 
-# Hoofdstuk 4: Lineaire Abstracte Datatypes
-
 > [!NOTE] Lineaire Datastructuren (H3) vs. Lineaire ADT's (H4)
 > In H3 was de **opslag in het geheugen** lineair (vectoren, gelinkte knopen). In H4 bestuderen we ADT's die een **lineair gedrag** vertonen (Stacks, Queues, Priority Queues) — hun onderliggende implementatie hoeft echter *niet* per se lineair te zijn (bv. Heaps = bomen voor Priority Queues!).
 

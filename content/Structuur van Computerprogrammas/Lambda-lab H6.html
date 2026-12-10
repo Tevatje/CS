@@ -1,0 +1,1103 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lambda-lab H6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: één leeskolom (68ch) binnen een 980px-pagina; elk concept is een "station" met uitleg + een labo-paneel; omgevingen getekend als gelijnde kladblaadjes. */
+:root{
+  --bg:#F4F6FB; --sheet:#FFFFFF; --ink:#17203B; --muted:#56607D; --rule:#D7DCEA;
+  --accent:#2B46CF; --accent-ink:#FFFFFF; --accent-soft:#E4E8FD;
+  --mark:rgba(255,214,10,.42); --line:#E2E7F3; --margin:#F1B9BE;
+  --ok:#1B7A4D; --ok-soft:#DFF2E7; --err:#B72F39; --err-soft:#FBE5E6;
+  --c1:#2B46CF; --c2:#A2359D; --c3:#0D7C76; --c4:#AE560A;
+  --code-bg:#ECEFF7; --paren:#98A0BA; --shadow:rgba(23,32,59,.16);
+  --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-code:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F121B; --sheet:#171B28; --ink:#E5E8F3; --muted:#9AA2BD; --rule:#2B3146;
+    --accent:#8FA2FF; --accent-ink:#0F121B; --accent-soft:#222A4B;
+    --mark:rgba(255,200,40,.26); --line:#21273A; --margin:#5B2F37;
+    --ok:#5BCB93; --ok-soft:#163225; --err:#FF7C83; --err-soft:#3A1C21;
+    --c1:#8FA2FF; --c2:#E08ADB; --c3:#52D1C7; --c4:#F2A75C;
+    --code-bg:#131725; --paren:#5E6785; --shadow:rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F121B; --sheet:#171B28; --ink:#E5E8F3; --muted:#9AA2BD; --rule:#2B3146;
+  --accent:#8FA2FF; --accent-ink:#0F121B; --accent-soft:#222A4B;
+  --mark:rgba(255,200,40,.26); --line:#21273A; --margin:#5B2F37;
+  --ok:#5BCB93; --ok-soft:#163225; --err:#FF7C83; --err-soft:#3A1C21;
+  --c1:#8FA2FF; --c2:#E08ADB; --c3:#52D1C7; --c4:#F2A75C;
+  --code-bg:#131725; --paren:#5E6785; --shadow:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.6;padding-inline:20px}
+.wrap{max-width:980px;margin-inline:auto;padding-block:40px 96px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.012em}
+h1{font-size:clamp(2.3rem,6.2vw,3.7rem);font-weight:750}
+h2{font-size:clamp(1.7rem,3.8vw,2.3rem);font-weight:720}
+h3{font-size:1.18rem;font-weight:660}
+p{margin:0}
+a{color:var(--accent)}
+code{font-family:var(--font-code);font-size:.86em;background:var(--code-bg);padding:.08em .32em;border-radius:5px}
+.eyebrow{font-family:var(--font-code);font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.prose{max-width:68ch;display:grid;gap:12px}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* nav */
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:-20px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.toc-in{max-width:980px;margin-inline:auto;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.toc a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:4px 10px;border-radius:999px}
+.toc a:hover{color:var(--ink);background:var(--code-bg)}
+.toc a[aria-current="true"]{color:var(--accent-ink);background:var(--accent)}
+.toc .brand{font-family:var(--font-display);font-weight:750;color:var(--ink);font-size:1rem;padding-left:0;margin-right:6px}
+@media (max-width:640px){.toc{position:static}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:24px 36px}
+.hero-text{display:grid;gap:16px;min-width:0}
+.lead{font-size:1.2rem;max-width:56ch}
+.lead-sub{color:var(--muted);max-width:56ch}
+.repl{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden;min-width:0;box-shadow:0 18px 40px -28px var(--shadow)}
+.repl-head{font-family:var(--font-code);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 14px;border-bottom:1px solid var(--rule)}
+.repl pre{border-radius:0;background:transparent}
+.prompt{color:var(--accent);font-weight:600}
+.out{color:var(--c4)}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+
+.mapgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+@media (max-width:760px){.mapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.mapgrid{grid-template-columns:1fr}}
+.mapcard{display:grid;gap:6px;align-content:start;text-decoration:none;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;min-width:0;transition:border-color .15s,transform .15s}
+.mapcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mapcard b{font-family:var(--font-display);font-size:1.08rem;font-weight:680}
+.mapcard span{font-size:.92rem;color:var(--muted)}
+.mapcard .sec{font-family:var(--font-code);font-size:.72rem;color:var(--accent);letter-spacing:.05em}
+.mapcard code{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.maptitle{font-size:1.05rem;font-weight:700;margin-top:6px}
+
+/* stations */
+.station{display:grid;gap:20px;padding-block:56px;border-top:1px solid var(--rule);scroll-margin-top:64px}
+.gist{font-size:1.22rem;max-width:62ch}
+.analogy{max-width:66ch}
+.analogy b{color:var(--c3)}
+.trap{background:var(--err-soft);border-radius:12px;padding:14px 18px;max-width:72ch;display:grid;gap:6px}
+.trap > b{color:var(--err);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;font-family:var(--font-code)}
+.lab{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:20px;display:grid;gap:16px;min-width:0}
+.lab-head{display:grid;gap:4px}
+.lab-kicker{font-family:var(--font-code);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}
+.split > *{min-width:0}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+.field{display:grid;gap:4px;min-width:0}
+.field label,.field .lbl{font-size:.78rem;color:var(--muted);font-family:var(--font-code)}
+select,input[type="number"],input[type="text"]{font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:7px 10px;max-width:100%}
+input[type="number"]{width:5.5rem}
+input[type="text"]{width:min(100%,20rem)}
+input[type="range"]{accent-color:var(--accent);width:min(100%,16rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.9rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip code{background:transparent;padding:0;color:inherit}
+.btn{font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:9px;padding:7px 14px;cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--muted)}
+
+/* code */
+pre.code{margin:0;background:var(--code-bg);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--font-code);font-size:.86rem;line-height:1.6;color:var(--ink);tab-size:2}
+pre.code code{background:none;padding:0;font-size:inherit}
+.tk-kw{color:var(--accent);font-weight:600}
+.tk-num{color:var(--c4)}
+.tk-str{color:var(--c3)}
+.tk-com{color:var(--muted);font-style:italic}
+.tk-par{color:var(--paren)}
+.tag{border-radius:4px;padding:0 2px;font-weight:600}
+.tag .tk-par,.tag .tk-kw,.tag .tk-num,.tag .tk-str{color:inherit}
+.tag.c1{color:var(--c1);background:color-mix(in srgb,var(--c1) 13%,transparent)}
+.tag.c2{color:var(--c2);background:color-mix(in srgb,var(--c2) 13%,transparent)}
+.tag.c3{color:var(--c3);background:color-mix(in srgb,var(--c3) 13%,transparent)}
+.tag.mk{color:var(--ink);background:var(--mark)}
+.ln{display:block;margin-inline:-16px;padding-inline:16px;border-left:3px solid transparent}
+.ln.on{background:var(--mark);border-left-color:var(--c4)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sw.c1{background:var(--c1)} .sw.c2{background:var(--c2)} .sw.c3{background:var(--c3)}
+.equiv{font-family:var(--font-display);font-size:1.6rem;color:var(--muted);align-self:center;justify-self:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+@media (max-width:640px){.pair{grid-template-columns:1fr}.equiv{transform:rotate(90deg)}}
+
+/* tables */
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums}
+.tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:.8rem;padding:6px 10px;border-bottom:1px solid var(--rule)}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl tr.stop td{color:var(--muted);font-style:italic}
+.tbl tr.gap td{color:var(--muted);text-align:center}
+.result{font-family:var(--font-code);font-size:1.15rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.result .arr{color:var(--accent);font-weight:700}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--accent-soft);border-radius:999px;padding:4px 12px;font-size:.88rem;justify-self:start}
+.status{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:700;justify-self:start}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.bad{background:var(--err-soft);color:var(--err)}
+
+/* stepper */
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st-count{font-family:var(--font-code);font-size:.82rem;color:var(--muted);min-width:7.5rem;text-align:center}
+.stage{font-family:var(--font-code);font-size:1.02rem;background:var(--code-bg);border-radius:10px;padding:16px;overflow-x:auto;white-space:pre;line-height:1.7}
+.step-text{max-width:64ch}
+.lives{display:flex;flex-wrap:wrap;gap:8px}
+.life{font-size:.85rem;padding:4px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--muted)}
+.life.on{background:var(--mark);color:var(--ink);border-color:transparent;font-weight:700}
+
+/* factory */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,.7fr);gap:10px;align-items:center}
+.node{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:12px;display:grid;gap:6px;min-width:0}
+.node pre.code{background:var(--code-bg);font-size:.8rem;padding:10px 12px}
+.node-label{font-family:var(--font-code);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.node.final{text-align:center}
+.bignum{font-family:var(--font-display);font-size:2.4rem;font-weight:750;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.arrowlbl{display:grid;justify-items:center;gap:2px;font-family:var(--font-code);font-size:.74rem;color:var(--muted);text-align:center}
+.arrowlbl .a{font-size:1.4rem;color:var(--accent);line-height:1}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.arrowlbl .a{transform:rotate(90deg)}}
+
+/* sheets (omgevingen) */
+.sheets{display:flex;flex-direction:column;gap:4px}
+.sheet{position:relative;border:1px solid var(--rule);border-radius:8px;padding:6px 12px 8px 42px;font-family:var(--font-code);font-size:.86rem;line-height:26px;
+  background-color:var(--sheet);
+  background-image:linear-gradient(to right,transparent 30px,var(--margin) 30px,var(--margin) 31px,transparent 31px),repeating-linear-gradient(to bottom,transparent 0,transparent 25px,var(--line) 25px,var(--line) 26px);
+  background-position:0 0,0 6px}
+.sheet.top{box-shadow:0 10px 24px -16px var(--shadow)}
+.sheet.new{border-color:var(--c4)}
+.sheet-title{font-family:var(--font-body);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bind{display:flex;gap:8px}
+.bind .arrow{color:var(--muted)}
+.bind.nw .bv,.bind.nw .bn{background:var(--mark);border-radius:3px;padding:0 3px}
+.lookup{font-size:.72rem;color:var(--muted);padding-left:42px;line-height:1.3}
+.pending{display:grid;gap:6px;background:var(--bg);border:1px dashed var(--rule);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.pending .row{font-family:var(--font-code);font-size:.86rem;display:flex;gap:8px;flex-wrap:wrap}
+.pending .ok{color:var(--ok);font-weight:700}
+.pending .bad{color:var(--err);font-weight:700}
+.errline{font-family:var(--font-code);font-size:.84rem;color:var(--err);background:var(--err-soft);border-radius:8px;padding:8px 10px}
+.okline{font-family:var(--font-code);font-size:.9rem;color:var(--ok);background:var(--ok-soft);border-radius:8px;padding:8px 10px}
+
+/* zero */
+.zrows{display:grid;gap:6px}
+.zrow{display:grid;grid-template-columns:1.6rem minmax(0,1fr) minmax(0,15rem);gap:12px;align-items:center}
+.zi{font-family:var(--font-code);font-size:.78rem;color:var(--muted);text-align:right}
+.ztrack{position:relative;height:18px;background:var(--code-bg);border-radius:9px}
+.zbar{position:absolute;top:3px;bottom:3px;background:var(--accent);border-radius:6px;min-width:4px}
+.zmid{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--sheet);border:2px solid var(--ink)}
+.zroot{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--c3);margin-left:-1px}
+.ztxt{font-size:.8rem;line-height:1.35;min-width:0}
+.ztxt code{font-size:.76rem}
+.zaxis{position:relative;height:1.5rem;margin-left:calc(1.6rem + 12px);margin-right:calc(15rem + 12px);font-family:var(--font-code);font-size:.74rem;color:var(--muted)}
+.zaxis span{position:absolute;top:2px;transform:translateX(-50%);white-space:nowrap}
+.zaxis span.root{color:var(--c3);font-weight:600}
+.zaxis span.lo{transform:none}
+.zaxis span.hi{transform:translateX(-100%)}
+@media (max-width:640px){.zrow{grid-template-columns:1.4rem minmax(0,1fr)}.ztxt{grid-column:2}.zaxis{margin-left:calc(1.4rem + 12px);margin-right:0}}
+
+/* chart */
+.chart-wrap{position:relative}
+.chart-wrap svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--font-code);font-size:.76rem;padding:4px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
+details summary{cursor:pointer;color:var(--accent);font-size:.92rem}
+details[open] summary{margin-bottom:8px}
+
+/* lijsten */
+.cells{display:flex;flex-wrap:wrap;gap:10px}
+.cell{display:grid;justify-items:center;gap:4px}
+.box{min-width:3rem;padding:7px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--rule);font-family:var(--font-code);font-size:.92rem;text-align:center;font-variant-numeric:tabular-nums}
+.box.out{background:var(--accent-soft);border-color:transparent;font-weight:600}
+.box.zero{border-style:dashed}
+.box.drop{opacity:.4;text-decoration:line-through}
+.box.empty{visibility:hidden}
+.via{font-family:var(--font-code);font-size:.72rem;color:var(--muted);text-align:center}
+.via.yes{color:var(--ok);font-weight:600}
+.via.no{color:var(--err);font-weight:600}
+.steps-list{display:grid;gap:4px;font-family:var(--font-code);font-size:.86rem}
+.steps-list div{display:flex;gap:10px;flex-wrap:wrap}
+.steps-list .n{color:var(--muted);min-width:4.5rem}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pipe .stage-chip{font-family:var(--font-code);font-size:.85rem;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:6px 10px}
+.pipe .op{font-family:var(--font-code);font-size:.78rem;color:var(--accent);font-weight:600}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.pick{grid-template-columns:1fr}}
+.pick > div{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--sheet)}
+.pick .q{font-size:.95rem}
+.pick .ans{font-family:var(--font-code);font-weight:600;color:var(--accent);font-size:1.1rem}
+.pick .meta{font-size:.85rem;color:var(--muted)}
+
+.cmp td:first-child{font-family:var(--font-code);font-weight:600;white-space:nowrap}
+
+/* quiz */
+.quiz{display:grid;gap:8px}
+.scorebar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.score{font-family:var(--font-display);font-size:1.3rem;font-weight:700}
+.qq{display:grid;gap:10px;padding-block:22px;border-bottom:1px solid var(--rule)}
+.qq h3{font-family:var(--font-body);font-size:1.05rem;font-weight:700}
+.qq .num{font-family:var(--font-code);color:var(--accent);margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.opt{font:inherit;font-size:.95rem;text-align:left;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;cursor:pointer;min-width:0;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.code{font-family:var(--font-code);font-size:.82rem}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--err-soft);border-color:var(--err)}
+.why{max-width:70ch;font-size:.95rem}
+.why b.ok{color:var(--ok)} .why b.bad{color:var(--err)}
+
+footer{padding-top:40px;border-top:1px solid var(--rule);color:var(--muted);font-size:.9rem;display:grid;gap:6px}
+
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.mapcard{transition:none}.mapcard:hover{transform:none}}
+</style>
+
+<nav class="toc" aria-label="Inhoud">
+  <div class="toc-in">
+    <a href="#top" class="brand">λ-lab H6</a>
+    <a href="#meegeven">Meegeven</a>
+    <a href="#lambda">lambda</a>
+    <a href="#teruggeven">Teruggeven</a>
+    <a href="#let">let</a>
+    <a href="#benaderen">Benaderen</a>
+    <a href="#lijsten">Lijsten</a>
+    <a href="#test">Test jezelf</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Structuur van computerprogramma's · Hoofdstuk 6</p>
+    <h1>Een procedure is gewoon een waarde.</h1>
+    <p class="lead">Dat is het hele hoofdstuk in één zin. Een getal kan je een naam geven, meegeven aan een procedure of teruggeven als resultaat. In Scheme kan dat ook met een procedure. Alles in H6 volgt daaruit.</p>
+    <p class="lead-sub">Op deze pagina zie je elk idee gebeuren. Verander de invoer, klik door de stappen en kijk wat Scheme doet.</p>
+  </div>
+  <div class="repl">
+    <div class="repl-head">REPL</div>
+    <pre class="code" data-repl>> (define getal 5)
+> (define verdubbel (lambda (x) (* 2 x)))
+> getal
+5
+> verdubbel
+#&lt;procedure:verdubbel&gt;
+> (verdubbel getal)
+10</pre>
+  </div>
+</header>
+
+<section aria-labelledby="map-title" class="prose" style="max-width:none">
+  <p id="map-title" class="maptitle">Wat kan je met een waarde doen? Elk antwoord is een stuk van H6.</p>
+  <div class="mapgrid">
+    <a class="mapcard" href="#meegeven"><span class="sec">6.1</span><b>Meegeven</b><span>aan een andere procedure</span><code>(sum 5 9 square plus-one)</code></a>
+    <a class="mapcard" href="#lambda"><span class="sec">6.2</span><b>Maken zonder naam</b><span>met lambda</span><code>(lambda (x) (* 2 x))</code></a>
+    <a class="mapcard" href="#teruggeven"><span class="sec">6.2 en 6.5</span><b>Teruggeven</b><span>als resultaat van een procedure</span><code>(maak-schaler 3)</code></a>
+    <a class="mapcard" href="#let"><span class="sec">6.3</span><b>Tijdelijk een naam geven</b><span>met let, let* en letrec</span><code>(let ((y (square x))) …)</code></a>
+    <a class="mapcard" href="#benaderen"><span class="sec">6.4</span><b>Benaderen</b><span>nulpunten en dekpunten zoeken</span><code>(fixpoint cos)</code></a>
+    <a class="mapcard" href="#lijsten"><span class="sec">6.6</span><b>Lijsten verwerken</b><span>map, filter en accumulate</span><code>(map square lst)</code></a>
+  </div>
+</section>
+
+<!-- ============ 1. MEEGEVEN ============ -->
+<section class="station" id="meegeven" aria-labelledby="h-meegeven">
+  <p class="eyebrow">6.1 · Procedures meegeven</p>
+  <h2 id="h-meegeven">Het gat in het patroon</h2>
+  <p class="gist">Als vier procedures bijna hetzelfde zijn, schrijf je het patroon één keer en laat je een gat open waar ze verschillen. In dat gat steek je een procedure.</p>
+  <p class="analogy"><b>Vergelijk het met een invulformulier.</b> <code>sum</code> zegt: "begin bij a, doe ___ met het getal, ga naar het ___ getal, stop na b, en tel alles op." De lege vakjes vul je in met een procedure, zoals <code>square</code> of <code>plus-one</code>.</p>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Labo</span><h3>Kies wat je in de gaten steekt</h3></div>
+    <div class="controls">
+      <div class="field"><label for="sum-term">term: wat tel je op?</label>
+        <select id="sum-term"><option value="id">id  (x)</option><option value="square" selected>square  (x²)</option><option value="cube">cube  (x³)</option><option value="double">double  (2x)</option></select></div>
+      <div class="field"><label for="sum-next">next: hoe ga je verder?</label>
+        <select id="sum-next"><option value="plus-one" selected>plus-one  (+1)</option><option value="plus-two">plus-two  (+2)</option><option value="plus-four">plus-four  (+4)</option></select></div>
+      <div class="field"><label for="sum-a">a</label><input id="sum-a" type="number" value="5" min="0" max="20"></div>
+      <div class="field"><label for="sum-b">b</label><input id="sum-b" type="number" value="9" min="0" max="30"></div>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:10px;align-content:start">
+        <span class="lab-kicker">De oproep</span>
+        <pre class="code" id="sum-call"></pre>
+        <span class="lab-kicker">Het patroon (één keer geschreven)</span>
+        <pre class="code" id="sum-def"></pre>
+        <p id="sum-fill" class="muted" style="font-size:.92rem"></p>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <span class="lab-kicker">Wat sum doet, stap voor stap</span>
+        <div class="scroll" id="sum-table"></div>
+        <pre class="code" id="sum-expand"></pre>
+        <div class="result" id="sum-result"></div>
+        <span class="badge" id="sum-badge"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p>In <code>(sum 5 9 square plus-one)</code> geef je <code>square</code> mee, zonder haakjes. Dat is de procedure zelf. Schrijf je <code>(square 5)</code>, dan roep je ze op en geef je het getal 25 mee. Dan kan <code>sum</code> er niets meer mee: het verwacht iets dat het zelf kan oproepen.</p>
+  </div>
+</section>
+
+<!-- ============ 2. LAMBDA ============ -->
+<section class="station" id="lambda" aria-labelledby="h-lambda">
+  <p class="eyebrow">6.2 · Anonieme procedures</p>
+  <h2 id="h-lambda">lambda: een procedure zonder naam</h2>
+  <p class="gist"><code>(lambda (x) (* 2 x))</code> betekent: de procedure die x neemt en 2 keer x teruggeeft. Ze krijgt geen naam, omdat je ze meteen gebruikt.</p>
+  <p class="analogy"><b>Vergelijk het met wiskunde.</b> Daar schrijf je ook <i>x ↦ 2x</i> zonder de functie eerst f te noemen. Het woord lambda speelt de rol van die pijl ↦.</p>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Vertaaltabel</span><h3>Lees een lambda als wiskunde</h3></div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Scheme</th><th>Wiskunde</th><th>In woorden</th></tr></thead>
+        <tbody>
+          <tr><td><code>(lambda (x) (* 2 x))</code></td><td>x ↦ 2x</td><td>neem x, geef 2 keer x</td></tr>
+          <tr><td><code>(lambda (x y) (+ x (square y)))</code></td><td>(x, y) ↦ x + y²</td><td>neem x en y, geef x plus y kwadraat</td></tr>
+          <tr><td><code>(lambda (x) (/ 1 (* x (+ x 2))))</code></td><td>x ↦ 1 / (x(x+2))</td><td>de pi-term uit de les</td></tr>
+          <tr><td><code>(lambda (n) (= n 0))</code></td><td>n ↦ (n = 0?)</td><td>neem n, zeg of het nul is</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Syntactische suiker</span><h3>Er bestaat maar één define</h3></div>
+    <p class="step-text">De korte schrijfwijze uit hoofdstuk 2 is een afkorting. Scheme maakt er zelf een lambda van. De kleuren tonen welk stuk waarheen gaat.</p>
+    <div class="pair">
+      <pre class="code" data-hl>(define ({{c1:double}} {{c2:x}})
+  {{c3:(* 2 x)}})</pre>
+      <span class="equiv" aria-label="is hetzelfde als">≡</span>
+      <pre class="code" data-hl>(define {{c1:double}}
+  (lambda ({{c2:x}})
+    {{c3:(* 2 x)}}))</pre>
+    </div>
+    <div class="legend"><span><i class="sw c1"></i>naam</span><span><i class="sw c2"></i>parameters</span><span><i class="sw c3"></i>body</span></div>
+  </div>
+
+  <div class="lab" id="lam-lab">
+    <div class="lab-head"><span class="lab-kicker">Stap voor stap</span><h3>Wat doet Scheme met <code>((lambda (x) (* 2 x)) 5)</code>?</h3></div>
+    <div class="lives" id="lam-lives"><span class="life">1 · Opschrijven</span><span class="life">2 · Evalueren</span><span class="life">3 · Oproepen</span></div>
+    <div class="stage" id="lam-stage"></div>
+    <div id="lam-frame"></div>
+    <p class="step-text" id="lam-text"></p>
+    <div class="stepbar"><button class="btn st-prev" type="button">← Vorige</button><span class="st-count" aria-live="polite"></span><button class="btn btn-primary st-next" type="button">Volgende stap →</button><button class="btn btn-ghost st-reset" type="button">Opnieuw</button></div>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p>Een lambda alleen roept niets op. <code>(lambda (x) (* 2 x))</code> geeft <code>#&lt;procedure&gt;</code>. Pas met haakjes eromheen en een argument erbij wordt ze opgeroepen: <code>((lambda (x) (* 2 x)) 5)</code> geeft 10.</p>
+    <p>Een lambda kent ook haar eigen naam niet. Moet ze zichzelf oproepen (recursie), geef haar dan een naam met <code>define</code> of <code>letrec</code>.</p>
+  </div>
+</section>
+
+<!-- ============ 3. TERUGGEVEN ============ -->
+<section class="station" id="teruggeven" aria-labelledby="h-terug">
+  <p class="eyebrow">6.2 en 6.5 · Procedures die procedures maken</p>
+  <h2 id="h-terug">Een fabriek die machines maakt</h2>
+  <p class="gist">Een procedure kan een lambda teruggeven. Je krijgt dan geen getal terug, maar een nieuwe procedure waarin sommige waarden al zijn ingevuld.</p>
+  <p class="analogy"><b>Vergelijk het met een fabriek.</b> Je bestelt bij <code>maak-schaler</code> een "maal 3"-machine. Je krijgt die machine mee en kan ze daarna zo vaak gebruiken als je wil, met elk getal.</p>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Labo</span><h3>Bestel een machine en gebruik ze</h3></div>
+    <div class="controls">
+      <div class="field"><label for="fac-factor">factor = <b id="fac-factor-out">3</b></label><input id="fac-factor" type="range" min="1" max="10" value="3"></div>
+      <div class="field"><label for="fac-x">x = <b id="fac-x-out">10</b></label><input id="fac-x" type="range" min="0" max="20" value="10"></div>
+    </div>
+    <div class="flow">
+      <div class="node"><span class="node-label">De fabriek</span>
+        <pre class="code" data-hl>(define (maak-schaler factor)
+  (lambda (x)
+    (* x factor)))</pre></div>
+      <div class="arrowlbl"><span class="a">→</span><span id="fac-order"></span></div>
+      <div class="node"><span class="node-label">De machine die je terugkrijgt</span>
+        <pre class="code" id="fac-machine"></pre>
+        <span class="muted" style="font-size:.85rem">factor is al ingevuld. Dit is een procedure, nog geen getal.</span></div>
+      <div class="arrowlbl"><span class="a">→</span><span id="fac-xlbl"></span></div>
+      <div class="node final"><span class="node-label">Resultaat</span><span class="bignum" id="fac-result"></span></div>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:8px"><span class="lab-kicker">Zonder naam, in één keer</span><pre class="code" id="fac-use"></pre></div>
+      <div style="display:grid;gap:8px"><span class="lab-kicker">Of geef de machine een naam</span><pre class="code" id="fac-named"></pre></div>
+    </div>
+  </div>
+
+  <div class="lab" id="g2-lab">
+    <div class="lab-head"><span class="lab-kicker">Stap voor stap</span><h3>Twee haakjes vooraan = twee oproepen</h3></div>
+    <div class="split">
+      <pre class="code" data-hl>(define (global2 x)
+  (define local 20)
+  (lambda (y)
+    (+ x local y)))</pre>
+      <div class="controls" style="align-content:start">
+        <div class="field"><label for="g2-x">x</label><input id="g2-x" type="number" value="10"></div>
+        <div class="field"><label for="g2-y">y</label><input id="g2-y" type="number" value="30"></div>
+      </div>
+    </div>
+    <div class="stage" id="g2-stage"></div>
+    <p class="step-text" id="g2-text"></p>
+    <div class="stepbar"><button class="btn st-prev" type="button">← Vorige</button><span class="st-count" aria-live="polite"></span><button class="btn btn-primary st-next" type="button">Volgende stap →</button><button class="btn btn-ghost st-reset" type="button">Opnieuw</button></div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Procedure erin, procedure eruit</span><h3>average-damp verbetert een andere procedure</h3></div>
+    <div class="flow">
+      <div class="node"><span class="node-label">Erin: f</span><pre class="code" data-hl>(lambda (y) (/ x y))</pre></div>
+      <div class="arrowlbl"><span class="a">→</span><span>average-damp</span></div>
+      <div class="node"><span class="node-label">Eruit: een gedempte f</span><pre class="code" data-hl>(lambda (y)
+  (average y (f y)))</pre></div>
+      <div class="arrowlbl"><span class="a">→</span><span>naar fixpoint</span></div>
+      <div class="node final"><span class="node-label">√x</span><span class="bignum">✓</span></div>
+    </div>
+    <p class="step-text">Voorbeeld met x = 4 en gok y = 1. De gewone f springt naar 4/1 = <b>4</b>, veel te ver want √4 = 2. De gedempte f neemt het midden tussen 1 en 4: <b>2,5</b>. Dat is al veel dichter. Hoe dat verder loopt, zie je in het labo <a href="#benaderen">Benaderen</a>.</p>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p><code>(maak-schaler 3)</code> is geen getal. <code>(+ (maak-schaler 3) 1)</code> geeft een fout, want je kan geen procedure optellen. Je moet de machine eerst oproepen: <code>((maak-schaler 3) 10)</code>.</p>
+  </div>
+</section>
+
+<!-- ============ 4. LET ============ -->
+<section class="station" id="let" aria-labelledby="h-let">
+  <p class="eyebrow">6.3 · Lokale definities</p>
+  <h2 id="h-let">let, let* en letrec: tijdelijke namen</h2>
+  <p class="gist">Met let geef je een waarde even een naam, alleen binnen de body. Het verschil tussen let, let* en letrec zit in één vraag: <b>wanneer</b> wordt een nieuwe naam zichtbaar?</p>
+  <p class="analogy"><b>Denk aan kladblaadjes.</b> Elke oproep en elke let legt een nieuw blaadje bovenop de stapel, met daarop de nieuwe namen. Zoekt Scheme een naam op, dan begint het bij het bovenste blaadje en gaat het naar onder tot het de naam vindt.</p>
+
+  <div class="lab" id="env-lab">
+    <div class="lab-head"><span class="lab-kicker">Stap voor stap</span><h3>Waarom faalt let hier, en lukt let* wel?</h3></div>
+    <div class="chips" role="group" aria-label="Kies de vorm">
+      <button class="chip" type="button" data-mode="let" aria-pressed="true"><code>let</code></button>
+      <button class="chip" type="button" data-mode="lets" aria-pressed="false"><code>let*</code></button>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:10px;align-content:start">
+        <pre class="code" id="env-code"></pre>
+        <div id="env-pending"></div>
+        <p class="step-text" id="env-text"></p>
+      </div>
+      <div style="display:grid;gap:6px;align-content:start">
+        <span class="lab-kicker">De stapel kladblaadjes (bovenste = nieuwste)</span>
+        <div class="sheets" id="env-sheets"></div>
+      </div>
+    </div>
+    <div class="stepbar"><button class="btn st-prev" type="button">← Vorige</button><span class="st-count" aria-live="polite"></span><button class="btn btn-primary st-next" type="button">Volgende stap →</button><button class="btn btn-ghost st-reset" type="button">Opnieuw</button></div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Het geheim achter let</span><h3>let is gewoon een lambda die je meteen oproept</h3></div>
+    <div class="pair">
+      <pre class="code" data-hl>(let (({{c1:y}} {{c2:(square x)}}))
+  {{c3:(/ (+ y 1) (- y 1))}})</pre>
+      <span class="equiv" aria-label="is hetzelfde als">≡</span>
+      <pre class="code" data-hl>((lambda ({{c1:y}})
+   {{c3:(/ (+ y 1) (- y 1))}})
+ {{c2:(square x)}})</pre>
+    </div>
+    <div class="legend"><span><i class="sw c1"></i>naam wordt parameter</span><span><i class="sw c2"></i>waarde wordt argument</span><span><i class="sw c3"></i>body blijft body</span></div>
+    <div class="prose">
+      <p>Bij elke oproep rekent Scheme <b>eerst de argumenten uit</b>, buiten de lambda. Pas daarna roept het de lambda op en bestaan de parameters. Daarom kan een waarde in een let de andere namen van die let nog niet zien. Dat is precies de fout uit het labo hierboven.</p>
+      <p>let* is hetzelfde idee met <b>geneste</b> lambda's. Elke volgende lambda staat binnen de vorige, dus ziet ze de namen die erboven al gemaakt zijn:</p>
+    </div>
+    <div class="pair">
+      <pre class="code" data-hl>(let* (({{c1:a}} 1)
+       ({{c2:b}} (+ a 1)))
+  (* a b))</pre>
+      <span class="equiv" aria-label="is hetzelfde als">≡</span>
+      <pre class="code" data-hl>((lambda ({{c1:a}})
+   ((lambda ({{c2:b}})
+      (* a b))
+    (+ a 1)))   ; staat binnen de lambda van a
+ 1)</pre>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">letrec</span><h3>Als twee procedures elkaar nodig hebben</h3></div>
+    <div class="split">
+      <pre class="code" data-hl>(letrec ((even-1? (lambda (n)
+                    (if (= n 0)
+                        #t
+                        (odd-1? (- n 1)))))
+         (odd-1?  (lambda (n)
+                    (if (= n 0)
+                        #f
+                        (even-1? (- n 1))))))
+  (odd-1? 2))</pre>
+      <div class="prose" style="align-content:start">
+        <p><code>even-1?</code> gebruikt <code>odd-1?</code>, en <code>odd-1?</code> gebruikt <code>even-1?</code>. Met let* ziet alleen de tweede de eerste, dus dat lukt niet.</p>
+        <p>letrec maakt <b>eerst</b> één blaadje met alle namen erop, en rekent de lambda's daarna uit <b>op dat blaadje</b>. Zo kunnen ze elkaar (en zichzelf) vinden.</p>
+        <div class="steps-list" aria-label="Verloop">
+          <div><span class="n">oproep</span><span>(odd-1? 2)</span></div>
+          <div><span class="n">→</span><span>(even-1? 1)</span></div>
+          <div><span class="n">→</span><span>(odd-1? 0)</span></div>
+          <div><span class="n">resultaat</span><span>#f</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Overzicht</span><h3>Welke heb ik nodig?</h3></div>
+    <div class="scroll">
+      <table class="tbl cmp">
+        <thead><tr><th>Vorm</th><th>Wanneer zie je een nieuwe naam?</th><th>Gebruik het als…</th><th>Eigenlijk</th></tr></thead>
+        <tbody>
+          <tr><td>let</td><td>pas in de body. Alle waarden worden eerst uitgerekend met de oude namen.</td><td>de waarden los van elkaar staan</td><td>een lambda die je meteen oproept</td></tr>
+          <tr><td>let*</td><td>meteen, in alle bindingen eronder</td><td>een waarde een eerdere naam nodig heeft</td><td>geneste lambda's</td></tr>
+          <tr><td>letrec</td><td>overal, ook in de eigen binding</td><td>procedures zichzelf of elkaar oproepen</td><td>wordt later uitgelegd (H9)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p>Lees een let <b>niet</b> van boven naar onder. Alle waarden worden eerst uitgerekend, pas daarna bestaan de namen. "lambda is sterker dan let": elke let kan je herschrijven met lambda, maar niet omgekeerd.</p>
+  </div>
+</section>
+
+<!-- ============ 5. BENADEREN ============ -->
+<section class="station" id="benaderen" aria-labelledby="h-ben">
+  <p class="eyebrow">6.4 · Wiskundige hogere orde functies</p>
+  <h2 id="h-ben">Benaderen met zero en fixpoint</h2>
+  <p class="gist"><code>zero</code> en <code>fixpoint</code> krijgen een functie f mee en zoeken een speciaal getal: waar f nul is, of waar f(x) = x. Ze werken voor élke f die je meegeeft. Daarom zijn het hogere orde procedures.</p>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Labo · half-interval methode</span><h3>zero halveert telkens het interval</h3></div>
+    <p class="step-text"><b style="color:var(--c3)">Zoals "hoger of lager" raden:</b> je kiest altijd het midden. Is f daar positief, dan ligt het nulpunt links. Is f negatief, dan ligt het rechts. Zo wordt het zoekgebied elke stap half zo groot.</p>
+    <div class="chips" role="group" aria-label="Kies een functie" id="zero-chips">
+      <button class="chip" type="button" data-z="lucky" aria-pressed="false">2x + 3 op [−3, 1]</button>
+      <button class="chip" type="button" data-z="long" aria-pressed="true">2x + 3 op [−3, 2]</button>
+      <button class="chip" type="button" data-z="sqrt2" aria-pressed="false">x² − 2 op [0, 2]</button>
+    </div>
+    <pre class="code" id="zero-call"></pre>
+    <div class="zrows" id="zero-rows"></div>
+    <div class="zaxis" id="zero-axis"></div>
+    <div class="result" id="zero-result"></div>
+    <p class="muted" style="font-size:.9rem">De blauwe balk is het interval [a, b] van die oproep, het bolletje is het midden, de stippellijn is het echte nulpunt. Let op: deze versie van zero gaat ervan uit dat f(a) &lt; 0 en f(b) &gt; 0.</p>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Labo · dekpunten</span><h3>fixpoint past f toe op haar eigen uitkomst</h3></div>
+    <p class="step-text"><b style="color:var(--c3)">Probeer het op je rekenmachine:</b> zet hem in radialen, typ 1 en druk steeds opnieuw op cos. Na een tijd blijft het getal rond 0,739 hangen. Daar is cos(y) = y: dat is het dekpunt.</p>
+    <div class="controls">
+      <div class="chips" role="group" aria-label="Kies de functie" id="fix-chips">
+        <button class="chip" type="button" data-k="nodamp" aria-pressed="true">y ↦ x / y</button>
+        <button class="chip" type="button" data-k="damp" aria-pressed="false">met demping</button>
+        <button class="chip" type="button" data-k="cos" aria-pressed="false">cos</button>
+      </div>
+      <div class="field"><label for="fix-x">x (we zoeken √x)</label><input id="fix-x" type="number" value="5" min="2" max="100"></div>
+    </div>
+    <div class="split">
+      <pre class="code" id="fix-code"></pre>
+      <div style="display:grid;gap:8px;align-content:start">
+        <span class="status" id="fix-status"></span>
+        <p class="step-text" id="fix-text"></p>
+      </div>
+    </div>
+    <div style="display:grid;gap:4px">
+      <span class="lab-kicker" id="fix-title">De gok na elke stap</span>
+      <div class="chart-wrap" id="fix-chart"></div>
+    </div>
+    <details><summary>Toon de getallen als tabel</summary><div class="scroll" id="fix-table"></div></details>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p>fixpoint vindt niet altijd iets. Met <code>(lambda (y) (/ x y))</code> spring je eeuwig heen en weer: x/(x/y) is weer y. Dat ligt niet aan fixpoint, maar aan de functie die je meegeeft. <b>Demping</b> lost het op: neem het gemiddelde van je gok en de sprong.</p>
+  </div>
+</section>
+
+<!-- ============ 6. LIJSTEN ============ -->
+<section class="station" id="lijsten" aria-labelledby="h-lijst">
+  <p class="eyebrow">6.6 · Hogere orde procedures op lijsten</p>
+  <h2 id="h-lijst">map, filter en accumulate</h2>
+  <p class="gist">Bijna alles wat je met een lijst doet, is één van drie dingen: elk element veranderen, sommige elementen houden, of alles samenvoegen tot één waarde.</p>
+
+  <div class="pick">
+    <div><span class="q">Wil je <b>elk</b> element veranderen?</span><span class="ans">map</span><span class="meta">Even veel elementen erin als eruit.</span></div>
+    <div><span class="q">Wil je <b>sommige</b> elementen houden?</span><span class="ans">filter</span><span class="meta">Dezelfde waarden, maar minder (of even veel).</span></div>
+    <div><span class="q">Wil je <b>alles samenvoegen</b> tot één resultaat?</span><span class="ans">accumulate</span><span class="meta">Een lijst erin, één waarde eruit.</span></div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Labo</span><h3>De lijstmachine</h3></div>
+    <div class="controls">
+      <div class="field"><label for="lst-in">jouw lijst (getallen, max. 8)</label><input id="lst-in" type="text" value="1 -2 3 -4 5" inputmode="numeric" autocomplete="off"></div>
+    </div>
+    <div class="chips" role="group" aria-label="Kies de procedure" id="lst-ops">
+      <button class="chip" type="button" data-op="map" aria-pressed="true"><code>map</code></button>
+      <button class="chip" type="button" data-op="filter" aria-pressed="false"><code>filter</code></button>
+      <button class="chip" type="button" data-op="acc" aria-pressed="false"><code>accumulate</code></button>
+    </div>
+    <div class="controls">
+      <div class="field"><label for="lst-fn" id="lst-fn-lbl">f</label><select id="lst-fn"></select></div>
+    </div>
+    <div class="split">
+      <div style="display:grid;gap:10px;align-content:start">
+        <pre class="code" id="lst-call"></pre>
+        <span class="lab-kicker" id="lst-def-lbl"></span>
+        <pre class="code" id="lst-def"></pre>
+      </div>
+      <div style="display:grid;gap:12px;align-content:start">
+        <div id="lst-visual"></div>
+        <div class="result" id="lst-result"></div>
+        <span class="badge" id="lst-meta"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-head"><span class="lab-kicker">Combineren</span><h3>De som van de kwadraten van de even getallen</h3></div>
+    <pre class="code" data-hl>(accumulate (map square (filter even? lst)) + 0)</pre>
+    <p class="step-text">Lees van binnen naar buiten: eerst filter, dan map, dan accumulate. Dit rekent met jouw lijst uit het labo hierboven.</p>
+    <div class="pipe" id="pipe"></div>
+  </div>
+
+  <div class="trap"><b>Valkuil</b>
+    <p>accumulate werkt <b>van achter naar voor</b>: het rekent eerst <code>(op laatste zero)</code> uit, dan het element ervoor, enzovoort. Daarom heeft het een <code>zero</code> nodig: het antwoord voor de lege lijst. Kies het neutrale element: 0 voor <code>+</code>, 1 voor <code>*</code>, <code>'()</code> voor <code>cons</code>.</p>
+    <p>In een lambda voor accumulate is de eerste parameter het huidige element en de tweede het resultaat voor de rest van de lijst: <code>(lambda (x rest) …)</code>.</p>
+  </div>
+</section>
+
+<!-- ============ 7. QUIZ ============ -->
+<section class="station" id="test" aria-labelledby="h-test">
+  <p class="eyebrow">Oefenen</p>
+  <h2 id="h-test">Test jezelf</h2>
+  <p class="gist">Tien vragen over het hele hoofdstuk. Klik een antwoord aan en lees waarom het juist of fout is.</p>
+  <div class="scorebar"><span class="score" id="q-score">0 van 10 juist</span><button class="btn" type="button" id="q-reset">Opnieuw beginnen</button></div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<footer>
+  <p>Gemaakt bij de slides van hoofdstuk 6 (Hogere orde procedures en anonieme procedures) en SICP §1.3 en §2.2.1.</p>
+  <p>De volledige samenvatting staat in Obsidian: <i>Samenvatting H6 - Hogere orde procedures</i>.</p>
+</footer>
+</main>
+
+<script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KW=new Set(["define","lambda","let","let*","letrec","if","cond","else","and","or"]);
+
+/* kleine Scheme-highlighter; {{klasse:tekst}} kleurt een stuk */
+function hl(src){
+  const re=/\{\{(\w+):([^}]*)\}\}|(;[^\n]*)|("(?:[^"\\]|\\.)*")|([()])|([^\s()";{}]+)|(\s+)/g;
+  let out="",m;
+  while((m=re.exec(src))){
+    if(m[1]) out+=`<span class="tag ${m[1]}">${hl(m[2])}</span>`;
+    else if(m[3]) out+=`<span class="tk-com">${esc(m[3])}</span>`;
+    else if(m[4]) out+=`<span class="tk-str">${esc(m[4])}</span>`;
+    else if(m[5]) out+=`<span class="tk-par">${m[5]}</span>`;
+    else if(m[6]){
+      const a=m[6];
+      if(KW.has(a)) out+=`<span class="tk-kw">${esc(a)}</span>`;
+      else if(/^-?\d/.test(a)||a==="-inf.0"||a[0]==="#") out+=`<span class="tk-num">${esc(a)}</span>`;
+      else out+=esc(a);
+    } else out+=m[7];
+  }
+  return out;
+}
+function fmt(v){
+  if(v===-Infinity) return "-inf.0";
+  if(Array.isArray(v)) return v.length?`(${v.map(fmt).join(" ")})`:"'()";
+  if(typeof v==="boolean") return v?"#t":"#f";
+  if(Number.isInteger(v)) return String(v);
+  return String(+v.toFixed(6));
+}
+const clampInt=(v,lo,hi,d)=>{v=parseInt(v,10);if(!Number.isFinite(v))v=d;return Math.max(lo,Math.min(hi,v));};
+
+$$("[data-hl]").forEach(el=>{el.innerHTML=hl(el.textContent);});
+$$("[data-repl]").forEach(el=>{
+  el.innerHTML=el.textContent.split("\n").map(l=>l.startsWith("> ")?`<span class="prompt">&gt;</span> ${hl(l.slice(2))}`:`<span class="out">${esc(l)}</span>`).join("\n");
+});
+
+/* generieke stepper */
+function stepper(root,getSteps,render){
+  let i=0;
+  const prev=$(".st-prev",root),next=$(".st-next",root),reset=$(".st-reset",root),count=$(".st-count",root);
+  function go(n){
+    const s=getSteps();
+    i=Math.max(0,Math.min(s.length-1,n));
+    render(s[i],i,s);
+    count.textContent=`Stap ${i+1} van ${s.length}`;
+    prev.disabled=i===0; next.disabled=i===s.length-1;
+  }
+  prev.addEventListener("click",()=>go(i-1));
+  next.addEventListener("click",()=>go(i+1));
+  reset.addEventListener("click",()=>go(0));
+  go(0);
+  return {go,refresh:()=>go(i),restart:()=>go(0)};
+}
+
+/* ---------- 1. sum ---------- */
+const TERM={id:k=>k,square:k=>k*k,cube:k=>k*k*k,double:k=>2*k};
+const NEXT={"plus-one":1,"plus-two":2,"plus-four":4};
+const KNOWN={"id plus-one":"sum-ints","square plus-one":"sum-squares","id plus-two":"sum-every-two-ints"};
+function renderSum(){
+  const t=$("#sum-term").value,n=$("#sum-next").value,step=NEXT[n];
+  const a=clampInt($("#sum-a").value,0,20,5),b=clampInt($("#sum-b").value,0,30,9);
+  const ks=[];for(let k=a;k<=b;k+=step)ks.push(k);
+  const vals=ks.map(TERM[t]);const total=vals.reduce((s,v)=>s+v,0);
+  const stopK=ks.length?ks[ks.length-1]+step:a;
+  $("#sum-call").innerHTML=hl(`(sum ${a} ${b} {{c1:${t}}} {{c2:${n}}})`);
+  $("#sum-def").innerHTML=hl(`(define (sum a b {{c1:term}} {{c2:next}})\n  (if (> a b)\n      0\n      (+ ({{c1:term}} a)\n         (sum ({{c2:next}} a) b {{c1:term}} {{c2:next}}))))`);
+  $("#sum-fill").innerHTML=`In deze oproep is <span class="tag c1">term</span> = <code>${t}</code> en <span class="tag c2">next</span> = <code>${n}</code>. Overal waar term of next staat, gebruikt sum dus die procedure.`;
+  const row=(k,v)=>`<tr><td>${k}</td><td><code>(${t} ${k})</code> = <b>${v}</b></td><td><code>(${n} ${k})</code> = ${k+step}</td></tr>`;
+  let body="";
+  if(ks.length>9){
+    for(let i=0;i<4;i++)body+=row(ks[i],vals[i]);
+    body+=`<tr class="gap"><td colspan="3">… nog ${ks.length-6} stappen …</td></tr>`;
+    for(let i=ks.length-2;i<ks.length;i++)body+=row(ks[i],vals[i]);
+  } else ks.forEach((k,i)=>body+=row(k,vals[i]));
+  body+=`<tr class="stop"><td>${stopK}</td><td colspan="2">${stopK} &gt; ${b}: stopconditie, geef 0</td></tr>`;
+  $("#sum-table").innerHTML=`<table class="tbl"><thead><tr><th>a</th><th>(term a)</th><th>(next a)</th></tr></thead><tbody>${body}</tbody></table>`;
+  let exp;
+  if(!vals.length) exp="0";
+  else if(vals.length>6){const head=vals.slice(0,3),tail=vals.slice(-2);exp=head.map(v=>`(+ ${v} `).join("")+"… "+tail.map(v=>`(+ ${v} `).join("")+"0"+")".repeat(5);}
+  else exp=vals.map(v=>`(+ ${v} `).join("")+"0"+")".repeat(vals.length);
+  $("#sum-expand").innerHTML=hl(exp);
+  $("#sum-result").innerHTML=`<span class="arr">⇒</span><b>${total}</b>`;
+  const known=KNOWN[t+" "+n];
+  $("#sum-badge").innerHTML=known?`Dit is precies <code>${known}</code> uit de les.`:`Een nieuwe som. Zonder sum was dit een extra procedure geweest.`;
+}
+["#sum-term","#sum-next","#sum-a","#sum-b"].forEach(s=>$(s).addEventListener("input",renderSum));
+renderSum();
+
+/* ---------- 2. lambda stepper ---------- */
+const lamSteps=[
+  {life:0,expr:"({{mk:(lambda (x) (* 2 x))}} 5)",text:"Dit is een combinatie. Tussen de buitenste haakjes staat eerst de operator en dan het argument 5. De operator is hier geen naam zoals <code>double</code>, maar een lambda-uitdrukking."},
+  {life:1,expr:"({{mk:#<procedure>}} 5)",text:"Scheme evalueert de operator. Een lambda evalueren maakt een procedure-object in het geheugen. Er wordt nog niets uitgerekend: <code>(* 2 x)</code> wacht nog."},
+  {life:2,expr:"(#<procedure> {{mk:5}})",frame:true,text:"Het argument 5 wordt geëvalueerd (5 blijft 5). Daarna wordt de procedure opgeroepen: er komt een nieuw kladblaadje met <code>x → 5</code>."},
+  {life:2,expr:"(* 2 x)  ⇒  (* 2 5)  ⇒  {{mk:10}}",frame:true,text:"De body wordt uitgevoerd op dat blaadje. x opzoeken geeft 5, dus het resultaat is 10. Daarna wordt het blaadje weggegooid."}
+];
+stepper($("#lam-lab"),()=>lamSteps,(s)=>{
+  $$(".life",$("#lam-lives")).forEach((el,i)=>el.classList.toggle("on",i===s.life));
+  $("#lam-stage").innerHTML=hl(s.expr);
+  $("#lam-frame").innerHTML=s.frame?`<div class="sheets" style="max-width:20rem"><div class="sheet top new"><div class="sheet-title">oproep van de lambda</div><div class="bind nw"><span class="bn">x</span><span class="arrow">→</span><span class="bv">5</span></div></div></div>`:"";
+  $("#lam-text").innerHTML=s.text;
+});
+
+/* ---------- 3. fabriek ---------- */
+function renderFactory(){
+  const f=+$("#fac-factor").value,x=+$("#fac-x").value;
+  $("#fac-factor-out").textContent=f;$("#fac-x-out").textContent=x;
+  $("#fac-order").innerHTML=esc(`(maak-schaler ${f})`);
+  $("#fac-xlbl").innerHTML=esc(`oproepen met ${x}`);
+  $("#fac-machine").innerHTML=hl(`(lambda (x)\n  (* x {{mk:${f}}}))`);
+  $("#fac-result").textContent=x*f;
+  $("#fac-use").innerHTML=hl(`((maak-schaler ${f}) ${x})\n⇒ ((lambda (x) (* x ${f})) ${x})\n⇒ (* ${x} ${f})\n⇒ ${x*f}`);
+  const nm={1:"kopieerder",2:"dubbelaar",3:"trippelaar"}[f]||`maal-${f}`;
+  $("#fac-named").innerHTML=hl(`(define ${nm} (maak-schaler ${f}))\n\n(${nm} ${x})   ; ⇒ ${x*f}\n(${nm} 7)   ; ⇒ ${7*f}`);
+}
+["#fac-factor","#fac-x"].forEach(s=>$(s).addEventListener("input",renderFactory));
+renderFactory();
+
+const g2=stepper($("#g2-lab"),()=>{
+  const x=clampInt($("#g2-x").value,-999,999,10),y=clampInt($("#g2-y").value,-999,999,30);
+  return [
+    {expr:`({{mk:(global2 ${x})}} ${y})`,text:`Twee haakjes vooraan. De operator is zelf een oproep: <code>(global2 ${x})</code>. Scheme moet eerst weten wélke procedure het met ${y} moet oproepen, dus rekent het eerst <code>(global2 ${x})</code> uit.`},
+    {expr:`({{mk:(lambda (y) (+ ${x} 20 y))}} ${y})`,text:`<code>(global2 ${x})</code> voert de body van global2 uit met x = ${x}. local wordt 20 en de laatste uitdrukking is de lambda: dat is het resultaat. Die lambda onthoudt x = ${x} en local = 20.`},
+    {expr:`{{mk:(+ ${x} 20 ${y})}}`,text:`Nu wordt die lambda opgeroepen met y = ${y}. Dat is de tweede oproep.`},
+    {expr:`{{mk:${x+20+y}}}`,text:`Klaar: ${x+20+y}. Vergelijk met <code>global1</code> uit de les: die geeft meteen een getal terug, dus daar volstaat één paar haakjes.`}
+  ];
+},(s)=>{$("#g2-stage").innerHTML=hl(s.expr);$("#g2-text").innerHTML=s.text;});
+["#g2-x","#g2-y"].forEach(s=>$(s).addEventListener("input",()=>g2.refresh()));
+
+/* ---------- 4. let / let* ---------- */
+const G={title:"globale omgeving",binds:[["square","#<procedure>"],["f","#<procedure>"],["+ - * /","ingebouwd"]]};
+const F=(nw)=>({title:"oproep (f 10)",binds:[["x","10"]],nw});
+const S=(n,name,val,nw)=>({title:`let* · blad ${n}`,binds:[[name,val]],nw});
+const LINES={
+  let:["(define (f x)","  (let ((sq (square x))","        (numerator (+ sq 1))","        (denominator (- sq 1)))","    (/ numerator denominator)))","","(f 10)"],
+  lets:["(define (f x)","  (let* ((sq (square x))","         (numerator (+ sq 1))","         (denominator (- sq 1)))","    (/ numerator denominator)))","","(f 10)"]
+};
+const ENV={
+  let:[
+    {line:6,frames:[G,F(true)],text:"We roepen <code>(f 10)</code> op. Er komt een kladblaadje met <code>x → 10</code> bovenop de globale omgeving."},
+    {line:1,frames:[G,F()],pending:[["(square x)","100",true]],text:"let rekent eerst <b>alle</b> waarden uit, met de blaadjes die er nu al liggen. <code>(square x)</code>: x staat op het bovenste blaadje, dus 100. Dat getal wordt nog nergens opgeschreven."},
+    {line:2,frames:[G,F()],pending:[["(square x)","100",true],["(+ sq 1)","fout",false]],error:"sq zoeken: niet op het blaadje van (f 10), niet in de globale omgeving\n✖✖ sq: undefined; cannot reference an identifier before its definition",text:"Hier loopt het mis. Het blaadje met <code>sq</code> bestaat nog niet: let maakt dat blaadje pas als álle waarden klaar zijn. <code>(+ sq 1)</code> vindt sq dus nergens."},
+    {line:null,frames:[G,F()],text:"Conclusie: in een let mag een waarde geen andere naam van dezelfde let gebruiken. De bindingen gebeuren \"allemaal tegelijk\". Klik bovenaan op <b>let*</b> om te zien hoe het wel lukt."}
+  ],
+  lets:[
+    {line:6,frames:[G,F(true)],text:"We roepen <code>(f 10)</code> op. Er komt een kladblaadje met <code>x → 10</code> bovenop de globale omgeving."},
+    {line:1,frames:[G,F(),S(1,"sq","100",true)],text:"<code>(square x)</code> ⇒ 100. let* schrijft dat meteen op een nieuw blaadje: <code>sq → 100</code>."},
+    {line:2,frames:[G,F(),S(1,"sq","100"),S(2,"numerator","101",true)],text:"<code>(+ sq 1)</code>: Scheme zoekt sq van boven naar onder en vindt het op blad 1. 100 + 1 = 101. Nieuw blaadje: <code>numerator → 101</code>."},
+    {line:3,frames:[G,F(),S(1,"sq","100"),S(2,"numerator","101"),S(3,"denominator","99",true)],text:"<code>(- sq 1)</code>: sq staat nu twee blaadjes lager, maar zoeken gaat altijd verder naar onder. 100 − 1 = 99."},
+    {line:4,frames:[G,F(),S(1,"sq","100"),S(2,"numerator","101"),S(3,"denominator","99")],text:"De body <code>(/ numerator denominator)</code> wordt uitgevoerd op het bovenste blaadje. Alle namen zijn zichtbaar, dus het resultaat is 101/99."},
+    {line:null,frames:[G],ok:"(f 10) ⇒ 101/99   (DrRacket toont: 1 2/99)",text:"Klaar. De tijdelijke blaadjes worden opgeruimd (garbage collection). Alleen de globale omgeving blijft over."}
+  ]
+};
+let envMode="let";
+function renderSheets(el,frames){
+  const rev=frames.slice().reverse();
+  el.innerHTML=rev.map((fr,i)=>{
+    const binds=fr.binds.map(([n,v])=>`<div class="bind${fr.nw?" nw":""}"><span class="bn">${esc(n)}</span><span class="arrow">→</span><span class="bv">${esc(v)}</span></div>`).join("");
+    return `${i>0?'<div class="lookup">↓ niet gevonden? zoek verder op het blaadje eronder</div>':""}<div class="sheet${i===0?" top":""}${fr.nw?" new":""}"><div class="sheet-title">${esc(fr.title)}</div>${binds}</div>`;
+  }).join("");
+}
+const env=stepper($("#env-lab"),()=>ENV[envMode],(s)=>{
+  $("#env-code").innerHTML=LINES[envMode].map((l,i)=>`<span class="ln${i===s.line?" on":""}">${l?hl(l):"&nbsp;"}</span>`).join("");
+  renderSheets($("#env-sheets"),s.frames);
+  let p="";
+  if(s.pending){p+=`<div class="pending"><span class="muted" style="font-size:.85rem">Al uitgerekend door let, maar nog zonder naam:</span>${s.pending.map(([e,v,ok])=>`<div class="row"><span>${esc(e)}</span><span>⇒</span><span class="${ok?"ok":"bad"}">${ok?esc(v)+" ✓":"✗ "+esc(v)}</span></div>`).join("")}</div>`;}
+  if(s.error)p+=`<div class="errline" style="white-space:pre-wrap;margin-top:8px">${esc(s.error)}</div>`;
+  if(s.ok)p+=`<div class="okline">${esc(s.ok)}</div>`;
+  $("#env-pending").innerHTML=p;
+  $("#env-text").innerHTML=s.text;
+});
+$$("#env-lab [data-mode]").forEach(b=>b.addEventListener("click",()=>{
+  envMode=b.dataset.mode;
+  $$("#env-lab [data-mode]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+  env.restart();
+}));
+
+/* ---------- 5a. zero ---------- */
+const ZP={
+  lucky:{f:x=>2*x+3,a:-3,b:1,name:"f",def:"(define (f x) (+ (* 2 x) 3))",root:-1.5,rootLbl:"−1.5"},
+  long:{f:x=>2*x+3,a:-3,b:2,name:"f",def:"(define (f x) (+ (* 2 x) 3))",root:-1.5,rootLbl:"−1.5"},
+  sqrt2:{f:x=>x*x-2,a:0,b:2,name:"g",def:"(define (g x) (- (* x x) 2))",root:Math.SQRT2,rootLbl:"√2"}
+};
+function zeroTrace(f,a,b){
+  const rows=[];
+  for(let i=0;i<60;i++){
+    const mid=(a+b)/2;
+    if(Math.abs(a-b)<0.001){rows.push({a,b,mid,stop:"close"});break;}
+    const v=f(mid);
+    if(v>0){rows.push({a,b,mid,v,go:"links"});b=mid;}
+    else if(v<0){rows.push({a,b,mid,v,go:"rechts"});a=mid;}
+    else{rows.push({a,b,mid,v,stop:"exact"});break;}
+  }
+  return rows;
+}
+let zKey="long";
+function renderZero(){
+  const p=ZP[zKey],rows=zeroTrace(p.f,p.a,p.b),span=p.b-p.a,X=v=>(v-p.a)/span*100;
+  $("#zero-call").innerHTML=hl(`${p.def}\n(zero ${p.name} ${p.a} ${p.b})`);
+  $("#zero-rows").innerHTML=rows.map((r,i)=>{
+    let t=`<code>(zero ${p.name} ${fmt(r.a)} ${fmt(r.b)})</code><br>`;
+    if(r.go) t+=`midden ${fmt(r.mid)}, f = ${fmt(r.v)} ${r.v>0?"&gt; 0 → zoek links":"&lt; 0 → zoek rechts"}`;
+    else if(r.stop==="close") t+=`a en b liggen dicht genoeg bij elkaar → geef ${fmt(r.mid)}`;
+    else t+=`f(midden) = 0 → raak! geef ${fmt(r.mid)}`;
+    return `<div class="zrow"><span class="zi">${i+1}</span><div class="ztrack"><span class="zroot" style="left:${X(p.root)}%"></span><span class="zbar" style="left:${X(r.a)}%;width:${Math.max(X(r.b)-X(r.a),0)}%"></span><span class="zmid" style="left:${X(r.mid)}%"></span></div><span class="ztxt">${t}</span></div>`;
+  }).join("");
+  $("#zero-axis").innerHTML=`<span class="lo" style="left:0%">${p.a}</span><span class="root" style="left:${X(p.root)}%">${p.rootLbl}</span><span class="hi" style="left:100%">${p.b}</span>`;
+  const last=rows[rows.length-1];
+  $("#zero-result").innerHTML=`<span class="arr">⇒</span><b>${fmt(last.mid)}</b><span class="muted" style="font-size:.9rem;font-family:var(--font-body)">na ${rows.length} ${rows.length===1?"oproep":"oproepen"}${last.stop==="exact"?" (precies raak)":" (een benadering)"}</span>`;
+}
+$$("#zero-chips [data-z]").forEach(b=>b.addEventListener("click",()=>{
+  zKey=b.dataset.z;
+  $$("#zero-chips [data-z]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+  renderZero();
+}));
+renderZero();
+
+/* ---------- 5b. fixpoint ---------- */
+let fixKind="nodamp";
+function fixTrace(kind,x){
+  const f=kind==="nodamp"?y=>x/y:kind==="damp"?y=>(y+x/y)/2:y=>Math.cos(y);
+  const g=[1.0];let conv=false;const max=kind==="nodamp"?12:60;
+  while(g.length<max){const cur=g[g.length-1],nx=f(cur);g.push(nx);if(Math.abs(cur-nx)<0.0001){conv=true;break;}}
+  return {g,conv,target:kind==="cos"?0.7390851332:Math.sqrt(x)};
+}
+function niceStep(raw){const p=Math.pow(10,Math.floor(Math.log10(raw)));const r=raw/p;return (r<=1?1:r<=2?2:r<=2.5?2.5:r<=5?5:10)*p;}
+const NS="http://www.w3.org/2000/svg";
+function svgEl(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e;}
+function drawFix(data,targetLbl){
+  const wrap=$("#fix-chart");wrap.innerHTML="";
+  const W=640,H=270,m={l:46,r:18,t:18,b:38};
+  const g=data.g,n=g.length,maxV=Math.max(...g,data.target);
+  const step=niceStep(maxV/4),top=Math.ceil(maxV*1.04/step)*step;
+  const iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const xs=i=>m.l+(n<=1?0:i/(n-1))*iw,ys=v=>m.t+(1-v/top)*ih;
+  const svg=svgEl("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":`Lijngrafiek van de gok per stap, ${n} punten`});
+  for(let v=0;v<=top+1e-9;v+=step){
+    svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:ys(v),y2:ys(v),stroke:"var(--rule)","stroke-width":1}));
+    svg.appendChild(svgEl("text",{x:m.l-8,y:ys(v)+4,"text-anchor":"end","font-size":12,fill:"var(--muted)","font-family":"var(--font-code)"},fmt(+v.toFixed(4))));
+  }
+  const every=Math.max(1,Math.ceil(n/10));
+  for(let i=0;i<n;i+=every) svg.appendChild(svgEl("text",{x:xs(i),y:H-m.b+18,"text-anchor":"middle","font-size":12,fill:"var(--muted)","font-family":"var(--font-code)"},String(i)));
+  svg.appendChild(svgEl("text",{x:W-m.r,y:H-4,"text-anchor":"end","font-size":12,fill:"var(--muted)"},"stap"));
+  const ty=ys(data.target);
+  svg.appendChild(svgEl("line",{x1:m.l,x2:W-m.r,y1:ty,y2:ty,stroke:"var(--c3)","stroke-width":1.5,"stroke-dasharray":"5 4"}));
+  svg.appendChild(svgEl("text",{x:W-m.r,y:ty-6,"text-anchor":"end","font-size":12,fill:"var(--ink)","font-weight":600},targetLbl));
+  svg.appendChild(svgEl("path",{d:g.map((v,i)=>`${i?"L":"M"}${xs(i).toFixed(1)},${ys(v).toFixed(1)}`).join(""),fill:"none",stroke:"var(--accent)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  const xh=svgEl("line",{y1:m.t,y2:H-m.b,stroke:"var(--muted)","stroke-width":1,"stroke-dasharray":"2 3",visibility:"hidden"});
+  svg.appendChild(xh);
+  g.forEach((v,i)=>svg.appendChild(svgEl("circle",{cx:xs(i),cy:ys(v),r:i===n-1?5.5:4,fill:"var(--accent)",stroke:"var(--sheet)","stroke-width":2})));
+  wrap.appendChild(svg);
+  const tip=document.createElement("div");tip.className="tip";tip.hidden=true;wrap.appendChild(tip);
+  function show(e){
+    const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W;
+    let i=Math.round((px-m.l)/(n<=1?1:iw/(n-1)));i=Math.max(0,Math.min(n-1,i));
+    const sc=r.width/W;
+    xh.setAttribute("x1",xs(i));xh.setAttribute("x2",xs(i));xh.setAttribute("visibility","visible");
+    tip.textContent=i===0?`start: y = ${fmt(g[0])}`:`stap ${i}: y = ${fmt(g[i])}`;
+    tip.style.left=xs(i)*sc+"px";tip.style.top=ys(g[i])*sc+"px";tip.hidden=false;
+  }
+  svg.addEventListener("pointermove",show);
+  svg.addEventListener("pointerdown",show);
+  svg.addEventListener("pointerleave",()=>{tip.hidden=true;xh.setAttribute("visibility","hidden");});
+}
+function renderFix(){
+  const x=clampInt($("#fix-x").value,2,100,5);
+  $("#fix-x").disabled=fixKind==="cos";
+  const d=fixTrace(fixKind,x);
+  const code={
+    nodamp:`(define (sqrt3 x)\n  (fixpoint (lambda (y) (/ x y))))\n\n(sqrt3 ${x})`,
+    damp:`(define (sqrt5 x)\n  (fixpoint (average-damp\n             (lambda (y) (/ x y)))))\n\n(sqrt5 ${x})`,
+    cos:`(fixpoint cos)`
+  }[fixKind];
+  $("#fix-code").innerHTML=hl(code);
+  const st=$("#fix-status"),last=d.g[d.g.length-1];
+  if(d.conv){st.className="status ok";st.textContent=`✓ Convergeert na ${d.g.length-1} stappen: ${fmt(last)}`;}
+  else{st.className="status bad";st.textContent=`✗ Convergeert niet: ${fmt(d.g[0])} → ${fmt(d.g[1])} → ${fmt(d.g[2])} → ${fmt(d.g[3])} → …`;}
+  $("#fix-text").innerHTML={
+    nodamp:`Met y ↦ ${x}/y: is je gok te klein, dan is ${x}/gok te groot, en omgekeerd. Je springt telkens over het antwoord heen en komt terug waar je begon. De grafiek toont de eerste 12 stappen, maar het gaat eeuwig door.`,
+    damp:`Met demping neem je het midden tussen je gok y en de sprong ${x}/y. Je landt dichter bij het antwoord, en na een paar stappen verandert de gok bijna niet meer. Dit is dezelfde verbeterstap als Newton in H3.`,
+    cos:`Elke stap is de cosinus van de vorige gok. De gok schommelt rond het antwoord, maar de schommeling wordt steeds kleiner tot ze onder 0.0001 zakt.`
+  }[fixKind];
+  const lbl=fixKind==="cos"?"dekpunt ≈ 0.739085":`√${x} ≈ ${fmt(Math.sqrt(x))}`;
+  $("#fix-title").textContent=fixKind==="cos"?"De gok y na elke stap (start bij 1.0)":`De gok y na elke stap, op weg naar √${x} (start bij 1.0)`;
+  drawFix(d,lbl);
+  $("#fix-table").innerHTML=`<table class="tbl"><thead><tr><th>stap</th><th>gok y</th><th>verschil met vorige</th></tr></thead><tbody>${d.g.map((v,i)=>`<tr><td>${i}</td><td>${fmt(v)}</td><td>${i?fmt(Math.abs(v-d.g[i-1])):"–"}</td></tr>`).join("")}</tbody></table>`;
+}
+$$("#fix-chips [data-k]").forEach(b=>b.addEventListener("click",()=>{
+  fixKind=b.dataset.k;
+  $$("#fix-chips [data-k]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+  renderFix();
+}));
+$("#fix-x").addEventListener("input",renderFix);
+renderFix();
+
+/* ---------- 6. lijsten ---------- */
+const OPS={
+  map:{label:"f: wat doe je met elk element?",fns:{
+    square:{code:"square",f:x=>x*x},double:{code:"double",f:x=>2*x},inc:{code:"(lambda (x) (+ x 1))",f:x=>x+1},abs:{code:"abs",f:Math.abs}}},
+  filter:{label:"pred: welke elementen hou je?",fns:{
+    even:{code:"even?",f:x=>x%2===0},odd:{code:"odd?",f:x=>Math.abs(x%2)===1},pos:{code:"positive?",f:x=>x>0},gt2:{code:"(lambda (x) (> x 2))",f:x=>x>2}}},
+  acc:{label:"op en zero: hoe voeg je samen?",fns:{
+    plus:{code:"+",zero:"0",z:0,lbl:"+",op:(x,r)=>x+r,desc:"+ met zero 0"},
+    times:{code:"*",zero:"1",z:1,lbl:"*",op:(x,r)=>x*r,desc:"* met zero 1"},
+    max:{code:"(lambda (x old) (if (> x old) x old))",zero:"-inf.0",z:-Infinity,lbl:"op",op:(x,r)=>x>r?x:r,desc:"maximum (lambda, zero -inf.0)"},
+    count:{code:"(lambda (ignore count) (+ count 1))",zero:"0",z:0,lbl:"op",op:(x,r)=>r+1,desc:"lengte tellen (lambda, zero 0)"},
+    cons:{code:"cons",zero:"'()",z:[],lbl:"cons",op:(x,r)=>[x].concat(r),desc:"cons met zero '()"}}}
+};
+let lstOp="map";
+function fillFnSelect(){
+  const sel=$("#lst-fn"),fns=OPS[lstOp].fns;
+  sel.innerHTML=Object.keys(fns).map(k=>`<option value="${k}">${esc(fns[k].desc||fns[k].code)}</option>`).join("");
+  $("#lst-fn-lbl").textContent=OPS[lstOp].label;
+}
+function parseList(){
+  return ($("#lst-in").value.match(/-?\d+/g)||[]).slice(0,8).map(Number).map(v=>Math.max(-999,Math.min(999,v)));
+}
+const listLit=l=>`(list${l.map(v=>" "+v).join("")})`;
+function renderList(){
+  const lst=parseList(),fn=OPS[lstOp].fns[$("#lst-fn").value];
+  const vis=$("#lst-visual");let res,meta;
+  if(lstOp==="map"){
+    const out=lst.map(fn.f);
+    $("#lst-call").innerHTML=hl(`(define lst ${listLit(lst)})\n\n(map {{c1:${fn.code}}} lst)`);
+    $("#lst-def-lbl").textContent="Zo werkt map (map2 uit de les)";
+    $("#lst-def").innerHTML=hl(`(define (map {{c1:f}} lst)\n  (if (null? lst)\n      '()\n      (cons ({{c1:f}} (car lst))\n            (map {{c1:f}} (cdr lst)))))`);
+    vis.innerHTML=lst.length?`<div class="cells">${lst.map((v,i)=>`<div class="cell"><span class="box">${v}</span><span class="via">↓ ${esc(fn.code.length>10?"f":fn.code)}</span><span class="box out">${fmt(out[i])}</span></div>`).join("")}</div>`:`<p class="muted">Lege lijst: map geeft meteen '() terug.</p>`;
+    res=fmt(out);meta=`${lst.length} elementen erin → ${out.length} eruit`;
+  } else if(lstOp==="filter"){
+    const keep=lst.map(fn.f),out=lst.filter(fn.f);
+    $("#lst-call").innerHTML=hl(`(define lst ${listLit(lst)})\n\n(filter {{c1:${fn.code}}} lst)`);
+    $("#lst-def-lbl").textContent="Zo werkt filter";
+    $("#lst-def").innerHTML=hl(`(define (filter {{c1:pred}} lst)\n  (cond ((null? lst) '())\n        (({{c1:pred}} (car lst))\n         (cons (car lst) (filter {{c1:pred}} (cdr lst))))\n        (else\n         (filter {{c1:pred}} (cdr lst)))))`);
+    vis.innerHTML=lst.length?`<div class="cells">${lst.map((v,i)=>`<div class="cell"><span class="box${keep[i]?"":" drop"}">${v}</span><span class="via ${keep[i]?"yes":"no"}">${keep[i]?"#t ✓":"#f ✗"}</span><span class="box out${keep[i]?"":" empty"}">${v}</span></div>`).join("")}</div>`:`<p class="muted">Lege lijst: filter geeft meteen '() terug.</p>`;
+    res=fmt(out);meta=`${lst.length} elementen erin → ${out.length} eruit`;
+  } else {
+    $("#lst-call").innerHTML=hl(`(define lst ${listLit(lst)})\n\n(accumulate lst {{c1:${fn.code}}} {{c2:${fn.zero}}})`);
+    $("#lst-def-lbl").textContent="Zo werkt accumulate";
+    $("#lst-def").innerHTML=hl(`(define (accumulate lst {{c1:op}} {{c2:zero}})\n  (if (null? lst)\n      {{c2:zero}}\n      ({{c1:op}} (car lst)\n          (accumulate (cdr lst) {{c1:op}} {{c2:zero}}))))`);
+    let r=fn.z;const steps=[];
+    for(let i=lst.length-1;i>=0;i--){const nr=fn.op(lst[i],r);steps.push(`(${fn.lbl} ${lst[i]} ${fmt(r)})`+"  ⇒  "+fmt(nr));r=nr;}
+    const nested=lst.map(v=>`(${fn.lbl} ${v} `).join("")+fn.zero+")".repeat(lst.length);
+    vis.innerHTML=`<div class="cells">${lst.map(v=>`<span class="box">${v}</span>`).join("")}<span class="box zero" title="zero">${esc(fn.zero)}</span></div>
+      <p class="muted" style="font-size:.88rem;margin-top:10px">Uitgeschreven${fn.lbl==="op"?" (op = de lambda)":""}:</p>
+      <pre class="code" style="margin-top:4px">${hl(nested)}</pre>
+      <p class="muted" style="font-size:.88rem;margin-top:10px">Uitgerekend van binnen naar buiten, dus van achter naar voor:</p>
+      <div class="steps-list" style="margin-top:4px">${steps.length?steps.map((s,i)=>`<div><span class="n">stap ${i+1}</span><span>${esc(s)}</span></div>`).join(""):`<div><span>lege lijst: meteen zero = ${esc(fn.zero)}</span></div>`}</div>`;
+    res=fmt(r);meta=`${lst.length} elementen erin → één waarde eruit`;
+  }
+  $("#lst-result").innerHTML=`<span class="arr">⇒</span><b>${esc(res)}</b>`;
+  $("#lst-meta").textContent=meta;
+  const ev=lst.filter(x=>x%2===0),sq=ev.map(x=>x*x),tot=sq.reduce((s,v)=>s+v,0);
+  $("#pipe").innerHTML=`<span class="stage-chip">${esc(fmt(lst))}</span><span class="op">→ filter even? →</span><span class="stage-chip">${esc(fmt(ev))}</span><span class="op">→ map square →</span><span class="stage-chip">${esc(fmt(sq))}</span><span class="op">→ accumulate + 0 →</span><span class="stage-chip"><b>${tot}</b></span>`;
+}
+$$("#lst-ops [data-op]").forEach(b=>b.addEventListener("click",()=>{
+  lstOp=b.dataset.op;
+  $$("#lst-ops [data-op]").forEach(c=>c.setAttribute("aria-pressed",String(c===b)));
+  fillFnSelect();renderList();
+}));
+$("#lst-fn").addEventListener("input",renderList);
+$("#lst-in").addEventListener("input",renderList);
+fillFnSelect();renderList();
+
+/* ---------- 7. quiz ---------- */
+const QUIZ=[
+  {q:"Wat geeft deze uitdrukking?",code:"((lambda (x) (+ x 1)) 4)",opts:["4","5","#<procedure>","Een fout"],ok:1,why:"De buitenste haakjes roepen de lambda op met x = 4, dus (+ 4 1) = 5."},
+  {q:"En deze, zonder extra haakjes?",code:"(lambda (x) (+ x 1))",opts:["1","x + 1","#<procedure>","Een fout"],ok:2,why:"Er staat geen oproep rond. De procedure wordt gemaakt, maar niet opgeroepen. Je krijgt dus het procedure-object terug."},
+  {q:"Wat is het resultaat van de laatste regel?",code:"(define (maak-opteller n)\n  (lambda (x) (+ x n)))\n\n((maak-opteller 3) 4)",opts:["3","4","7","#<procedure>"],ok:2,why:"(maak-opteller 3) geeft (lambda (x) (+ x 3)) terug. Die roep je meteen op met 4: 7."},
+  {q:"Wat gebeurt er hier? (a is nergens anders gedefinieerd.)",code:"(let ((a 2)\n      (b (* a 3)))\n  b)",opts:["6","2","Fout: a is undefined","#<procedure>"],ok:2,why:"In een let worden alle waarden eerst uitgerekend, voor de namen bestaan. (* a 3) kent a dus nog niet. Met let* krijg je wel 6."},
+  {q:"Je wil uit een lijst punten alleen de buizen (onder 10) houden. Welke procedure gebruik je?",opts:["map","filter","accumulate","sum"],ok:1,why:"Je houdt sommige elementen en laat de andere vallen: dat is filter, bv. (filter is-buis? punten)."},
+  {q:"Wat geeft deze uitdrukking?",code:"(accumulate (list 1 2 3 4) * 1)",opts:["10","24","0","(1 2 3 4)"],ok:1,why:"(* 1 (* 2 (* 3 (* 4 1)))) = 24. De zero is 1, want 1 verandert niets bij vermenigvuldigen. Met zero 0 kreeg je altijd 0."},
+  {q:"Wat geeft deze uitdrukking?",code:"(map (lambda (x) (* x x)) (list 1 2 3))",opts:["14","(1 4 9)","(1 2 3)","(2 4 6)"],ok:1,why:"map past de lambda toe op elk element en geeft een lijst van dezelfde lengte terug."},
+  {q:"Welke procedure is een hogere orde procedure?",codeOpts:true,opts:["(define (sq x) (* x x))","(define (twice f)\n  (lambda (x) (f (f x))))","(define pi 3.14)","(define (avg a b) (/ (+ a b) 2))"],ok:1,why:"twice neemt een procedure f als argument en geeft een procedure terug. De andere werken alleen met getallen."},
+  {q:"Waarom vindt (fixpoint (lambda (y) (/ x y))) de wortel van x niet?",opts:["fixpoint werkt alleen met cos","De gok springt eeuwig heen en weer tussen twee waarden","De startwaarde 1.0 is te klein","(lambda (y) (/ x y)) is geen procedure"],ok:1,why:"1 → x → 1 → x → … want x/(x/y) = y. Demping (het gemiddelde van y en x/y) lost dat op."},
+  {q:"Wat is (let ((y 5)) (* y 2)) eigenlijk?",codeOpts:true,opts:["Een nieuw concept, los van lambda","((lambda (y) (* y 2)) 5)","(define y 5) en daarna (* y 2)","(lambda (y) (* y 2))"],ok:1,why:"let is syntactische suiker: een lambda die je meteen oproept. De namen worden parameters, de waarden worden argumenten."}
+];
+let answered={};
+function renderQuiz(){
+  const box=$("#quiz");answered={};
+  box.innerHTML=QUIZ.map((it,qi)=>`<div class="qq" data-q="${qi}">
+    <h3><span class="num">${qi+1}.</span>${esc(it.q)}</h3>
+    ${it.code?`<pre class="code">${hl(it.code)}</pre>`:""}
+    <div class="opts">${it.opts.map((o,oi)=>`<button type="button" class="opt${it.codeOpts?" code":""}" data-o="${oi}">${it.codeOpts?hl(o).replace(/\n/g,"<br>"):esc(o)}</button>`).join("")}</div>
+    <p class="why" hidden></p></div>`).join("");
+  updateScore();
+}
+function updateScore(){
+  const right=Object.values(answered).filter(Boolean).length;
+  $("#q-score").textContent=`${right} van ${QUIZ.length} juist`+(Object.keys(answered).length===QUIZ.length?(right===QUIZ.length?" · alles juist!":" · lees de uitleg bij de foute"):"");
+}
+$("#quiz").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const qd=b.closest(".qq"),qi=+qd.dataset.q,oi=+b.dataset.o,it=QUIZ[qi];
+  if(qi in answered)return;
+  answered[qi]=oi===it.ok;
+  $$(".opt",qd).forEach((o,i)=>{o.disabled=true;if(i===it.ok)o.classList.add("right");else if(i===oi)o.classList.add("wrong");});
+  const w=$(".why",qd);w.hidden=false;
+  w.innerHTML=(oi===it.ok?`<b class="ok">✓ Juist.</b> `:`<b class="bad">✗ Niet juist.</b> `)+esc(it.why);
+  updateScore();
+});
+$("#q-reset").addEventListener("click",renderQuiz);
+renderQuiz();
+
+/* ---------- nav: huidige sectie ---------- */
+const links=$$('.toc a[href^="#"]').filter(a=>a.getAttribute("href")!=="#top");
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>{if(a.getAttribute("href")==="#"+en.target.id)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}});},{rootMargin:"-35% 0px -60% 0px"});
+  $$("section.station").forEach(s=>io.observe(s));
+}
+})();
+</script>
+
+</body></html>

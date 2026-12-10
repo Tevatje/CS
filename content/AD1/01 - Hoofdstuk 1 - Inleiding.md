@@ -17,8 +17,6 @@ aliases:
 
 ---
 
-# Hoofdstuk 1: Inleiding
-
 > [!NOTE] Doel van Hoofdstuk 1
 > Dit hoofdstuk bouwt het fundament voor heel de cursus: de precieze taal rond **data en algoritmen**, **abstractie via ADT's** in R7RS Scheme, **genericiteit**, het **Dictionary ADT** als rode draad, en het wiskundige kader ($O, \Omega, \Theta$) om **snelheid en geheugengebruik** te analyseren.
 

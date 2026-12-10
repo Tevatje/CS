@@ -17,8 +17,6 @@ aliases:
 
 ---
 
-# ⚙️ Core Procedures & Code Analyse (Hoofdstuk 1 t/m 7)
-
 > [!NOTE] Waarom deze aparte gids?
 > In AD1 zijn de Scheme-implementaties geen willekeurige code: ze bouwen voort op **7 vaste Scheme-idiomen** en bevatten subtiele mechanismen (zoals hogere-orde mutatoren `child!`, lokale shadowing voor 1-gebaseerde heap-indexering en terugval-lussen). Wie deze patronen beheerst, doorziet *elke* core procedure in één oogopslag.
 

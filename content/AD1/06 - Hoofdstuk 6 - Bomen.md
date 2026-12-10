@@ -19,8 +19,6 @@ Vorige: [[05 - Hoofdstuk 5 - Sorteren]] | [[00 - Voorblad & Studiestrategie|Voor
 
 ---
 
-# Hoofdstuk 6: Bomen
-
 > [!NOTE] Doel van Hoofdstuk 6
 > We introduceren hiërarchische structuren (**bomen**), onderzoeken hoe je ze systematisch doorloopt (**DFS & BFS**, zowel recursief als iteratief), en lossen het **Dictionary-probleem** op in $O(\log n)$ via **Binaire Zoekbomen (BST's)** en zelfbalancerende **AVL-bomen**.
 
