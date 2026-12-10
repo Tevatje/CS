@@ -12,7 +12,7 @@ tags:
 ---
 
 > [!tip] Studietip
-> Herhaal **[[Les 9 15-10-2026|Les 9 (Hogere-orde procedures & fixpunten)]]** grondig als basis voor dit hoofdstuk!
+> Herhaal **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 (Hogere-orde procedures & fixpunten)]]** grondig als basis voor dit hoofdstuk!
 
 ## 1. De `apply`-procedure & Variabele Ariteit
 

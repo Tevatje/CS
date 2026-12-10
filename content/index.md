@@ -16,7 +16,6 @@ Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisban
 | **[[Logica/index\|Logica en Formele Systemen]]** | Propositielogica, Waarheidstabellen, Semantische Tableaus & Natuurlijke Deductie | [[Propositielogica - Semantiek en Geldig gevolg\|Semantiek & Tableaus]] · [[Propositielogica - Afleidingen\|Afleidingen]] |
 | **[[Foundations of AI/index\|Foundations of AI]]** | Geschiedenis, Filosofie, Cognitie & Fundamentele AI-concepten *(EN)* | [[Les 1 5-10-2026 Part 1\|Lecture 1]] · [[Les 3 2-11-2026\|Lecture 3]] |
 | **[[Bouwstenen van de Taal/index\|Bouwstenen van de Taal]]** | Taalkunde, De Saussure, Chomsky, Fonetiek/Fonologie, Semantiek, Pragmatiek & Syntaxis | [[Samenvatting Bouwstenen van de taal (3-10-2026)\|Samenvatting (NL)]] · [[Summary Building Blocks of Language (EN)\|Summary (EN)]] |
-| **[[Wiskunde Basis/index\|Wiskunde Basis]]** | WPO's, Zelfstudie & StudyGPS | [[Les 1 HOC 24-09-2026\|Praktische Info]] |
 
 ---
 

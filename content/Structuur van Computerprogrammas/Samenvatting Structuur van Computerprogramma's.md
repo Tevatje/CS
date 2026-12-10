@@ -35,7 +35,7 @@ flowchart LR
 
 > [!info]- Bronnen & deeloverzichten in deze map
 > - **Deelsamenvattingen:** [[Samenvatting Les 1-5]] · [[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 – Hogere orde procedures]] · [[Studiegids]] · [[Oefenexamen Les 1-5]]
-> - **Lesnotities:** [[Les 1 21-09-2026 notities|Les 1]] · [[Les 2 21-09-2026|Les 2]] · [[Les 3 24-09-2026|Les 3]] · [[Les 3 24-09-2026 deel 2|Les 3 (deel 2)]] · [[Les 3.5 deel 3|Les 3 (deel 3)]] · [[Les 4 (29-09-2026) - Structuur van Computerprogramma's|Les 4]] · [[Les 4 deel 2 H3  29-09-2026 Complexe procedures|Les 4 (deel 2)]] · [[Les 5 1-10-2026|Les 5]] · [[Les 5 1-10-2026 deel 2|Les 5 (deel 2)]] · [[Les 6 6-10-2026|Les 6]] · [[Les 6 deel 2|Les 6 (deel 2)]] · [[Les 7 8-10-2026|Les 7]] · [[Les 9 15-10-2026|Les 9]] · [[Les 9 deel 2|Les 9 (deel 2)]] · [[Les 10 22-10-2026|Les 10]] · [[Les 11 4-11-2026|Les 11]] · [[Les 12 5-11-2026|Les 12]] · [[Les 12.5 5-11-2026|Les 12 (deel 2)]]
+> - **Lesnotities:** [[Les 1 21-09-2026 notities|Les 1]] · [[Les 2 21-09-2026|Les 2]] · [[Les 3 24-09-2026|Les 3]] · [[Les 3 24-09-2026 deel 2|Les 3 (deel 2)]] · [[Les 4 (29-09-2026) - Structuur van Computerprogramma's|Les 4]] · [[Les 4 deel 2 H3  29-09-2026 Complexe procedures|Les 4 (deel 2)]] · [[Les 5 1-10-2026|Les 5]] · [[Les 5 1-10-2026 deel 2|Les 5 (deel 2)]] · [[Les 6 6-10-2026|Les 6]] · [[Les 6 deel 2|Les 6 (deel 2)]] · [[Les 7 8-10-2026|Les 7]] · [[Les 10 22-10-2026|Les 10]] · [[Les 11 4-11-2026|Les 11]]
 
 ---
 

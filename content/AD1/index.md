@@ -27,8 +27,6 @@ Welkom bij de cursusmap voor **Algoritmen en Datastructuren 1 (AD1)**.
 - 📖 **[[08 - Woordenlijst (Glossary)]]** — Verklarende woordenlijst van 120+ begrippen (NL/EN)
 - ⚙️ **[[09 - Core Procedures & Code Analyse]]** — Diepgaande anatomie van alle Scheme-procedures
 
-## 📝 Eigen Lesnotities (Hoorcolleges)
-- [[Les 1 20-10-2026|Les 1 — Inleiding & performantie van algoritmen]]
+## 📝 Eigen Lesnotities (Hoorcolleges met Slides/Voorbeelden)
 - [[Les 2 3-11-2026|Les 2 — Performantie van algoritmen & datatypes]]
 - [[Les 3 9-11-2026|Les 3 — Strings en patroonherkenning]]
-- [[Les 4 12-11-2026|Les 4 — Knuth-Morris-Pratt (KMP)]]

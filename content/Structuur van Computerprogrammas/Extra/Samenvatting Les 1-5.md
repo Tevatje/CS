@@ -32,7 +32,6 @@ flowchart LR
 > - [[Les 2 21-09-2026|Les 2]]: evaluator 1.0, `define`, globale omgeving
 > - [[Les 3 24-09-2026|Les 3]]: ingebouwde procedures, predicaten, substitutie- vs omgevingsmodel
 > - [[Les 3 24-09-2026 deel 2|Les 3 (deel 2)]]: scope, procedurele abstractie, strings
-> - [[Les 3.5 deel 3|Les 3 (deel 3)]]: `if` en `cond`
 > - [[Les 4 (29-09-2026) - Structuur van Computerprogramma's|Les 4]]: types, Racket vs R5RS, libraries, afbeeldingen
 > - [[Les 4 deel 2 H3  29-09-2026 Complexe procedures|Les 4 (deel 2)]]: `cond`/`else`, lokale definities, recursie, Newton
 > - [[Les 5 1-10-2026|Les 5]]: blokstructuur, vrije/gebonden variabelen, scoping
