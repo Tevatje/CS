@@ -3,7 +3,7 @@ publish: true
 title: CS & AI — VUB Study Hub
 description: Centrale kennisbank en blog voor Computer Science & Artificial Intelligence aan de VUB
 created: 2026-12-09T07:48:37.572Z
-modified: 2026-12-10T12:47:54.227Z
+modified: 2026-12-10T12:51:47.772Z
 ---
 
 
