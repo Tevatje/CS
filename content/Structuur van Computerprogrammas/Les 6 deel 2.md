@@ -12,10 +12,7 @@ tags:
   - procedures-vs-processen
 ---
 
-
 ## 1. Directe vs. indirecte recursie
-
-![[PICS/Pasted image 20261008142823.png]]
 
 > [!abstract] Kern
 > Soms gaat een recursieve oproep **via een andere procedure**.
@@ -60,8 +57,6 @@ Voorbeeld van de uitvoering van `(my-even? 3)`:
 ---
 
 ## 2. Procedures vs. processen: overzicht
-
-![[PICS/Pasted image 20261008142838.png]]
 
 Het schema bestaat uit **twee niveaus**:
 

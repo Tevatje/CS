@@ -9,7 +9,6 @@ tags:
   - scheme
 ---
 
-
 Omwille van het feit dat er veel code is in dit onderdeel o.a. van algoritmen en datastructuren, ga ik de verwerking van code hier doen.
 
 ---
@@ -136,26 +135,16 @@ Quicksearch lijkt in de code voor `match` sterk op brute force, behalve in de la
 ### Wat is het idee?
 Stel dat er op de huidige alignering `i-t` een *mismatch* optreedt. Dan moet het patroon sowieso minstens 1 plek naar rechts opschuiven, waardoor het karakter $c_t$ op positie `i-t + n-p` (vlak ná het huidige venster) betrokken zal raken bij een volgende poging:
 - **Komt $c_t$ helemaal niet voor in het patroon $p$?** Dan kan geen enkele alignering die over $c_t$ heen ligt ooit een match vormen. We mogen het patroon dus in één keer **voorbij** $c_t$ schuiven: een sprong van $N_p + 1$.
-- **Komt $c_t$ wél voor in het patroon $p$?** Dan schuiven we het patroon precies zo ver op dat het **meest rechtse voorkomen** van die letter in $p$ mooi uitgelijnd komt te staan onder $c_t$ (sprong van $N_p - \text{index}$). Kijken we niet naar het meest rechtse voorkomen maar naar een eerder voorkomen in $p$, dan schuiven we te ver door (*overshooten*) en kunnen we een geldige match missen:
-
-![[PICS/Pasted image 20261206112822.png]]
-
-Hieronder zie je datzelfde principe toegepast op een volledige zin:
-
-![[PICS/Pasted image 20261206112855.png]]
+- **Komt $c_t$ wél voor in het patroon $p$?** Dan schuiven we het patroon precies zo ver op dat het **meest rechtse voorkomen** van die letter in $p$ mooi uitgelijnd komt te staan onder $c_t$ (sprong van $N_p - \text{index}$). Kijken we niet naar het meest rechtse voorkomen maar naar een eerder voorkomen in $p$, dan schuiven we te ver door (*overshooten*) en kunnen we een geldige match missen.
 
 ### Hoe werkt `compute-shift-function`?
 Om tijdens het zoeken in $O(1)$ de juiste sprong op te vragen zonder telkens heel het patroon opnieuw te doorlopen, bouwt `compute-shift-function` vooraf een compacte opzoektabel (`shift-table`) op in 3 stappen:
 
 1. **Bereik bepalen en tabel aanmaken (`create-table`):**
- Overloopt het patroon om de kleinste (`min-ascii`) en grootste (`max-ascii`) ASCII-waarde in $p$ te vinden. In plaats van een grote tabel voor alle mogelijke ASCII-tekens te maken, maakt hij een zo klein mogelijke vector van lengte `max-ascii - min-ascii + 1`, initieel volledig gevuld met de maximale sprong $N_p + 1$. Door telkens `min-ascii` af te trekken van de ASCII-waarde van een letter, wordt het eerste teken afgebeeld op index `0`:
-
- ![[PICS/Pasted image 20261206112920.png]]
+ Overloopt het patroon om de kleinste (`min-ascii`) en grootste (`max-ascii`) ASCII-waarde in $p$ te vinden. In plaats van een grote tabel voor alle mogelijke ASCII-tekens te maken, maakt hij een zo klein mogelijke vector van lengte `max-ascii - min-ascii + 1`, initieel volledig gevuld met de maximale sprong $N_p + 1$. Door telkens `min-ascii` af te trekken van de ASCII-waarde van een letter, wordt het eerste teken afgebeeld op index `0`.
 
 2. **Tabel invullen (`fill-table`):**
- Overloopt het patroon van links naar rechts (index $0$ tot $N_p - 1$) en schrijft op positie `ascii - min-ascii` de sprong `n-p - index` weg. Als een letter meerdere keren in $p$ voorkomt (zoals `a` in `acfa`), overschrijft het latere voorkomen automatisch de eerdere waarde, zodat enkel het **meest rechtse voorkomen** (de kleinste, veilige sprong) bewaard blijft:
-
- ![[PICS/Pasted image 20261206112940.png]]
+ Overloopt het patroon van links naar rechts (index $0$ tot $N_p - 1$) en schrijft op positie `ascii - min-ascii` de sprong `n-p - index` weg. Als een letter meerdere keren in $p$ voorkomt (zoals `a` in `acfa`), overschrijft het latere voorkomen automatisch de eerdere waarde, zodat enkel het **meest rechtse voorkomen** (de kleinste, veilige sprong) bewaard blijft.
 
 3. **Opzoekfunctie teruggeven (`lambda`) — wat als een karakter binnen of buiten de tabel valt?**
  Omdat `shift-table` enkel vakjes heeft van `min-ascii` t.e.m. `max-ascii`, mogen we niet zomaar elk willekeurig tekstkarakter `c` in de vector opzoeken. De teruggegeven `lambda` controleert daarom eerst `(>= max-ascii ascii min-ascii)`:

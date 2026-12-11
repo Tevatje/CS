@@ -13,7 +13,6 @@ tags:
   - taalverandering
 ---
 
-
 ## Praktische informatie & Organisatie
 
 ### Vakopbouw & Lesgevers
@@ -55,7 +54,6 @@ tags:
  * Dieren maken gebruik van signalen, maar deze kunnen geen oneindig aantal nieuwe boodschappen overbrengen.
  * Menselijke communicatie is fundamenteel complexer, creatiever en productiever.
  * *Conclusie:* Menselijke taal valt niet gelijk te stellen aan dierentaal of loutere signaaloverdracht.
-
 
 #### 2. Kunsttalen (Synthetische of Geconstrueerde talen)
 * **Niet-natuurlijke talen:** Hebben geen natuurlijke ontstaansgeschiedenis en geen oorspronkelijke moedertaalgemeenschap (*native speakers*).

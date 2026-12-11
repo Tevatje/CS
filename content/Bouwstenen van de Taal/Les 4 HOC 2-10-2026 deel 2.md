@@ -16,7 +16,6 @@ tags:
   - logopedie
 ---
 
-
 > [!todo] Actiepunten & Vragen aan de docent
 > - [ ] **Vraag docent:** Hoe noteer je een transcriptie in het IPA wat betreft spaties of woordonderbrekingen? (Worden woorden aan elkaar geplakt?)
 > - [ ] **Vraag docent:** Moeten we op het examen/in de praktijk letterlijk transcriberen?
@@ -40,8 +39,6 @@ De spraakontwikkeling evolueert van **vegetatieve geluiden** (bij een baby) tot 
 - **Langdurig proces:** Foneemontwikkeling duurt relatief lang. Ook het aanleren van **spreekregels** (een sociaal concept) blijft voor kinderen vaak moeilijk tot ze 12-13 jaar oud zijn.
 - **Pragmatiek:** Dit omvat het correcte sociale taalgebruik.
 
-
-
 ### Fonologische Processen
 Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te maken (bijv. klanken weglaten). 
 > **Let op:** Soms worden bepaalde klanken die als kind moeilijk waren, niet tijdig gecorrigeerd. Met als gevolg dat sommigen levenslang klankfouten blijven maken. Ook worden fonologische regels door kinderen soms verkeerd toegepast.
@@ -53,7 +50,6 @@ Kinderen passen vaak fonologische processen toe om het uitspreken makkelijker te
 - **Substitutie:** Het vervangen van een klank (gebeurt bijvoorbeeld vaak als men te snel praat).
 - *Begrip:* **Velum** = zachte gehemelte.
 - *Gouden tip:* Laat je tijdens het transcriberen niet te veel afleiden door het schrift/de spelling!
-
 
 ---
 

@@ -14,7 +14,6 @@ tags:
   - spelling
 ---
 
-
 **Datum:** 28-09-2026
 	**Vak:** Bouwstenen van de taal
 **Docent/Contact:** Stefanie Keulen (Stefanie.Keulen@vub.be)
@@ -62,7 +61,6 @@ Omdat spelling en uitspraak vaak niet één op één overeenkomen (zeker in het 
  4. **Suprasegmentale aspecten:** Zaken die de grens van één klank overschrijden, zoals waar de klemtoon ligt, de zinsmelodie en hoe lang een klank wordt aangehouden.
 * **Klinkerdriehoek / Vocaaldriehoek:** *(Aangevuld)* Een overzichtsschema dat laat zien waar de tong zich bevindt bij de uitspraak van klinkers (hoog/laag, en voor/achter in de mond).
 * Verschillende 'e'-klanken: De IPA maakt mooi het onderscheid tussen bijvoorbeeld de korte en de lange 'e'.
-
 
 ## Talige Variatie en Orthografische Systemen (Spelling)
 - **Transparantie van schrift:**
