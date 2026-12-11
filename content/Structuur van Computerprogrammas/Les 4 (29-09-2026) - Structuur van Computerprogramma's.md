@@ -13,6 +13,7 @@ tags:
   - afbeeldingen
 ---
 
+
 ## 1. Herhaling vorige lessen
 
 - **Samengestelde uitdrukkingen**: Dit zijn combinaties van andere uitdrukkingen. In Scheme gebruiken we haakjes `()` om een uitdrukking te vormen.

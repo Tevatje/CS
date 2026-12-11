@@ -2,10 +2,13 @@
 publish: true
 title: Algoritmen en Datastructuren 1 (AD1)
 description: Eigen code-uitwerkingen en hoorcollegenotities voor Algoritmen en Datastructuren 1 (R7RS Scheme, VUB)
+created: 2026-12-11T18:17:15.827Z
+modified: 2026-12-11T18:17:15.828Z
 tags:
   - AD1
   - VUB
 ---
+
 
 Welkom bij mijn notities en code-uitwerkingen voor **Algoritmen en Datastructuren 1 (AD1)**.
 

@@ -16,6 +16,7 @@ tags:
   - semiotiek
 ---
 
+
 > [!info] Overzicht
 > 9-10-2026 · Bouwstenen van de taal · Gastles
 > **Thema's:** [[#Prompting]] · [[#Kritisch omgaan met AI]] · [[#Patronen in AI-tekst]] · [[#Risico's en nadelen]] · [[#Begrijpt AI taal?]] · [[#Mensen vs. AI: taal leren]]

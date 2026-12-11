@@ -6,9 +6,10 @@ created: 2026-12-09T07:48:37.572Z
 modified: 2026-12-11T19:16:00.000Z
 ---
 
+
 Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, eigen vaknotities of blogposts te navigeren.
 
-Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactieve tools zijn ook door AI gegenereerd, maar de notities en blog zijn van mij — lees meer op **[[Over mij en AI charter V1|Over mij & mijn AI-charter →]]**.
+Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactieve tools zijn ook door AI gegenereerd, maar de notities en blog zijn van mij . Lees meer op **[[Over mij en AI charter V1|Over mij & mijn AI-charter →]]**.
 
 ---
 

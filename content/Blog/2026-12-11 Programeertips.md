@@ -9,6 +9,7 @@ tags:
   - CS
 ---
 
+
 Vandaag wil ik kort enkele tips bespreken die mij helpen bij het schrijven van efficiënte code die later nog onderhouden kan worden.
 
 Eerst en vooral is het superbelangrijk om de **fundamenten van je programmeertaal** te kennen: syntax, keywords en de procedures die je regelmatig gebruikt, zijn altijd nodig en je kan geen programma schrijven als je telkens moeite hebt met de syntax. Het klinkt echt banaal, maar het bestuderen van de basis is essentieel voor succes.

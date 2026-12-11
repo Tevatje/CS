@@ -2,11 +2,14 @@
 publish: true
 title: Wiskunde — Calculus
 description: Interactieve visualisatietool en cursusruimte voor Calculus & Differentiaalvergelijkingen (Semester 1, VUB)
+created: 2026-12-11T18:17:15.834Z
+modified: 2026-12-11T18:17:15.834Z
 tags:
   - wiskunde
   - calculus
   - VUB
 ---
+
 
 Welkom bij de cursusmap voor **Wiskunde — Calculus (Semester 1)**.
 

@@ -9,6 +9,7 @@ tags:
   - scheme
 ---
 
+
 Omwille van het feit dat er veel code is in dit onderdeel o.a. van algoritmen en datastructuren, ga ik de verwerking van code hier doen.
 
 ---

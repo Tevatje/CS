@@ -11,6 +11,7 @@ tags:
   - apply
 ---
 
+
 > [!tip] Studietip
 > Gebruik het **[[Lambda-lab H6 (Hogere-orde Procedures)|Interactief Lambda-lab H6]]** om hogere-orde procedures, closures en omgevingsdiagrammen te herhalen als basis voor dit hoofdstuk!
 

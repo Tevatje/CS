@@ -10,6 +10,7 @@ tags:
   - VUB
 ---
 
+
 Welcome to the course notes for **Foundations of AI** (Prof. Geraint A. Wiggins).
 
 ## Lectures

@@ -14,6 +14,7 @@ tags:
   - embeddings
 ---
 
+
 ## Definitie van AI
 
 - AI is de mogelijkheid van een machine om menselijke vaardigheden te vertonen, zoals leren, redeneren, plannen en creativiteit.

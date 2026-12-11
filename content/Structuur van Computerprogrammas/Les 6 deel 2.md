@@ -12,6 +12,7 @@ tags:
   - procedures-vs-processen
 ---
 
+
 ## 1. Directe vs. indirecte recursie
 
 > [!abstract] Kern
