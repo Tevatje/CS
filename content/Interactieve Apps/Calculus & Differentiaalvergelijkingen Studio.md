@@ -10,7 +10,7 @@ tags:
   - interactief
 ---
 
-> [!tip] Volledig scherm aanbevolen
+> [!tip] Volledig scherm aanbevolen *(AI-gegenereerde interactieve tool — zie [[Over mij en AI charter V1|AI-charter]])*
 > **[Open de Calculus & Differentiaalvergelijkingen Studio op volledig scherm ↗](https://tevatje.github.io/CS/static/apps/calculus-dv-visuele-tool.html)** *(live grafieken, raaklijnenvelden en stap-voor-stap oplossingsmethodes voor Calculus Semester 1)*
 
 <iframe

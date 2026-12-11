@@ -1,7 +1,7 @@
 ---
 publish: true
 title: Wiskunde — Calculus
-description: Samenvatting, formularium en interactieve visualisatietool voor Calculus & Differentiaalvergelijkingen (Semester 1, VUB)
+description: Interactieve visualisatietool en cursusruimte voor Calculus & Differentiaalvergelijkingen (Semester 1, VUB)
 tags:
   - wiskunde
   - calculus
@@ -10,9 +10,8 @@ tags:
 
 Welkom bij de cursusmap voor **Wiskunde — Calculus (Semester 1)**.
 
-## Interactieve Studio
+## Interactieve Studio (AI-gegenereerd)
 - **[[Calculus & Differentiaalvergelijkingen Studio|Calculus & Differentiaalvergelijkingen Studio (Interactieve Tool)]]** · *([Direct fullscreen openen ↗](https://tevatje.github.io/CS/static/apps/calculus-dv-visuele-tool.html))*
 
-## Samenvatting & Formularium
-- **[[Calculus_Semester1_Samenvatting|Samenvatting Calculus — Semester 1]]** *(Limieten, Continuïteit, Afgeleiden, Integralen & uitgebreide gids Differentiaalvergelijkingen)*
-- **[[Calculus_Semester1_Formularium|Formularium Calculus — Semester 1]]** *(Compact overzicht van alle formules, standaardlimieten, afgeleiden en asymptoten)*
+> [!note] Eigen samenvattingen in review
+> Uitgebreide tekstsamenvattingen en oefeningenreeksen voor Calculus worden momenteel persoonlijk nagekeken volgens mijn [[Over mij en AI charter V1|AI-charter]] voordat ze hier verschijnen.

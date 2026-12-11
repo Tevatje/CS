@@ -13,7 +13,7 @@ tags:
 
 
 > [!tip] Studietip
-> Herhaal **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 (Hogere-orde procedures & fixpunten)]]** grondig als basis voor dit hoofdstuk!
+> Gebruik het **[[Lambda-lab H6 (Hogere-orde Procedures)|Interactief Lambda-lab H6]]** om hogere-orde procedures, closures en omgevingsdiagrammen te herhalen als basis voor dit hoofdstuk!
 
 ## 1. De `apply`-procedure & Variabele Ariteit
 

@@ -1,26 +1,20 @@
 ---
 publish: true
 title: Structuur van Computerprogramma's (SICP)
-description: Samenvattingen, hoorcollegenotities (Les 1–16), oefenexamen en slides voor Structuur van Computerprogramma's (VUB)
-created: 2026-12-10T11:38:15.849Z
-modified: 2026-12-10T12:23:35.984Z
+description: Hoorcollegenotities (Les 1–16) en interactieve visualisatietools voor Structuur van Computerprogramma's (VUB)
 tags:
   - structuur-van-computerprogrammas
   - scheme
   - VUB
 ---
 
+Welkom bij mijn cursusmap voor **Structuur van Computerprogramma's** (Scheme / Racket & SICP).
 
-Welkom bij de cursusmap voor **Structuur van Computerprogramma's** (Scheme / Racket & SICP).
-
-## Samenvattingen & Interactieve Apps
+## Interactieve Tools (AI-gegenereerd)
 - **[[Interactieve Samenvatting SCP1 (H1-H11)|Interactieve Samenvatting H1–H11 (App + Checklist)]]** · *([Direct fullscreen openen ↗](https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html))*
 - **[[Lambda-lab H6 (Hogere-orde Procedures)|Interactief Lambda-lab H6 (Zelftest & Visualisatie)]]** · *([Direct fullscreen openen ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html))*
-- **[[Samenvatting Structuur van Computerprogramma's|Volledige Samenvatting (Les 1–12)]]**
-- **[[Les 8.5- 9 Samenvatting H6 - Hogere orde procedures|Samenvatting H6 — Hogere-orde & Anonieme Procedures]]**
-- **[[Studiegids|Studiegids (Les 1–5)]]**
 
-## Hoorcollegenotities (Chronologisch)
+## Eigen Hoorcollegenotities (Chronologisch)
 1. [[Les 1 21-09-2026 notities|Les 1 — Inleiding: praktische info & Scheme]]
 2. [[Les 2 21-09-2026|Les 2 — Evaluator 1.0 & de omgeving]]
 3. [[Les 3 24-09-2026|Les 3 — REPL, procedures & evaluatiemodellen]] · [[Les 3 24-09-2026 deel 2|Deel 2 (Scope & Strings)]]

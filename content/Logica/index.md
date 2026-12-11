@@ -1,18 +1,14 @@
 ---
 publish: true
 title: Logica en Formele Systemen
-description: Samenvattingen en hoorcollegenotities voor Propositielogica, Semantische Tableaus en Natuurlijke Deductie (Prof. Doryan Temmerman, VUB)
-created: 2026-12-10T11:38:15.858Z
-modified: 2026-12-10T12:13:36.453Z
+description: Cursusruimte voor Propositielogica, Semantische Tableaus en Natuurlijke Deductie (Prof. Doryan Temmerman, VUB)
 tags:
   - logica
   - propositielogica
   - VUB
 ---
 
-
 Welkom bij de cursusmap voor **Logica en Formele Systemen** (Prof. dr. Doryan Temmerman).
 
-## Uitgebreide Samenvattingen
-- **[[Propositielogica - Semantiek en Geldig gevolg|Propositielogica — Semantiek en Geldig Gevolg]]** *(Waarheidstabellen, semantische tableaus, $\Sigma \models \varphi$)*
-- **[[Propositielogica - Afleidingen|Propositielogica — Afleidingen (Natuurlijke Deductie)]]** *(Formele bewijsregels, $\Sigma \vdash \varphi$)*
+> [!note] Samenvattingen in review
+> De samenvattingen voor *Propositielogica — Semantiek & Geldig gevolg* en *Afleidingen (Natuurlijke Deductie)* worden momenteel persoonlijk nagekeken volgens mijn [[Over mij en AI charter V1|AI-charter]] voordat ze online komen.

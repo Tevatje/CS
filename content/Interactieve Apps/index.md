@@ -12,6 +12,9 @@ tags:
 
 Hier vind je alle **interactieve studietools, visualisaties, checklists en zelftests** van deze kennisbank overzichtelijk bij elkaar. Je kunt elke tool **binnen Quartz** bekijken of met één klik **op volledig scherm** openen.
 
+> [!info] AI-transparantie ([[Over mij en AI charter V1|AI-charter]])
+> Deze interactieve web-apps zijn **AI-gegenereerd** als visueel studiehulpmiddel. Zie mijn [[Over mij en AI charter V1|Over mij & AI-charter]] voor mijn afspraken rond AI-gebruik op deze site.
+
 ---
 
 ## Beschikbare Interactieve Tools

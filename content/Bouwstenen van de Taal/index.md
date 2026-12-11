@@ -1,21 +1,14 @@
 ---
 publish: true
 title: Bouwstenen van de Taal
-description: Samenvattingen (NL & EN) en hoorcollegenotities voor Taalkunde, Fonetiek, Fonologie, Semantiek, Pragmatiek en Syntaxis (VUB)
-created: 2026-12-10T11:38:15.862Z
-modified: 2026-12-10T12:13:36.449Z
+description: Eigen hoorcollegenotities voor Taalkunde, Fonetiek, Fonologie, Semantiek, Pragmatiek en Syntaxis (VUB)
 tags:
   - bouwstenen-van-de-taal
   - taalkunde
   - VUB
 ---
 
-
-Welkom bij de cursusmap voor **Bouwstenen van de Taal**.
-
-## Volledige Samenvattingen (NL & EN)
-- 🇳🇱 **[[Samenvatting Bouwstenen van de taal (3-10-2026)|Volledige Samenvatting — Bouwstenen van de Taal (NL)]]**
-- 🇬🇧 **[[Summary Building Blocks of Language (EN)|Full Summary — Building Blocks of Language (EN)]]**
+Welkom bij mijn hoorcollegenotities voor **Bouwstenen van de Taal**.
 
 ## Hoorcollegenotities
 - [[Les 1 21-09-2026 Inleiding|Les 1 — Inleiding, Taaldiversiteit & Taalverandering]]
