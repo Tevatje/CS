@@ -6,7 +6,6 @@ created: 2026-12-09T07:48:37.572Z
 modified: 2026-12-11T19:16:00.000Z
 ---
 
-
 Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, eigen vaknotities of blogposts te navigeren.
 
 Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactieve tools zijn ook door AI gegenereerd, maar de notities en blog zijn van mij . Lees meer op **[[Over mij en AI charter V1|Over mij & mijn AI-charter →]]**.
@@ -28,7 +27,7 @@ Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactiev
 
 | Vak | Focus & Onderwerpen | Direct naar Notities & Tools |
 | :--- | :--- | :--- |
-| **[[AD1/index\|Algoritmen en Datastructuren 1 (AD1)]]** | R7RS Scheme, Complexiteit ($O/\Theta$), Strings, Patroonherkenning (KMP/QuickSearch) & Datastructuren | [[Samenvatting Algo en Data\|Eigen Code-samenvatting]] · [[Les 2 3-11-2026\|Les 2]] · [[Les 3 9-11-2026\|Les 3]] |
+| **[[AD1/index\|Algoritmen en Datastructuren 1 (AD1)]]** | R7RS Scheme, Complexiteit ($O/\Theta$), Strings, Patroonherkenning (KMP/QuickSearch) & Datastructuren | [[Samenvatting Algo en Data H2\|Eigen Code-samenvatting]] · [[Les 2 3-11-2026\|Les 2]] · [[Les 3 9-11-2026\|Les 3]] |
 | **[[Structuur van Computerprogrammas/index\|Structuur van Computerprogramma's]]** | Scheme/Racket, Evaluator, Scope, Recursie, Hogere-orde Procedures, Mutatie, OOP & Streams | [[Structuur van Computerprogrammas/index\|Alle Lesnotities (Les 1–16)]] · [[Interactieve Samenvatting SCP1 (H1-H11)\|App H1–H11]] · [[Lambda-lab H6 (Hogere-orde Procedures)\|Lambda-lab H6]] |
 | **[[Foundations of AI/index\|Foundations of AI]]** | Geschiedenis, Filosofie, Cognitie & Fundamentele AI-concepten *(EN)* | [[Les 1 5-10-2026 Part 1\|Lecture 1 (Part 1)]] · [[Les 1 5-10-2026 Part 2\|Part 2]] · [[Les 3 2-11-2026\|Lecture 3]] |
 | **[[Bouwstenen van de Taal/index\|Bouwstenen van de Taal]]** | Taalkunde, Fonetiek/Fonologie, IPA, Semantiek, Pragmatiek & Syntaxis | [[Bouwstenen van de Taal/index\|Alle Lesnotities (Les 1–10)]] |
@@ -42,6 +41,7 @@ Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactiev
 Schrijfwerk, projecten en persoonlijke inzichten buiten de vakken om vind je in **[[Blog/index|Blog →]]**:
 - **[[2026-12-11 Programeertips|Programmeertips]]** *(11 dec 2026)* — Fundamenten, comments, leesbaarheid en modulariteit.
 - **[[2026-12-10-welkom|Welkom op mijn CS & AI Blog]]** *(10 dec 2026)*
+- **[[Woordenlijst|Woordenlijst]]** — Centrale begrippenlijst die termen automatisch op elke pagina linkt met hover-preview.
 - **[[Over mij en AI charter V1|Over mij & AI-charter]]** — Wie ik ben en hoe AI op deze website gebruikt wordt.
 
 ---

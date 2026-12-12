@@ -2,14 +2,11 @@
 publish: true
 title: Structuur van Computerprogramma's (SICP)
 description: Hoorcollegenotities (Les 1–16) en interactieve visualisatietools voor Structuur van Computerprogramma's (VUB)
-created: 2026-12-11T18:17:15.833Z
-modified: 2026-12-11T18:17:15.834Z
 tags:
   - structuur-van-computerprogrammas
   - scheme
   - VUB
 ---
-
 
 Welkom bij mijn cursusmap voor **Structuur van Computerprogramma's** (Scheme / Racket & SICP).
 

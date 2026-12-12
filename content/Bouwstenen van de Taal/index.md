@@ -2,14 +2,11 @@
 publish: true
 title: Bouwstenen van de Taal
 description: Eigen hoorcollegenotities voor Taalkunde, Fonetiek, Fonologie, Semantiek, Pragmatiek en Syntaxis (VUB)
-created: 2026-12-11T18:17:15.829Z
-modified: 2026-12-11T18:17:15.829Z
 tags:
   - bouwstenen-van-de-taal
   - taalkunde
   - VUB
 ---
-
 
 Welkom bij mijn hoorcollegenotities voor **Bouwstenen van de Taal**.
 

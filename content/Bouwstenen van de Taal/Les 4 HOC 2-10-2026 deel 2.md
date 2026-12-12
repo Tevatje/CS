@@ -16,7 +16,6 @@ tags:
   - logopedie
 ---
 
-
 > [!todo] Actiepunten & Vragen aan de docent
 > - [ ] **Vraag docent:** Hoe noteer je een transcriptie in het IPA wat betreft spaties of woordonderbrekingen? (Worden woorden aan elkaar geplakt?)
 > - [ ] **Vraag docent:** Moeten we op het examen/in de praktijk letterlijk transcriberen?

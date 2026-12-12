@@ -8,5 +8,4 @@ tags:
   - blog
 ---
 
-
 Welkom op mijn **Blog**, een plek voor artikels en inzichten tijdens mijn studies in AI aan de VUB, en daarbuiten ook nog extra coole dingen zoals projecten :)

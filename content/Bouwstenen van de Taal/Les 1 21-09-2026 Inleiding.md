@@ -13,7 +13,6 @@ tags:
   - taalverandering
 ---
 
-
 ## Praktische informatie & Organisatie
 
 ### Vakopbouw & Lesgevers

@@ -1,8 +1,3 @@
----
-publish: true
-created: 2026-12-11T18:30:52.533Z
-modified: 2026-12-11T18:49:58.629Z
----
 
 Ik heb al in het verleden geprogrammeerd, voornamelijk in Python, omdat ik games wou leren maken, maar YouTube-tutorials volgen en echt programmeren verschillen als hemel en aarde.
 

@@ -13,7 +13,6 @@ tags:
   - debuggen
 ---
 
-
 Een programma kan beslissingen nemen door middel van `if`- en `cond`-expressies.
 
 ## 1. Condities: `if` en `cond`

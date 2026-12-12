@@ -1,3 +1,23 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Subtiele gestippelde onderlijning voor automatische woordenlijst-links
+a.internal.glossary-link {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  border-bottom: 1.5px dotted var(--secondary);
+  transition:
+    color 0.15s ease,
+    border-bottom-color 0.15s ease,
+    background-color 0.15s ease;
+
+  &:hover {
+    color: var(--secondary);
+    border-bottom-style: solid;
+    background-color: var(--highlight);
+    border-radius: 3px;
+  }
+}
