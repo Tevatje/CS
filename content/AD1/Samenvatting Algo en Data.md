@@ -68,58 +68,58 @@ De code zelf is relatief simpel: we gaan steeds karakters vergelijken en één p
 > appel
 > 
 > de aap pakt verse appels
-> appel
+>  appel
 > 
 > de aap pakt verse appels
-> appel
+>   appel
 > 
 > de aap pakt verse appels
-> appel
+>    appel
 > 
 > de aap pakt verse appels
-> appel
+>     appel
 > 
 > de aap pakt verse appels
-> appel
+>      appel
 > 
 > de aap pakt verse appels
-> appel
+>       appel
 > 
 > de aap pakt verse appels
-> appel
+>        appel
 > 
 > de aap pakt verse appels
-> appel
+>         appel
 > 
 > de aap pakt verse appels
-> appel
+>          appel
 > 
 > de aap pakt verse appels
-> appel
+>           appel
 > 
 > de aap pakt verse appels
-> appel
+>            appel
 > 
 > de aap pakt verse appels
-> appel
+>             appel
 > 
 > de aap pakt verse appels
-> appel
+>              appel
 > 
 > de aap pakt verse appels
-> appel
+>               appel
 > 
 > de aap pakt verse appels
-> appel
+>                appel
 > 
 > de aap pakt verse appels
-> appel
+>                 appel
 > 
 > de aap pakt verse appels
-> appel
+>                  appel
 > 
 > de aap pakt verse appels
-> appel ; MATCH gevonden op index 18!
+>                   appel ; MATCH gevonden op index 18!
 > ```
 
 Zoals je ziet neemt brute force enorm veel stappen, omdat het alle mogelijkheden één voor één uitprobeert (`alignering + 1`).
@@ -224,19 +224,19 @@ Om tijdens het zoeken in $O(1)$ de juiste sprong op te vragen zonder telkens hee
 > appel ; d ≠ a --> c_t = 'p' (2e 'p' in tabel: shift 3)
 > 
 > de aap pakt verse appels
-> appel ; a=a, a ≠ p --> c_t = 'a' (in tabel: shift 5)
+>    appel ; a=a, a ≠ p --> c_t = 'a' (in tabel: shift 5)
 > 
 > de aap pakt verse appels
-> appel ; a=a, k ≠ p --> c_t = 'e' (in tabel: shift 2)
+>         appel ; a=a, k ≠ p --> c_t = 'e' (in tabel: shift 2)
 > 
 > de aap pakt verse appels
-> appel ; t ≠ a --> c_t = 's' (buiten tabel: shift 6)
+>           appel ; t ≠ a --> c_t = 's' (buiten tabel: shift 6)
 > 
 > de aap pakt verse appels
-> appel ; e ≠ a --> c_t = 'e' (in tabel: shift 2)
+>                 appel ; e ≠ a --> c_t = 'e' (in tabel: shift 2)
 > 
 > de aap pakt verse appels
-> appel ; MATCH gevonden op index 18!
+>                   appel ; MATCH gevonden op index 18!
 > ```
 
 Quicksearch werkt statistisch heel goed op Engelse tekst omdat daar een beperkt ASCII-bereik in zit (kleine tabel bij *preprocessing*, maar wel genoeg verschillende letters om vaak $N_p + 1$ te springen), terwijl het in bv. het Mandarijn veel trager zou zijn om op te bouwen (door de enorme range aan verschillende karakters/codepoints in `shift-table`).
@@ -304,6 +304,47 @@ Stel dat we `sigma[i-p]` willen invullen (dus voor het deelwoord `p[0 .. i-p - 1
 3. **Mismatch én `k = 0` (`else`):**
  Er is geen kortere overlap meer om op terug te vallen en ook de allereerste letter `p[0]` matcht niet met `p[i-p - 1]`. De overlap `sigma[i-p]` is dus `0`, en we gaan door naar `i-p + 1` met `k = 0`.
 
+> [!example]- Demonstratie: `sigma-table` stap voor stap opbouwen voor `p = "lalaland"`
+> Initieel: `sigma-table = #(0 0 0 0 0 0 0 0)`, we starten met `i-p = 2` en `k = 0`.
+> We schuiven een kopie van `p` (het prefix, op index `k`) onder `p` zelf (op index `i-p - 1`) en vergelijken telkens de karakters op `^`:
+>
+> ```text
+> index: 01234567
+> p:     lalaland
+>         lalaland ; i-p=2, k=0: p[0]='l' ≠ p[1]='a' (k=0) --> sigma[2] = 0
+>         ^          sigma = #(0 0 0 0 0 0 0 0)  --> i-p=3, k=0
+>
+> p:     lalaland
+>          lalaland ; i-p=3, k=0: p[0]='l' == p[2]='l' --> sigma[3] = 0+1 = 1
+>          ^          sigma = #(0 0 0 1 0 0 0 0)  --> i-p=4, k=1
+>
+> p:     lalaland
+>          lalaland ; i-p=4, k=1: p[1]='a' == p[3]='a' --> sigma[4] = 1+1 = 2
+>           ^         sigma = #(0 0 0 1 2 0 0 0)  --> i-p=5, k=2
+>
+> p:     lalaland
+>          lalaland ; i-p=5, k=2: p[2]='l' == p[4]='l' --> sigma[5] = 2+1 = 3
+>            ^        sigma = #(0 0 0 1 2 3 0 0)  --> i-p=6, k=3
+>
+> p:     lalaland
+>          lalaland ; i-p=6, k=3: p[3]='a' == p[5]='a' --> sigma[6] = 3+1 = 4
+>             ^       sigma = #(0 0 0 1 2 3 4 0)  --> i-p=7, k=4
+>
+> p:     lalaland
+>          lalaland ; i-p=7, k=4: p[4]='l' ≠ p[6]='n' (k>0) --> terugval!
+>              ^      k = sigma[4] = 2  (i-p blijft 7, kopie schuift op)
+>
+> p:     lalaland
+>            lalaland ; i-p=7, k=2: p[2]='l' ≠ p[6]='n' (k>0) --> terugval!
+>              ^        k = sigma[2] = 0  (i-p blijft 7, kopie schuift op)
+>
+> p:     lalaland
+>              lalaland ; i-p=7, k=0: p[0]='l' ≠ p[6]='n' (k=0) --> sigma[7] = 0
+>              ^          sigma = #(0 0 0 1 2 3 4 0)  --> i-p=8 (lus stopt)
+> ```
+>
+> Tot slot zet `(vector-set! sigma-table 0 -1)` index `0` op `-1` $\rightarrow$ **`#(-1 0 0 1 2 3 4 0)`**.
+
 ### Implementatie
 
 ```scheme
@@ -365,10 +406,10 @@ Stel dat we `sigma[i-p]` willen invullen (dus voor het deelwoord `p[0 .. i-p - 1
 > lalaland ; mismatch op i-p = 6 ('l' ≠ 'n') --> shift 6 - 4 = 2
 > 
 > lalalalaland
-> lalaland ; skip 0..3, start i-p = 4 --> mismatch i-p = 6, shift 2
+>   lalaland ; skip 0..3, start i-p = 4 --> mismatch i-p = 6, shift 2
 > 
 > lalalalaland
-> lalaland ; skip 0..3, start i-p = 4 ('land') --> MATCH op index 4!
+>     lalaland ; skip 0..3, start i-p = 4 ('land') --> MATCH op index 4!
 > ```
 
 ### Performantie-onderzoek KMP
@@ -419,14 +460,14 @@ $$\text{worst-case: } f_{\text{match}}(N_t, N_p) \in O(N_t + N_p)$$
 
 ## 1.4 Samenvattend overzicht & conclusie
 
-|Algoritme |Preprocessing |Best case (`match`) |Worst case (totaal) |Kenmerken & wanneer gebruiken? |
-| :--- | :---: | :---: | :---: | :--- |
-| **Brute force** |Geen ($O(1)$) | $O(N_p)$* | $O(N_t \cdot N_p)$ |Simpelste code, geen extra geheugen, maar traag. |
-| **Quicksearch** | $O(N_p + \lvert\Sigma\rvert)$ | $O(N_t / N_p)$ | $O(N_p + \lvert\Sigma\rvert + N_t \cdot N_p)$ |Statistisch erg snel op gewone (Engelse) tekst met kleine ASCII-range. |
-| **KMP** | $O(N_p)$ | $O(N_p)$* | **$O(N_t + N_p)$** |Gegarandeerd lineair; ideaal bij veel herhaling en kleine alfabetten (bv. DNA). |
+| Algoritme       |         Preprocessing         | Best case (`match`) |              Worst case (totaal)              | Kenmerken & wanneer gebruiken?                                                  |
+| :-------------- | :---------------------------: | :-----------------: | :-------------------------------------------: | :------------------------------------------------------------------------------ |
+| **Brute force** |         Geen ($O(1)$)         |      $O(N_p)$*      |              $O(N_t \cdot N_p)$               | Simpelste code, geen extra geheugen, maar traag.                                |
+| **Quicksearch** | $O(N_p + \lvert\Sigma\rvert)$ |   $O(N_t / N_p)$    | $O(N_p + \lvert\Sigma\rvert + N_t \cdot N_p)$ | Statistisch erg snel op gewone (Engelse) tekst met kleine ASCII-range.          |
+| **KMP**         |           $O(N_p)$            |      $O(N_p)$*      |              **$O(N_t + N_p)$**               | Gegarandeerd lineair; ideaal bij veel herhaling en kleine alfabetten (bv. DNA). |
 
 *\*($O(1)$ enkel in het triviale geval dat $N_p > N_t$).*
 
 > [!important] Belangrijke les over patroonherkenning & strings
 > - **Patroonherkenning** is moeilijk en tijdrovend: het is één van de dingen waar computers zeer slecht in zijn en mensen net heel goed in zijn. Het vormt dan ook één van de centrale vraagstukken binnen de **artificiële intelligentie** (zowel voor tekst, beeld als geluid).
-> - **Strings als datastructuur:** strings aan elkaar plakken is niet moeilijk, maar strings achteraf terug correct uit elkaar halen is moeilijk en tijdrovend. Strings dienen bijgevolg **enkel om met gebruikers te communiceren** — ze vormen **de armste datastructuur die er bestaat**!
+> - **Strings als datastructuur:** strings aan elkaar plakken is niet moeilijk, maar strings achteraf terug correct uit elkaar halen is moeilijk en tijdrovend. Strings dienen bijgevolg **enkel om met gebruikers te communiceren** , ze vormen **de armste datastructuur**
