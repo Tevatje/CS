@@ -16,11 +16,11 @@ export interface GlossaryLinkerOptions {
 }
 
 interface GlossaryEntry {
-  /** Lowercased match phrase */
+  /** Match phrase */
   phrase: string
-  /** Canonical heading anchor slug (used for deduplication so a term and its aliases link at most once per page) */
+  /** Canonical anchor slug (used for deduplication so a term and its aliases link at most once per page) */
   anchor: string
-  /** Display label of the canonical heading */
+  /** Display label of the canonical term */
   heading: string
 }
 
@@ -48,6 +48,7 @@ const SKIP_TAGS = new Set([
 ])
 
 const SKIP_CLASSES = new Set(["callout-title", "katex", "math", "mermaid", "no-glossary"])
+const TABLE_HEADER_WORDS = new Set(["begrip", "term", "woord", "concept"])
 
 function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -73,11 +74,23 @@ function stripFrontmatter(src: string): string {
   return match ? src.slice(match[0].length) : src
 }
 
-function parseGlossaryEntries(markdown: string, minTermLength: number): GlossaryEntry[] {
+function extractTextContent(node: Element | ElementContent): string {
+  if (node.type === "text") return node.value
+  if (node.type === "element") {
+    return node.children.map((c) => extractTextContent(c)).join("")
+  }
+  return ""
+}
+
+function parseGlossaryEntries(
+  markdown: string,
+  minTermLength: number,
+): { entries: GlossaryEntry[]; rowAnchors: Map<string, string> } {
   const body = stripFrontmatter(markdown)
   const lines = body.split(/\r?\n/)
   const slugger = new HeadingSlugger()
   const entriesByPhrase = new Map<string, GlossaryEntry>()
+  const rowAnchors = new Map<string, string>()
 
   let inFence = false
   let currentAnchor: string | null = null
@@ -85,7 +98,9 @@ function parseGlossaryEntries(markdown: string, minTermLength: number): Glossary
   let currentSkipped = false
 
   const registerPhrase = (raw: string, anchor: string, heading: string) => {
-    const clean = stripInlineMarkdown(raw).replace(/^["'“”‘’]+|["'“”‘’]+$/g, "").trim()
+    const clean = stripInlineMarkdown(raw)
+      .replace(/^["'“”‘’]+|["'“”‘’]+$/g, "")
+      .trim()
     if (clean.length < minTermLength) return
     const key = clean.toLowerCase()
     if (!entriesByPhrase.has(key)) {
@@ -101,7 +116,42 @@ function parseGlossaryEntries(markdown: string, minTermLength: number): Glossary
     }
     if (inFence) continue
 
-    // Track ALL headings (# .. ######) with HeadingSlugger so anchor IDs stay 100% synced with Quartz
+    // 1. Parse Markdown table rows: `| Begrip | Synoniemen | Betekenis |`
+    if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
+      const cells = trimmed
+        .slice(1, -1)
+        .split("|")
+        .map((c) => c.trim())
+      if (cells.length >= 2) {
+        // Skip separator row (`| :--- | :--- | ... |`)
+        if (cells.every((c) => /^:?-{2,}:?$/.test(c))) continue
+        const rawTerm = stripInlineMarkdown(cells[0]!)
+        if (!rawTerm || TABLE_HEADER_WORDS.has(rawTerm.toLowerCase())) continue
+        if (rawTerm.length < minTermLength) continue
+
+        const anchor = slugger.slug(rawTerm)
+        rowAnchors.set(rawTerm.toLowerCase(), anchor)
+        registerPhrase(rawTerm, anchor, rawTerm)
+
+        const parenMatch = /^(.+?)\s*\([^)]+\)\s*$/.exec(rawTerm)
+        if (parenMatch) {
+          registerPhrase(parenMatch[1]!, anchor, rawTerm)
+        }
+
+        // Second column = optional comma/semicolon-separated synonyms/variants (when 3+ columns)
+        if (cells.length >= 3 && cells[1]) {
+          const synCell = stripInlineMarkdown(cells[1])
+          if (synCell && synCell !== "-" && synCell !== "—") {
+            for (const alias of synCell.split(/[,;]/)) {
+              registerPhrase(alias, anchor, rawTerm)
+            }
+          }
+        }
+      }
+      continue
+    }
+
+    // 2. Also support `## Term` / `### Term` headings (skipping headings marked `<!-- no-autolink -->`)
     const headingMatch = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(trimmed)
     if (headingMatch) {
       const level = headingMatch[1]!.length
@@ -117,7 +167,6 @@ function parseGlossaryEntries(markdown: string, minTermLength: number): Glossary
 
         registerPhrase(cleanHeading, anchor, cleanHeading)
 
-        // If heading has a parenthetical clarifier like "ADT (Abstract Datatype)", also match the head term "ADT"
         const parenMatch = /^(.+?)\s*\([^)]+\)\s*$/.exec(cleanHeading)
         if (parenMatch) {
           registerPhrase(parenMatch[1]!, anchor, cleanHeading)
@@ -132,23 +181,24 @@ function parseGlossaryEntries(markdown: string, minTermLength: number): Glossary
 
     if (!currentAnchor || !currentHeading || currentSkipped) continue
 
-    // Parse optional synonym/alias line inside a term section:
-    // e.g. "*Synoniemen: recursief, recursieve*" or "Ook: closures" or "Aliases: ..."
     const cleanLine = trimmed.replace(/^[-*+]\s+/, "")
-    const strippedLine = cleanLine.replace(/^\*{1,2}|_{1,2}/g, "").replace(/\*{1,2}$|_{1,2}$/g, "").trim()
+    const strippedLine = cleanLine
+      .replace(/^\*{1,2}|_{1,2}/g, "")
+      .replace(/\*{1,2}$|_{1,2}$/g, "")
+      .trim()
     const aliasMatch = /^(?:synoniem(?:en)?|ook|alias(?:es)?|variant(?:en)?)\s*:\s*(.+)$/i.exec(
       strippedLine,
     )
     if (aliasMatch) {
-      const aliases = aliasMatch[1]!.split(/[,;]/).map((s) => s.trim())
-      for (const alias of aliases) {
+      for (const alias of aliasMatch[1]!.split(/[,;]/)) {
         registerPhrase(alias, currentAnchor, currentHeading)
       }
     }
   }
 
   // Sort longest phrase first so multi-word phrases win over shorter substrings
-  return [...entriesByPhrase.values()].sort((a, b) => b.phrase.length - a.phrase.length)
+  const entries = [...entriesByPhrase.values()].sort((a, b) => b.phrase.length - a.phrase.length)
+  return { entries, rowAnchors }
 }
 
 function hasSkippedClass(node: Element): boolean {
@@ -158,7 +208,31 @@ function hasSkippedClass(node: Element): boolean {
   return list.some((c) => SKIP_CLASSES.has(c))
 }
 
-function collectExistingGlossaryTargets(node: Root | Element, glossarySlug: string, seen: Set<string>) {
+function injectTableRowIds(node: Root | Element, rowAnchors: Map<string, string>) {
+  for (const child of node.children) {
+    if (child.type !== "element") continue
+    if (child.tagName === "tr") {
+      const firstTd = child.children.find(
+        (c): c is Element => c.type === "element" && c.tagName === "td",
+      )
+      if (firstTd) {
+        const termKey = extractTextContent(firstTd).trim().toLowerCase()
+        const anchor = rowAnchors.get(termKey)
+        if (anchor) {
+          child.properties = { ...child.properties, id: anchor }
+        }
+      }
+      continue
+    }
+    injectTableRowIds(child, rowAnchors)
+  }
+}
+
+function collectExistingGlossaryTargets(
+  node: Root | Element,
+  glossarySlug: string,
+  seen: Set<string>,
+) {
   for (const child of node.children) {
     if (child.type !== "element") continue
     if (child.tagName === "a" && typeof child.properties?.href === "string") {
@@ -191,7 +265,7 @@ export const GlossaryLinker: QuartzTransformerPlugin<GlossaryLinkerOptions> = (u
       }
 
       const rawGlossary = fs.readFileSync(absPath, "utf8")
-      const entries = parseGlossaryEntries(rawGlossary, minTermLength)
+      const { entries, rowAnchors } = parseGlossaryEntries(rawGlossary, minTermLength)
       if (entries.length === 0) {
         return []
       }
@@ -203,7 +277,6 @@ export const GlossaryLinker: QuartzTransformerPlugin<GlossaryLinkerOptions> = (u
       }
 
       const alternation = entries.map((e) => escapeRegExp(e.phrase)).join("|")
-      // Unicode-safe word boundaries (handles Dutch accents like ë/ï/é and hyphenated compounds)
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}_-])(${alternation})(?![\\p{L}\\p{N}_-])`, "giu")
 
       return [
@@ -212,17 +285,17 @@ export const GlossaryLinker: QuartzTransformerPlugin<GlossaryLinkerOptions> = (u
             const fileSlug = file.data.slug as FullSlug | undefined
             if (!fileSlug) return
 
-            // Do not auto-link inside the glossary page itself
-            if (fileSlug.toLowerCase() === glossarySlug.toLowerCase()) return
+            // On the glossary page itself, inject id="<slug>" onto each table row so #anchors & popovers scroll directly to the row
+            if (fileSlug.toLowerCase() === glossarySlug.toLowerCase()) {
+              injectTableRowIds(tree, rowAnchors)
+              return
+            }
 
-            // Skip homepage / folder index hubs by default so navigation tables stay clean
             if (skipIndexPages && (fileSlug === "index" || fileSlug.endsWith("/index"))) return
 
-            // Allow opting out per page via frontmatter: `glossary: false` or `noGlossary: true`
             const fm = file.data.frontmatter as Record<string, unknown> | undefined
             if (fm?.glossary === false || fm?.noGlossary === true) return
 
-            // Track which glossary concepts have already been linked on this page (1st occurrence only)
             const seenAnchors = new Set<string>()
             collectExistingGlossaryTargets(tree, glossarySlug, seenAnchors)
 

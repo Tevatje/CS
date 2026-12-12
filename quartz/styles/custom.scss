@@ -21,3 +21,9 @@ a.internal.glossary-link {
     border-radius: 3px;
   }
 }
+
+// Subtiele markering van de aangeklikte rij in de Woordenlijst-tabel
+tr:target {
+  background-color: var(--highlight);
+  scroll-margin-top: 2rem;
+}
