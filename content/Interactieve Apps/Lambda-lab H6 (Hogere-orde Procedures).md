@@ -12,6 +12,7 @@ tags:
   - scheme
 ---
 
+
 > [!tip] Volledig scherm aanbevolen *(AI-gegenereerde interactieve tool — zie [[Over mij en AI charter V1|AI-charter]])*
 > **[Open het Lambda-lab H6 op volledig scherm ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html)** *(stapsgewijze omgevingsvisualisaties, interactieve code-stations en zelftest van 10 vragen)*
 

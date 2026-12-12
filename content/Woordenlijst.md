@@ -2,14 +2,14 @@
 publish: true
 title: Woordenlijst
 description: Centrale begrippenlijst in tabelvorm — elk begrip wordt automatisch de eerste keer per pagina gelinkt met hover-preview en backlink naar deze pagina
+created: 2026-12-12T10:24:34.896Z
+modified: 2026-12-12T10:32:44.200Z
 tags:
   - woordenlijst
   - VUB
 ---
 
-Welkom in mijn **Woordenlijst**. Elk begrip in de tabellen hieronder wordt automatisch (de eerste keer dat het op een pagina voorkomt) voorzien van een subtiele gestippelde link naar de bijhorende rij op deze pagina, inclusief backlinks en hover-preview.
-
-> [!info]- Hoe voeg ik een begrip of betekenis toe?
+> [!info]- Hoe voeg ik een begrip of betekenis toe? (Note to self)
 > - Vul je eigen uitleg in de kolom **Betekenis** in.
 > - Nieuw begrip toevoegen? Voeg gewoon een nieuwe rij `| Nieuw begrip | synoniem1, synoniem2 | |` toe aan een tabel en publiceer.
 > - Automatische links uitschakelen op een specifieke pagina? Zet `glossary: false` in de frontmatter van die pagina.

@@ -1,12 +1,15 @@
 ---
 publish: true
-title: "Over mij & AI-charter"
+title: Over mij & AI-charter
 description: Wie ik ben, waarom deze website bestaat en mijn regels rond AI-gebruik
+created: 2026-12-11T18:00:10.045Z
+modified: 2026-12-11T18:15:34.226Z
 tags:
   - over-mij
   - AI-charter
   - VUB
 ---
+
 
 Dag bezoeker, ik ben **Avet Vardanyan**, eerste bachelor in Artificiële Intelligentie aan de VUB. Ik wil op deze site mijn vooruitgang documenteren, info delen en coole projecten laten zien :)
 
