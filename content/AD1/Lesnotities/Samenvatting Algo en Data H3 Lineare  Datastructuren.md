@@ -1,7 +1,7 @@
 ---
 publish: true
 created: 2026-12-12T12:48:17.691Z
-modified: 2026-12-12T14:26:14.214Z
+modified: 2026-12-13T16:42:38.052Z
 ---
 # Lineaire Datastructuren
 
@@ -47,7 +47,7 @@ Dit ADT heeft meerdere implementaties, maar de procedures blijven hetzelfde:
 
 ### 1. Constructie & verificatie
 
-| Procedure              | Procedure type                                       | Beschrijving                                                                                                             |
+| Procedure              | Proceduretype                                        | Beschrijving                                                                                                             |
 | :--------------------- | :--------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------- |
 | **`new`**              | `((V V → boolean)`<br>`→ positional-list<V P>)`      | Maakt een nieuwe, lege positionele lijst aan en slaat de meegegeven gelijkheidsfunctie (comparator) op voor o.a. `find`. |
 | **`from-scheme-list`** | `(pair (V V → boolean)`<br>`→ positional-list<V P>)` | Maakt een positionele lijst aan op basis van een gewone Scheme-lijst en een bijhorende gelijkheidsfunctie.               |
@@ -58,7 +58,7 @@ Dit ADT heeft meerdere implementaties, maar de procedures blijven hetzelfde:
 
 ### 2. Navigatie
 
-| Procedure           | Procedure type                            | Beschrijving                                                           |
+| Procedure           | Proceduretype                             | Beschrijving                                                           |
 | :------------------ | :---------------------------------------- | :--------------------------------------------------------------------- |
 | **`first`**         | `(positional-list<V P> → P)`              | Geeft de eerste positie van een niet-lege lijst terug.                 |
 | **`last`**          | `(positional-list<V P> → P)`              | Geeft de laatste positie van een niet-lege lijst terug.                |
@@ -69,19 +69,19 @@ Dit ADT heeft meerdere implementaties, maar de procedures blijven hetzelfde:
 
 ### 3. Doorlopen (iteratie)
 
-| Procedure      | Procedure type                                                                        | Beschrijving                                                                                                                                                                                            |
+| Procedure      | Proceduretype                                                                         | Beschrijving                                                                                                                                                                                            |
 | :------------- | :------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`for-each`** | `(positional-list<V P> (V → any)`<br>`→ positional-list<V P>)`                        | Doorloopt de lijst van voor naar achter en past de meegegeven procedure toe op elk element , destrcutief?                                                                                               |
+| **`for-each`** | `(positional-list<V P> (V → any)`<br>`→ positional-list<V P>)`                        | Doorloopt de lijst van voor naar achter en past de meegegeven procedure toe op elk element (voor neveneffecten; past de lijst zelf niet aan en geeft `plst` terug).                                    |
 | **`map`**      | `(positional-list<V P> (V → V')`<br>`(V' V' → boolean)`<br>`→ positional-list<V' P>)` | Doorloopt de lijst en past de functie toe op elk element, maar geeft een **nieuwe** positionele lijst terug met de getransformeerde waarden en een nieuwe gelijkheidsfunctie voor dat nieuwe type `V'`. |
 
 ### 4. Zoeken, lezen & aanpassen
 
-| Procedure         | Procedure type                                             | Beschrijving                                                                                                                                                |
+| Procedure         | Proceduretype                                              | Beschrijving                                                                                                                                                |
 | :---------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`find`**        | `(positional-list<V P> V`<br>`→ P ∪ {#f})`                 | Zoekt naar het opgegeven element met behulp van de opgeslagen gelijkheidsfunctie en geeft de bijhorende positie terug, of `#f` als het niet gevonden wordt. |
 | **`peek`**        | `(positional-list<V P> P → V)`                             | Leest de waarde op de opgegeven positie zonder die te verwijderen.                                                                                          |
 | **`update!`**     | `(positional-list<V P> P V`<br>`→ positional-list<V P>)`   | Overschrijft de waarde op de opgegeven positie met een nieuwe waarde.                                                                                       |
-| **`delete!`**     | `(positional-list<V P> P`<br>`→ positional-list<V P>)`     | Verwijdert de waarde (en positie) op de opgegeven plaats uit de lijst.                                                                                      |
+| **`delete!`**     | `(positional-list<V P> P`<br>`→ positional-list<V P>)`     | Verwijdert de waarde (en positie) op de opgegeven plaats uit de lijst. (de rest schuift op)                                                                 |
 | **`add-before!`** | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal vooraan toe, of vóór een bepaalde positie als deze als parameter wordt meegegeven.                                                |
 | **`add-after!`**  | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal achteraan toe, of na een bepaalde positie als deze als parameter wordt meegegeven.                                                |
 
@@ -103,15 +103,15 @@ Hun implementatie verschilt afhankelijk van de representatie:
 
 Afhankelijk van de representatie verandert de implementatie van de aanmaak-, verificatie-, navigatie- en basismanipulatieprocedures:
 
-- **Aanmaak & verificatie:** `new`, `from-scheme-list`, `positional-list?`, `length`, `empty?`, `full?`
+- **Aanmaak & verificatie:** `new`, `positional-list?`, `length`, `empty?`, `full?`
 - **Navigatie:** `first`, `last`, `has-next?`, `has-previous?`, `next`, `previous`
 - **Basismanipulatie:** `peek`, `update!`
-- **6 privé `attach`/`detach`-procedures:** `attach-first!`, `attach-middle!`, `attach-last!`, `detach-first!`, `detach-middle!`, `detach-last!`
+- **6 privé `attach!`/`detach!`-procedures:** `attach-first!`, `attach-middle!`, `attach-last!`, `detach-first!`, `detach-middle!`, `detach-last!`
 
-> [!note] Waarom zijn `attach`/`detach` privé?
+> [!note] Waarom zijn `attach!`/`detach!` privé?
 > Deze worden niet geëxporteerd omdat we niet willen dat de gebruiker van het ADT zaken kapot kan maken of het ADT kan omzeilen.
 
-De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allemaal **dezelfde implementatie**.
+De overige procedures (`from-scheme-list`, `map`, `for-each`, `find`, `add-before!`, `add-after!`, `delete!`) zijn opgebouwd uit bovenstaande procedures en hebben dus voor alle implementaties **dezelfde implementatie**.
 
 > [!example]- Algemene implementatie (Scheme)
 > ```scheme
@@ -161,7 +161,7 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >     (define (detach-middle! plst pos) ...)))
 > ```
 
-## Procedures met representatie-onafhankelijke implementatie
+### Procedures met representatie-onafhankelijke implementatie
 
 > [!example]- `from-scheme-list` ($O(n)$)
 > ```scheme
@@ -298,18 +298,13 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > - **Record `positional-list`:** bevat 3 velden:
 >   - `storage`: de vector met vaste grootte (`positional-list-size`)
 >   - `size`: het huidige aantal elementen (tevens de eerste vrije index)
->   - `equality`: de gelijkheidsfunctie (`==?`)
+>   - `equality`: de gelijkheidsfunctie (`==?`), een predicaat dat twee waarden vergelijkt op gelijkheid (afhankelijk van het type waarden in de lijst, bv. `=`, `eq?` of `string=?`)
 > - **Positie `P`:** een gehele **index** (`0` t.e.m. `size - 1`).
 
-### Belangrijke aandachtspunten 
+### Belangrijke aandachtspunten
 
-
-
-
-
-
-
-
+- Een instantie wordt aangemaakt door middel van de constructor `new`, die een gelijkheidspredicaat (`==?`) als argument krijgt. De grootte van `storage` ligt op voorhand vast in een aparte variabele (`positional-list-size`).
+- `storage` is de eigenlijke vector waarin we de waarden opslaan; `size` geeft aan welke plaatsen in `storage` bezet zijn (en dus welke indices geldig zijn of aangepast mogen worden, wat belangrijk is voor de `attach!`/`detach!`-hulpprocedures).
 
 ### Tijdscomplexiteit
 
@@ -326,7 +321,7 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- Representatie & constructor (`new`)
 > ```scheme
 > ;; concrete representation
-> (define positional-list-size 10)
+> (define positional-list-size 10) ;; op voorhand bepaald hoe groot de vector mag zijn
 >
 > (define-record-type positional-list
 >   (make v s e)
@@ -336,28 +331,28 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   (e equality))
 >
 > ;; constructor (representation-specific)
-> (define (new ==?) ;; je geeft een predikaat mee aan de constructor 
+> (define (new ==?) ;; je geeft een predicaat mee aan de constructor
 >   (make (make-vector positional-list-size) 0 ==?))
 > ```
 
 > [!example]- Hulpprocedures & `attach!` / `detach!`
 > ```scheme
 > ;; representation-specific helper procedures
-> (define (storage-move-right vector i j)
+> (define (storage-move-right vector i j) ;; elk element in interval [i, j] een plaats naar rechts
 >   (do ((idx j (- idx 1)))
 >     ((< idx i))
 >     (vector-set! vector (+ idx 1) (vector-ref vector idx))))
 >
-> (define (storage-move-left vector i j)
+> (define (storage-move-left vector i j) ;; elk element in interval [i, j] een plaats naar links
 >   (do ((idx i (+ idx 1)))
 >     ((> idx j))
 >     (vector-set! vector (- idx 1) (vector-ref vector idx))))
 >
 > ;; representation-specific attach/detach procedures
-> (define (attach-first! plst val)
+> (define (attach-first! plst val) ;; voegt een nieuw element vooraan toe (op index 0)
 >   (attach-middle! plst val -1))
 >
-> (define (attach-middle! plst val pos)
+> (define (attach-middle! plst val pos) ;; plaatst een waarde na positie pos in de vector
 >   (define vect (storage plst))
 >   (define free (size plst))
 >   (storage-move-right vect (+ pos 1) (- free 1))
@@ -373,7 +368,7 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > (define (detach-first! plst)
 >   (detach-middle! plst 0))
 >
-> (define (detach-last! plst pos)
+> (define (detach-last! plst pos) ;; verlaagt size met 1, zodat de laatste plaats weer vrijkomt
 >   (define free (size plst))
 >   (size! plst (- free 1)))
 >
@@ -387,16 +382,16 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- Inspectie, navigatie & basismanipulatie
 > ```scheme
 > (define (length plst)
->   (size plst))
+>   (size plst)) ;; gewoon een accessor van het record-type
 >
 > (define (empty? plst)
->   (= 0 (size plst)))
+>   (= 0 (size plst))) ;; controleert of de lijst leeg is (size = 0)
 >
 > (define (full? plst)
 >   (= (size plst)
 >      (vector-length (storage plst))))
 >
-> (define (first plst)
+> (define (first plst) ;; geeft de positie van het eerste element terug (steeds 0), tenzij de lijst leeg is
 >   (if (= 0 (size plst))
 >       (error "empty list (first)" plst)
 >       0))
@@ -422,16 +417,21 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >       (error "list has no previous (previous)" plst)
 >       (- pos 1)))
 >
-> (define (peek plst pos)
+> (define (peek plst pos) ;; leest het element in storage op positie pos
 >   (if (> pos (size plst))
 >       (error "illegal position (peek)" plst)
 >       (vector-ref (storage plst) pos)))
 >
 > (define (update! plst pos val)
->   (if (> pos (size plst))
+>   (if (> pos (size plst)) ;; positie mag niet voorbij size liggen (size geeft de bezette plaatsen aan)
 >       (error "illegal position (update!)" plst)
 >       (vector-set! (storage plst) pos val)))
 > ```
+
+> [!summary] Voor- en nadelen
+> - **Nadeel:** de grootte van `storage` moet op voorhand bepaald worden.
+> - **Voordeel:** navigatie en toegang op positie zijn snel ($O(1)$).
+> - **Nadeel:** elementen toevoegen of verwijderen is traag ($O(n)$), behalve achteraan ($O(1)$).
 
 ---
 
@@ -446,7 +446,9 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 
 ### Belangrijke aandachtspunten
 
-
+- **Dynamische grootte (hoge flexibiliteit):** de lijst heeft geen vaste bovengrens (`full?` geeft altijd `#f` terug).
+- **Geen `size`- of `tail`-veld:** daardoor moeten `length`, `last` en `attach-last!` de volledige lijst doorlopen ($O(n)$).
+- **Enkel voorwaartse links (`cdr`):** achterwaartse navigatie en toevoegen/verwijderen zijn in het algemeen traag — voor `previous`, `detach-middle!` en `detach-last!` is telkens `iter-from-head-until` nodig ($O(n)$).
 
 ### Tijdscomplexiteit
 
@@ -465,12 +467,13 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- Representatie & constructor (`new`)
 > ```scheme
 > ;; concrete representation
-> (define-record-type positional-list
+> (define-record-type positional-list ;; header met enkel head en het gelijkheidspredicaat (geen size!)
 >   (make h e)
 >   positional-list?
 >   (h head head!)
 >   (e equality))
 >
+> ;; een node is gewoon een Scheme-paar (cons): car = waarde, cdr = volgende node
 > (define make-list-node cons)
 > (define list-node-val car)
 > (define list-node-val! set-car!)
@@ -478,14 +481,14 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > (define list-node-next! set-cdr!)
 >
 > ;; constructor (representation-specific)
-> (define (new ==?)
+> (define (new ==?) ;; je geeft een predicaat mee, head start leeg ('())
 >   (make '() ==?))
 > ```
 
 > [!example]- Hulpprocedure & `attach!` / `detach!`
 > ```scheme
 > ;; representation-specific helper procedures
-> (define (iter-from-head-until plst stop?)
+> (define (iter-from-head-until plst stop?) ;; loopt met twee pointers (prev en next) vanaf head tot stop? waar is op next, en geeft dan prev terug; werkt eigenlijk als herhaald cdr toepassen (bv. cdddr)
 >   (define frst (head plst))
 >   (let chasing-pointers
 >     ((prev '())
@@ -496,40 +499,40 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >          next
 >          (list-node-next next)))))
 >
-> (define (attach-first! plst val)
+> (define (attach-first! plst val) ;; maakt een nieuwe knoop die naar de oude eerste wijst, en zet head daarop
 >   (define frst (head plst))
 >   (define node (make-list-node val frst))
 >   (head! plst node))
 >
-> (define (attach-middle! plst val pos)
+> (define (attach-middle! plst val pos) ;; hangt een nieuwe knoop net na pos tussen pos en zijn oude next
 >   (define next (list-node-next pos))
 >   (define node (make-list-node val next))
 >   (list-node-next! pos node))
 >
-> (define (attach-last! plst val)
+> (define (attach-last! plst val) ;; zoekt eerst de laatste knoop op en hangt de nieuwe knoop erachter
 >   (define last (iter-from-head-until plst null?))
 >   (define node (make-list-node val '()))
 >   (define frst (head plst))
 >   (if (null? frst)
->       (head! plst node) ; last is also first
+>       (head! plst node) ;; als de lijst leeg is, wordt deze meteen ook de eerste
 >       (list-node-next! last node)))
 >
-> (define (detach-first! plst)
+> (define (detach-first! plst) ;; we slaan de eerste knoop gewoon over door head op de tweede te zetten
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
 >   (head! plst scnd))
 >
-> (define (detach-middle! plst pos)
+> (define (detach-middle! plst pos) ;; zoekt de knoop voor pos op en laat die direct naar de knoop na pos wijzen
 >   (define next (list-node-next pos))
 >   (define prev (iter-from-head-until
 >                 plst
 >                 (lambda (node) (eq? pos node))))
 >   (list-node-next! prev next))
 >
-> (define (detach-last! plst pos)
+> (define (detach-last! plst pos) ;; maakt de lijst leeg als er maar 1 element is, anders zet je next van de voorlaatste op '()
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
->   (if (null? scnd) ; last is also first
+>   (if (null? scnd) ;; laatste is ook de enige knoop
 >       (head! plst '())
 >       (list-node-next! (iter-from-head-until
 >                         plst
@@ -539,7 +542,7 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 
 > [!example]- Inspectie, navigatie & basismanipulatie
 > ```scheme
-> (define (length plst)
+> (define (length plst) ;; geen size-veld, dus we moeten alle knopen aflopen en tellen
 >   (let length-iter
 >     ((curr (head plst))
 >      (size 0))
@@ -547,45 +550,48 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >         size
 >         (length-iter (list-node-next curr) (+ size 1)))))
 >
-> (define (full? plst)
+> (define (full? plst) ;; een gelinkte lijst raakt nooit vol
 >   #f)
 >
-> (define (empty? plst)
+> (define (empty? plst) ;; lijst is leeg als head '() is
 >   (null? (head plst)))
 >
-> (define (first plst)
+> (define (first plst) ;; geeft de eerste knoop terug, tenzij de lijst leeg is
 >   (if (null? (head plst))
 >       (error "list empty (first)" plst)
 >       (head plst)))
 >
-> (define (last plst)
+> (define (last plst) ;; geen tail-pointer, dus vanaf head doorlopen tot het einde ('())
 >   (if (null? (head plst))
 >       (error "list empty (last)" plst)
 >       (iter-from-head-until plst null?)))
 >
-> (define (has-next? plst pos)
+> (define (has-next? plst pos) ;; zolang cdr niet '() is, volgt er nog een knoop
 >   (not (null? (list-node-next pos))))
 >
-> (define (has-previous? plst pos)
+> (define (has-previous? plst pos) ;; enkel de eerste knoop (head) heeft geen vorige
 >   (not (eq? pos (head plst))))
 >
-> (define (next plst pos)
+> (define (next plst pos) ;; gewoon de volgende knoop (cdr) teruggeven als die bestaat
 >   (if (not (has-next? plst pos))
 >       (error "list has no next (next)" plst)
 >       (list-node-next pos)))
 >
-> (define (previous plst pos)
+> (define (previous plst pos) ;; we kunnen niet achteruit, dus we itereren weer vanaf head door de lijst en vergelijken elke knoop tot we pos tegenkomen
 >   (if (not (has-previous? plst pos))
 >       (error "list has no previous (previous)" plst)
 >       (iter-from-head-until plst (lambda (node) (eq? pos node)))))
 >
-> (define (update! plst pos val)
+> (define (update! plst pos val) ;; waarde van de knoop overschrijven met set-car! en de lijst teruggeven
 >   (list-node-val! pos val)
 >   plst)
 >
-> (define (peek plst pos)
+> (define (peek plst pos) ;; gewoon car van de knoop lezen
 >   (list-node-val pos))
 > ```
+
+> [!note] Let op: wat is een positie hier?
+> Omdat elke knoop een gewoon `cons`-paar is, is een positie (`pos`) in feite een verwijzing naar de deellijst vanaf die bepaalde positie.
 
 ---
 
@@ -603,10 +609,9 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 
 ### Belangrijke aandachtspunten
 
-
-
-
-
+- **Tweerichtingsverkeer (`prev` en `next`):** elke knoop kent ook zijn voorganger, waardoor navigatie en aanpassingen zeer snel zijn (`previous`, `detach-middle!` en `detach-last!` worden $O(1)$ — bijna alles is nu $O(1)$, met grote flexibiliteit).
+- **Nog steeds geen `tail` of `size` in de header:** daarom blijven `length`, `last` en `attach-last!` nog steeds $O(n)$ (via `iter-from-head-until` of tellen vanaf `head`).
+- **Extra pointerbeheer:** bij elke `attach!`- en `detach!`-operatie moeten zowel `next`- als `prev`-verwijzingen correct bijgewerkt worden (met aandacht voor lege buurknopen).
 
 ### Tijdscomplexiteit
 
@@ -625,6 +630,9 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- Representatie & constructor (`new`)
 > ```scheme
 > ;; concrete representation
+> ;; we gebruiken nu een eigen record voor een knoop (geen gewoon cons-paar meer),
+> ;; want elke knoop moet 3 dingen bijhouden: waarde (v), vorige knoop (p) en volgende knoop (n)
+> ;; let op de volgorde bij make-list-node: (val prev next)
 > (define-record-type list-node
 >   (make-list-node v p n)
 >   list-node?
@@ -632,6 +640,8 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   (p list-node-prev list-node-prev!)
 >   (n list-node-next list-node-next!))
 >
+> ;; de header blijft hetzelfde als bij enkelgelinkt: enkel head en het gelijkheidspredicaat
+> ;; (dus nog steeds geen tail en geen size!)
 > (define-record-type positional-list
 >   (make h e)
 >   positional-list?
@@ -639,13 +649,16 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   (e equality))
 >
 > ;; constructor (representation-specific)
-> (define (new ==?)
+> (define (new ==?) ;; je geeft het gelijkheidspredicaat mee; head start als lege lijst ('())
 >   (make '() ==?))
 > ```
 
 > [!example]- Hulpprocedure & `attach!` / `detach!`
 > ```scheme
 > ;; representation-specific helper procedures
+> ;; zelfde chasing-pointers truc als bij enkelgelinkt: twee pointers (prev en next) lopen vanaf head
+> ;; samen door de lijst tot stop? waar is op next, en dan geeft hij prev terug.
+> ;; we hebben deze hier nog steeds nodig voor last en attach-last!, omdat er nog geen tail-pointer is
 > (define (iter-from-head-until plst stop?)
 >   (define frst (head plst))
 >   (let chasing-pointers
@@ -656,52 +669,62 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >         (chasing-pointers next (list-node-next next)))))
 >
 > ;; representation-specific attach/detach procedures
+> ;; voegt een nieuwe knoop helemaal vooraan toe:
+> ;; de nieuwe knoop heeft geen vorige ('()) en wijst vooruit naar de oude eerste (frst)
 > (define (attach-first! plst val)
 >   (define frst (head plst))
 >   (define node (make-list-node val '() frst))
->   (head! plst node)
->   (if (not (null? frst))
->       (list-node-prev! frst node)))
+>   (head! plst node)                 ;; head wijst nu naar de nieuwe knoop
+>   (if (not (null? frst))            ;; als de lijst niet leeg was, moet de oude eerste knoop
+>       (list-node-prev! frst node))) ;; ook terugwijzen (prev) naar onze nieuwe eerste knoop
 >
+> ;; hangt een nieuwe knoop net na pos tussen pos en zijn oude buur (next)
 > (define (attach-middle! plst val pos)
 >   (define next (list-node-next pos))
->   (define node (make-list-node val pos next))
->   (list-node-next! pos node)
->   (if (not (null? next))
->       (list-node-prev! next node)))
+>   (define node (make-list-node val pos next)) ;; prev wordt pos, next wordt de oude next
+>   (list-node-next! pos node)                  ;; pos wijst vooruit naar de nieuwe knoop
+>   (if (not (null? next))                      ;; als pos niet de laatste knoop was, moet de knoop erna
+>       (list-node-prev! next node)))           ;; ook terugwijzen (prev) naar de nieuwe knoop
 >
+> ;; voegt een nieuwe knoop achteraan toe: omdat we nog geen tail hebben, moeten we eerst
+> ;; helemaal vanaf head naar de laatste knoop wandelen met iter-from-head-until (O(n))
 > (define (attach-last! plst val)
 >   (define last (iter-from-head-until plst null?))
->   (define node (make-list-node val last '()))
+>   (define node (make-list-node val last '())) ;; prev wordt de oude laatste knoop, next wordt '()
 >   (define frst (head plst))
 >   (if (null? frst)
->       (head! plst node) ; last is also first
->       (list-node-next! last node)))
+>       (head! plst node)             ;; was de lijst leeg, dan wordt dit meteen de eerste knoop (head)
+>       (list-node-next! last node))) ;; anders hangen we de nieuwe knoop achter de oude laatste
 >
+> ;; verwijdert de eerste knoop door head gewoon door te schuiven naar de tweede knoop (scnd)
 > (define (detach-first! plst)
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
->   (head! plst scnd)
->   (if (not (null? scnd))
->       (list-node-prev! scnd '())))
+>   (head! plst scnd)                 ;; eerste knoop valt eruit
+>   (if (not (null? scnd))            ;; als er nog een tweede knoop overblijft, mag die niet meer
+>       (list-node-prev! scnd '())))  ;; terugwijzen naar de verwijderde knoop, dus prev op '() zetten
 >
+> ;; groot voordeel t.o.v. enkelgelinkt: geen iter-from-head-until meer nodig!
+> ;; we kennen zowel prev als next direct via pos en knopen ze in beide richtingen aan elkaar (O(1))
 > (define (detach-middle! plst pos)
 >   (define next (list-node-next pos))
 >   (define prev (list-node-prev pos))
->   (list-node-next! prev next)
->   (list-node-prev! next prev))
+>   (list-node-next! prev next)       ;; voorganger wijst nu rechtstreeks naar opvolger
+>   (list-node-prev! next prev))      ;; opvolger wijst nu rechtstreeks terug naar voorganger
 >
+> ;; ook detach-last! wordt O(1) dankzij de prev-pointer (we moeten de voorlaatste niet meer zoeken)
 > (define (detach-last! plst pos)
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
->   (if (null? scnd) ; last is also first
->       (head! plst '())
->       (list-node-next! (list-node-prev pos)
->                        '())))
+>   (if (null? scnd)                  ;; als er maar 1 knoop in de lijst zat (laatste is ook eerste)
+>       (head! plst '())              ;; dan wordt de hele lijst gewoon leeg
+>       (list-node-next! (list-node-prev pos) ;; anders springen we direct naar de voorlaatste knoop
+>                        '())))               ;; en zetten zijn next op '() zodat pos losgekoppeld is
 > ```
 
 > [!example]- Inspectie, navigatie & basismanipulatie
 > ```scheme
+> ;; nog steeds geen size-veld in de header, dus we moeten nog altijd alle knopen aflopen en tellen (O(n))
 > (define (length plst)
 >   (let length-iter
 >     ((curr (head plst))
@@ -710,43 +733,46 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >         size
 >         (length-iter (list-node-next curr) (+ size 1)))))
 >
-> (define (full? plst)
+> (define (full? plst) ;; gelinkte lijst kan blijven groeien, dus nooit vol
 >   #f)
 >
-> (define (empty? plst)
+> (define (empty? plst) ;; lijst is leeg wanneer head '() is
 >   (null? (head plst)))
 >
-> (define (first plst)
+> (define (first plst) ;; geeft de eerste knoop (head) terug, tenzij de lijst leeg is
 >   (if (null? (head plst))
 >       (error "list empty (first)" plst)
 >       (head plst)))
 >
+> ;; nog steeds geen tail in de header, dus we moeten nog altijd helemaal vanaf head lopen (O(n))
 > (define (last plst)
 >   (if (null? (head plst))
 >       (error "list empty (last)" plst)
 >       (iter-from-head-until plst null?)))
 >
-> (define (has-next? plst pos)
+> (define (has-next? plst pos) ;; er is nog een volgende knoop zolang het next-veld niet '() is
 >   (not (null? (list-node-next pos))))
 >
-> (define (has-previous? plst pos)
+> (define (has-previous? plst pos) ;; enkel de eerste knoop (head) heeft geen voorganger
 >   (not (eq? pos (head plst))))
 >
-> (define (next plst pos)
+> (define (next plst pos) ;; geeft direct de volgende knoop terug via het next-veld van het record (O(1))
 >   (if (not (has-next? plst pos))
 >       (error "list has no next (next)" plst)
 >       (list-node-next pos)))
 >
+> ;; groot verschil met enkelgelinkt: we kunnen nu achteruit!
+> ;; je hoeft niet meer vanaf head te itereren, maar leest gewoon direct list-node-prev uit (O(1))
 > (define (previous plst pos)
 >   (if (not (has-previous? plst pos))
 >       (error "list has no previous (previous)" plst)
 >       (list-node-prev pos)))
 >
-> (define (update! plst pos val)
+> (define (update! plst pos val) ;; overschrijft het val-veld rechtstreeks in het record en geeft plst terug
 >   (list-node-val! pos val)
 >   plst)
 >
-> (define (peek plst pos)
+> (define (peek plst pos) ;; leest gewoon het val-veld van het list-node-record
 >   (list-node-val pos))
 > ```
 
@@ -766,7 +792,11 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   - `equality`: de gelijkheidsfunctie (`==?`)
 > - **Positie `P`:** een verwijzing naar een **`list-node`-record**.
 
-### Belangrijke aandachtspunten 
+### Belangrijke aandachtspunten
+
+- **Uitgebreide header (`tail` en `size`):** alle basisoperaties (`length`, `last` en alle 6 `attach!`/`detach!`-procedures) verlopen nu in $O(1)$ — supersnel en flexibel, en `iter-from-head-until` is overbodig.
+- **Randgevallen bewaken:** bij elke `attach!`/`detach!` moeten `head`, `tail` en `size` consistent blijven (bijvoorbeeld bij invoegen in een lege lijst of verwijderen van het enige element).
+- **Geschikt voor `find` met sentinel:** doordat `attach-last!` en `detach-last!` beide $O(1)$ zijn, kan de sentinel-variant van `find` efficiënt gebruikt worden.
 
 ### Tijdscomplexiteit
 
@@ -782,6 +812,8 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- Representatie & constructor (`new`)
 > ```scheme
 > ;; concrete representation
+> ;; zelfde 3 velden als bij de gewone dubbelgelinkte lijst, maar LET OP de volgorde van de argumenten:
+> ;; hier is make-list-node (val next prev), terwijl dat bij implementatie 3 (val prev next) was!
 > (define-record-type list-node
 >   (make-list-node v n p)
 >   list-node?
@@ -789,6 +821,8 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   (n list-node-next list-node-next!)
 >   (p list-node-prev list-node-prev!))
 >
+> ;; de grote upgrade zit in de header: we voegen tail (laatste knoop) en size (lengte) toe
+> ;; daardoor moeten we nergens meer door de lijst lopen en verdwijnt iter-from-head-until helemaal
 > (define-record-type positional-list
 >   (make h t s e)
 >   positional-list?
@@ -798,6 +832,7 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 >   (e equality))
 >
 > ;; constructor (representation-specific)
+> ;; start met een lege head ('()), een lege tail ('()), size 0 en het gelijkheidspredicaat
 > (define (new ==?)
 >   (make '() '() 0 ==?))
 > ```
@@ -805,123 +840,189 @@ De rest van de procedures zijn opgebouwd uit deze hierboven en hebben dus allema
 > [!example]- `attach!` / `detach!`
 > ```scheme
 > ;; representation-specific attach/detach procedures
+> ;; let op: vanaf nu moeten we bij ELKE attach! en detach! niet alleen prev/next en head juist zetten,
+> ;; maar ook opletten dat tail en size altijd up-to-date blijven!
+>
+> ;; voegt een nieuwe knoop vooraan toe: next wordt de oude eerste (frst), prev wordt '()
 > (define (attach-first! plst val)
 >   (define frst (head plst))
 >   (define node (make-list-node val frst '()))
 >   (head! plst node)
 >   (if (not (null? frst))
->       (list-node-prev! frst node)
->       (tail! plst node)) ; first null => last null
->   (size! plst (+ 1 (size plst))))
+>       (list-node-prev! frst node) ;; lijst was niet leeg: oude eerste wijst nu terug naar nieuwe knoop
+>       (tail! plst node))          ;; lijst was WEL leeg: de nieuwe eerste knoop is meteen ook de laatste (tail)!
+>   (size! plst (+ 1 (size plst)))) ;; niet vergeten: lengte met 1 verhogen
 >
+> ;; hangt een nieuwe knoop net na pos tussen pos en zijn oude next
 > (define (attach-middle! plst val pos)
 >   (define next (list-node-next pos))
->   (define node (make-list-node val next pos))
->   (list-node-next! pos node)
+>   (define node (make-list-node val next pos)) ;; next wordt oude next, prev wordt pos
+>   (list-node-next! pos node)                  ;; pos wijst nu vooruit naar de nieuwe knoop
 >   (if (not (null? next))
->       (list-node-prev! next node)
->       (tail! plst node)) ; next null => new last
->   (size! plst (+ 1 (size plst))))
+>       (list-node-prev! next node)             ;; er zat nog een knoop na pos: diens prev wijst nu naar node
+>       (tail! plst node))                      ;; next was '(), dus pos was de laatste -> node wordt de nieuwe tail!
+>   (size! plst (+ 1 (size plst))))             ;; lengte met 1 verhogen
 >
+> ;; grote winst t.o.v. implementatie 3: attach-last! is nu O(1) dankzij de tail-pointer!
+> ;; we halen de laatste knoop direct uit de header zonder door de lijst te moeten wandelen
 > (define (attach-last! plst val)
 >   (define last (tail plst))
->   (define node (make-list-node val '() last))
+>   (define node (make-list-node val '() last)) ;; next is '(), prev is de oude laatste knoop
 >   (define frst (head plst))
->   (if (null? frst) ; first is last
->       (head! plst node)
->       (list-node-next! last node))
->   (tail! plst node)
->   (size! plst (+ 1 (size plst))))
+>   (if (null? frst)
+>       (head! plst node)           ;; lijst was leeg: nieuwe knoop wordt ook head (eerste = laatste)
+>       (list-node-next! last node)) ;; lijst was niet leeg: oude laatste wijst vooruit naar node
+>   (tail! plst node)               ;; tail schuift altijd op naar de nieuwe laatste knoop
+>   (size! plst (+ 1 (size plst)))) ;; lengte met 1 verhogen
 >
+> ;; verwijdert de eerste knoop door head op de tweede knoop (scnd) te zetten
 > (define (detach-first! plst)
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
 >   (head! plst scnd)
->   (if (not (null? scnd))               ; first is the only one
->       (list-node-prev! scnd '())
->       (tail! plst '()))
->   (size! plst (- (size plst) 1)))
+>   (if (not (null? scnd))
+>       (list-node-prev! scnd '())  ;; er blijft nog een knoop over: zijn prev wordt '()
+>       (tail! plst '()))           ;; er was maar 1 knoop: lijst is nu leeg, dus tail moet ook '() worden!
+>   (size! plst (- (size plst) 1))) ;; lengte met 1 verlagen
 >
+> ;; knipt een knoop ergens in het midden los door zijn voorganger en opvolger direct aan elkaar te koppelen
+> ;; head en tail veranderen hier niet (want het gaat om een middelste knoop)
 > (define (detach-middle! plst pos)
 >   (define next (list-node-next pos))
 >   (define prev (list-node-prev pos))
->   (list-node-next! prev next)
->   (list-node-prev! next prev)
->   (size! plst (- (size plst) 1)))
+>   (list-node-next! prev next)     ;; voorganger wijst over pos heen naar opvolger
+>   (list-node-prev! next prev)     ;; opvolger wijst over pos heen terug naar voorganger
+>   (size! plst (- (size plst) 1))) ;; lengte met 1 verlagen
 >
+> ;; verwijdert de laatste knoop in O(1): we springen direct naar tail en pakken zijn voorganger (penu)
 > (define (detach-last! plst pos)
 >   (define frst (head plst))
 >   (define scnd (list-node-next frst))
 >   (define last (tail plst))
->   (define penu (list-node-prev last))
->   (if (null? scnd) ; last is also first
->       (head! plst '())
->       (list-node-next! penu '()))
->   (tail! plst penu)
->   (size! plst (- (size plst) 1)))
+>   (define penu (list-node-prev last)) ;; penu = penultimate = de voorlaatste knoop (of '() als er maar 1 knoop was)
+>   (if (null? scnd)
+>       (head! plst '())            ;; er was maar 1 knoop (laatste is ook eerste): lijst wordt leeg
+>       (list-node-next! penu '())) ;; anders koppelen we last los door next van de voorlaatste op '() te zetten
+>   (tail! plst penu)               ;; tail schuift 1 knoop terug naar penu (en wordt '() als de lijst leeg was)
+>   (size! plst (- (size plst) 1))) ;; lengte met 1 verlagen
 > ```
 
 > [!example]- Inspectie, navigatie & basismanipulatie
 > ```scheme
+> ;; grote winst: we moeten geen knopen meer tellen, we lezen gewoon direct het size-veld uit (O(1))
 > (define (length plst)
 >   (size plst))
 >
-> (define (full? plst)
+> (define (full? plst) ;; gelinkte lijst raakt nooit vol
 >   #f)
 >
-> (define (empty? plst)
+> (define (empty? plst) ;; lijst is leeg als head '() is (of als size = 0)
 >   (null? (head plst)))
 >
-> (define (first plst)
+> (define (first plst) ;; direct head uitlezen in O(1), tenzij de lijst leeg is
 >   (if (null? (head plst))
 >       (error "list empty (first)" plst)
 >       (head plst)))
 >
+> ;; grote winst: geen iter-from-head-until meer, we lezen gewoon direct tail uit de header (O(1))
 > (define (last plst)
 >   (if (null? (tail plst))
 >       (error "list empty (last)" plst)
 >       (tail plst)))
 >
-> (define (has-next? plst pos)
+> (define (has-next? plst pos) ;; er volgt nog een knoop zolang next niet '() is
 >   (not (null? (list-node-next pos))))
 >
-> (define (has-previous? plst pos)
+> (define (has-previous? plst pos) ;; enkel de eerste knoop (head) heeft geen voorganger
 >   (not (eq? pos (head plst))))
 >
-> (define (next plst pos)
+> (define (next plst pos) ;; geeft direct het next-veld van de knoop terug (O(1))
 >   (if (not (has-next? plst pos))
 >       (error "list has no next (next)" plst)
 >       (list-node-next pos)))
 >
-> (define (previous plst pos)
+> (define (previous plst pos) ;; geeft direct het prev-veld van de knoop terug (O(1))
 >   (if (not (has-previous? plst pos))
 >       (error "list has no previous (previous)" plst)
 >       (list-node-prev pos)))
 >
-> (define (update! plst pos val)
+> (define (update! plst pos val) ;; overschrijft het val-veld rechtstreeks in de knoop en geeft plst terug
 >   (list-node-val! pos val)
 >   plst)
 >
-> (define (peek plst pos)
+> (define (peek plst pos) ;; leest gewoon het val-veld van de knoop
 >   (list-node-val pos))
 > ```
 
 ---
 
-## Vergelijking van de 4 implementaties
+## Vergelijking & Conclusie
+
+### Tijdscomplexiteit per implementatie
 
 | Operatie | Vectorieel | Enkelgelinkt | Dubbelgelinkt | Dubbelgelinkt (verbeterd) |
 | :--- | :---: | :---: | :---: | :---: |
 | `length` | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ |
-| `first` / `next` | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| `first`, `next`, `has-next?`, `has-previous?` | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
 | `last` | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ |
 | `previous` | $O(1)$ | $O(n)$ | $O(1)$ | $O(1)$ |
-| `peek` / `update!` | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
-| `attach-first!` | $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ |
-| `attach-middle!` | $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ |
-| `attach-last!` | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ |
-| `detach-first!` | $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ |
-| `detach-middle!` | $O(n)$ | $O(n)$ | $O(1)$ | $O(1)$ |
-| `detach-last!` | $O(1)$ | $O(n)$ | $O(1)$ | $O(1)$ |
+| `peek`, `update!` | $O(1)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| `add-before!` | $O(n)$ | $O(n)$ | $O(1)$ | $O(1)$ |
+| `add-after!` | $O(n)$ | $O(1)^*$ | $O(1)^*$ | $O(1)$ |
+| `delete!` | $O(n)$ | $O(n)$ | $O(1)$ | $O(1)$ |
+| `find` | $O(n)$ | $O(n)$ | $O(n)$ | $O(n)$ |
+| *(Privé)* `attach-first!`, `attach-middle!` | $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| *(Privé)* `attach-last!` | $O(1)$ | $O(n)$ | $O(n)$ | $O(1)$ |
+| *(Privé)* `detach-first!` | $O(n)$ | $O(1)$ | $O(1)$ | $O(1)$ |
+| *(Privé)* `detach-middle!` | $O(n)$ | $O(n)$ | $O(1)$ | $O(1)$ |
+| *(Privé)* `detach-last!` | $O(1)$ | $O(n)$ | $O(1)$ | $O(1)$ |
 | **Vaste grootte?** | Ja (`full?` kan `#t`) | Nee | Nee | Nee |
 | **`find` met sentinel?** | Ja | Nee | Nee | Ja |
+
+*\* Bij enkelgelinkt en dubbelgelinkt is `add-after!` $O(1)$ wanneer je een positie meegeeft (via `attach-middle!`), maar $O(n)$ zonder optionele positie (achteraan toevoegen via `attach-last!`).*
+
+> [!important] Let op
+> **`find` blijft $O(n)$ in elke implementatie!**
+> *(De verbeterde dubbelgelinkte lijst is de ultieme opslagdatastructuur zolang je niet moet zoeken.)*
+
+### Gemeenschappelijke (representatie-onafhankelijke) operaties
+
+| Operatie | Complexiteit |
+| :--- | :---: |
+| `from-scheme-list` | $O(n)$ |
+| `map` | $O(n)$ |
+| `for-each` | $O(n)$ |
+| `find` | $O(n)$ |
+| `delete!` | $O(\max(f_{\text{detach-first!}}, f_{\text{detach-last!}}, f_{\text{detach-middle!}}))$ |
+| `add-before!` | $O(\max(f_{\text{attach-first!}}, f_{\text{previous}}, f_{\text{attach-middle!}}))$ |
+| `add-after!` | $O(\max(f_{\text{attach-middle!}}, f_{\text{attach-last!}}))$ |
+
+### De grote verschillen op een rij
+
+> [!summary] Evolutie & afwegingen tussen de 4 implementaties
+>
+> 1. **Vectorieel vs. Gelinkt (vaste array vs. losse knopen)**
+>    - **Capaciteit:** bij een vector moet je de maximale grootte (`positional-list-size`) op voorhand vastleggen (`full?` kan `#t` worden). Alle gelinkte versies groeien en krimpen dynamisch (`full?` is altijd `#f`).
+>    - **Positie `P` & aanpassen:** bij een vector is een positie een **index** (getal): navigeren is simpel rekenen (`+ 1` / `- 1`), maar vooraan of in het midden toevoegen of verwijderen vereist **opschuiven** van elementen ($O(n)$). Bij gelinkte lijsten is een positie een **verwijzing naar een knoop**, zodat je enkel pointers moet herleggen.
+>
+> 2. **Enkelgelinkt → Dubbelgelinkt (toevoegen van `prev` per knoop)**
+>    - Een knoop is geen gewoon `cons`-paar meer, maar een `list-node`-record met zowel `next` als `prev`.
+>    - **Grote winst:** je kan nu achteruit bewegen zonder vanaf `head` te moeten zoeken (`iter-from-head-until`). Daardoor verbeteren **`previous`**, **`detach-middle!`** en **`detach-last!`** (en dus ook `delete!` en `add-before!`) van $O(n)$ naar **$O(1)$**.
+>    - **Wat blijft traag:** omdat de header nog geen `tail` of `size` bijhoudt, blijven `length`, `last` en `attach-last!` nog $O(n)$.
+>
+> 3. **Dubbelgelinkt → Dubbelgelinkt verbeterd / augmented (uitbreiden van de header)**
+>    - De header krijgt twee extra velden: **`tail`** (verwijzing naar de laatste knoop) en **`size`** (aantal elementen).
+>    - **Grote winst:** de laatste overblijvende $O(n)$-operaties (**`length`**, **`last`** en **`attach-last!`**) worden nu ook **$O(1)$**. Daardoor verlopen **alle basisoperaties in $O(1)$**, verdwijnt `iter-from-head-until` volledig, en kan je ook efficiënt **`find` met sentinel** gebruiken (net zoals bij de vectoriële versie).
+>    - **De keerzijde:** meer geheugen per knoop/header én **meer randgevallen in de code** — bij elke `attach!`/`detach!` moet je opletten dat zowel `prev`/`next` als `head`, `tail` en `size` altijd consistent blijven (vooral bij een lege lijst of een lijst met 1 element).
+
+### De "Performance Trade-Off"
+
+Een lijst van $n$ datawaarden gebruikt:
+- **vectorieel:** $\Theta(n)$ geheugencellen (compact, geen pointer-overhead per element, maar vaste capaciteit);
+- **enkelgelinkt:** $\Theta(2n)$ geheugencellen (waarde + `next`-pointer);
+- **dubbelgelinkt:** $\Theta(3n)$ geheugencellen (waarde + `prev`- en `next`-pointer).
+
+> [!info] Principe
+> Lijstimplementaties zijn een mooie illustratie van de klassieke afweging:
+>
+> $$\text{Geheugen} \leftrightharpoons \text{Uitvoeringstijd}$$
