@@ -16,10 +16,12 @@ configuration:
   theme:
     fontOrigin: googleFonts
     cdnCaching: true
+    # Used by @quartz-community/og-image (Satori/opentype.js cannot parse Google Sans GSUB lookupType 7);
+    # actual website fonts are set below under configuration.fonts (Google Sans + Google Sans Code).
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Plus Jakarta Sans
+      body: Plus Jakarta Sans
+      code: JetBrains Mono
     colors:
       lightMode:
         light: "#faf8f8"
@@ -46,6 +48,20 @@ configuration:
   contentIndex:
     enableSiteMap: true
     enableRSS: true
+  fonts:
+    header:
+      name: Google Sans
+      weights: [400, 500, 600, 700]
+    body:
+      name: Google Sans
+      weights: [400, 500, 600, 700]
+      includeItalic: true
+    interface:
+      name: Google Sans
+      weights: [400, 500, 600, 700]
+    code:
+      name: Google Sans Code
+      weights: [400, 600, 700]
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
