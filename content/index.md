@@ -1,13 +1,13 @@
 ---
 publish: true
-title: CS & AI — VUB Study Hub
+title: CS & AI  aan de VUB en mijn digital garden
 description: Centrale kennisbank en blog voor Computer Science & Artificial Intelligence aan de VUB
 created: 2026-12-09T07:48:37.572Z
 modified: 2026-12-11T19:16:00.000Z
 ---
 
 
-Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, eigen vaknotities of blogposts te navigeren.
+Welkom op mijn centrale **Computer Science & Artificial Intelligence** kennisbank en blog aan de **VUB**. Gebruik deze pagina om naar mijn interactieve studietools, eigen vaknotities of mijn  blogposts / gedachten te navigeren.
 
 Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactieve tools zijn ook door AI gegenereerd, maar de notities en blog zijn van mij . Lees meer op **[[Over mij en AI charter V1|Over mij & mijn AI-charter →]]**.
 
@@ -16,9 +16,9 @@ Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactiev
 ## Interactieve Apps & Labs (AI-gegenereerd)
 
 > [!tip] Interactief studeren, oefenen & testen — **[[Interactieve Apps/index|Bekijk alle Interactieve Apps →]]**
-> - **[[Interactieve Samenvatting SCP1 (H1-H11)|Interactieve Samenvatting SCP1 (H1–H11)]]** — Hoofdstukken H1–H11, alle Scheme-code & patronen, SVG-diagrammen, A–Z woordenlijst en afvinkbare *Kennen & Kunnen*-checklist · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html)**
-> - **[[Lambda-lab H6 (Hogere-orde Procedures)|Lambda-lab H6 — Hogere-orde Procedures]]** — Stap-voor-stap omgevingsdiagrammen, `lambda` & closures visualisatie + zelftest van 10 vragen · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html)**
-> - **[[Calculus & Differentiaalvergelijkingen Studio|Calculus & Differentiaalvergelijkingen Studio]]** — Live interactieve grafieken, raaklijnenvelden en stappenplannen voor Calculus Semester 1 · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/calculus-dv-visuele-tool.html)**
+> - **[[Interactieve Samenvatting SCP1 (H1-H11)|Interactieve Samenvatting SCP1 (H1–H11)]]** **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/samenvatting-scp1-h1-h11.html)**
+> - **[[Lambda-lab H6 (Hogere-orde Procedures)|Lambda-lab H6 — Hogere-orde Procedures]]**  · **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/lambda-lab-h6.html)**
+> - **[[Calculus & Differentiaalvergelijkingen Studio|Calculus & Differentiaalvergelijkingen Studio]]**  **[Direct Fullscreen ↗](https://tevatje.github.io/CS/static/apps/calculus-dv-visuele-tool.html)**
 
 *PS: Reload de pagina om het goed te zien, zo niet is er soms een visuele bug...*
 
@@ -37,11 +37,9 @@ Er is AI gebruikt om de website visueel aantrekkelijk te maken en de interactiev
 
 ---
 
-## Blog & Over mij
+## Over mij en woordenlijst
 
 Schrijfwerk, projecten en persoonlijke inzichten buiten de vakken om vind je in **[[Blog/index|Blog →]]**:
-- **[[2026-12-11 Programeertips|Programmeertips]]** *(11 dec 2026)* — Fundamenten, comments, leesbaarheid en modulariteit.
-- **[[2026-12-10-welkom|Welkom op mijn CS & AI Blog]]** *(10 dec 2026)*
 - **[[Woordenlijst|Woordenlijst]]** — Centrale begrippenlijst die termen automatisch op elke pagina linkt met hover-preview.
 - **[[Over mij en AI charter V1|Over mij & AI-charter]]** — Wie ik ben en hoe AI op deze website gebruikt wordt.
 
