@@ -1,6 +1,7 @@
 ---
 publish: true
-title: Samenvatting Algo & Data — Code & Implementaties
+title: Samenvatting AD1 H2 — Strings & Patroonherkenning
+description: Eigen samenvatting en R7RS Scheme-implementaties voor patroonherkenning (Brute Force, QuickSearch en Knuth-Morris-Pratt).
 created: 2026-12-06T09:39:33.752Z
 modified: 2026-12-10T12:13:36.437Z
 tags:
@@ -8,7 +9,6 @@ tags:
   - samenvatting
   - scheme
 ---
-
 
 Omwille van het feit dat er veel code is in dit onderdeel o.a. van algoritmen en datastructuren, ga ik de verwerking van code hier doen.
 
@@ -470,4 +470,8 @@ $$\text{worst-case: } f_{\text{match}}(N_t, N_p) \in O(N_t + N_p)$$
 
 > [!important] Belangrijke les over patroonherkenning & strings
 > - **Patroonherkenning** is moeilijk en tijdrovend: het is één van de dingen waar computers zeer slecht in zijn en mensen net heel goed in zijn. Het vormt dan ook één van de centrale vraagstukken binnen de **artificiële intelligentie** (zowel voor tekst, beeld als geluid).
-> - **Strings als datastructuur:** strings aan elkaar plakken is niet moeilijk, maar strings achteraf terug correct uit elkaar halen is moeilijk en tijdrovend. Strings dienen bijgevolg **enkel om met gebruikers te communiceren** , ze vormen **de armste datastructuur**
+> - **Strings als datastructuur:** strings aan elkaar plakken is niet moeilijk, maar strings achteraf terug correct uit elkaar halen is moeilijk en tijdrovend. Strings dienen bijgevolg **enkel om met gebruikers te communiceren**; ze vormen **de armste datastructuur**.
+
+---
+
+*[[AD1/index|← AD1-overzicht]] · Volgende hoofdstuk: [[Samenvatting Algo en Data H3 - Lineaire Datastructuren|Hoofdstuk 3: Lineaire Datastructuren →]]*

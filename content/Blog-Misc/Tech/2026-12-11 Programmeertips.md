@@ -2,13 +2,14 @@
 publish: true
 title: Programmeertips
 description: Enkele tips voor het schrijven van efficiënte, leesbare en onderhoudbare code.
+date: 2026-12-11
 created: 2026-12-11
 modified: 2026-12-11T12:47:28.000Z
 tags:
   - blog
+  - tech
   - CS
 ---
-
 
 Vandaag wil ik kort enkele tips bespreken die mij helpen bij het schrijven van efficiënte code die later nog onderhouden kan worden.
 

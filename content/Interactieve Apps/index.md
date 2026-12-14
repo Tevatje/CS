@@ -9,7 +9,6 @@ tags:
   - VUB
 ---
 
-
 Hier vind je alle **interactieve studietools, visualisaties, checklists en zelftests** van deze kennisbank overzichtelijk bij elkaar. Je kunt elke tool **binnen Quartz** bekijken of met één klik **op volledig scherm** openen.
 
 > [!info] AI-transparantie ([[Over mij en AI charter V1|AI-charter]])

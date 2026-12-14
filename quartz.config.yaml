@@ -168,7 +168,7 @@ plugins:
     enabled: true
     options:
       title: "Blog"
-      rootFolder: Blog
+      rootFolder: Blog-Misc
       folderDefaultState: open
       sort:
         - { by: date, direction: desc }

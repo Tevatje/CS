@@ -1,9 +1,17 @@
 ---
 publish: true
-created: 2026-12-12T12:48:17.691Z
-modified: 2026-12-13T16:42:38.052Z
+title: Samenvatting AD1 H3 — Lineaire Datastructuren
+description: Uitgebreide samenvatting en R7RS Scheme-implementaties van lineaire datastructuren — headed lijsten, enkel- en dubbelgelinkte lijsten, vectoren, positionele lijsten en ranked lists.
+created: 2026-12-12
+modified: 2026-12-14
+tags:
+  - AD1
+  - samenvatting
+  - scheme
+  - datastructuren
 ---
-# Lineaire Datastructuren
+
+*← Vorige hoofdstuk: [[Samenvatting Algo en Data H2|Hoofdstuk 2: Strings & Patroonherkenning]]*
 
 > [!info] Definitie
 > We spreken van **lineaire datastructuren** wanneer:
@@ -60,8 +68,8 @@ Dit ADT heeft meerdere implementaties, maar de procedures blijven hetzelfde:
 
 | Procedure           | Proceduretype                             | Beschrijving                                                           |
 | :------------------ | :---------------------------------------- | :--------------------------------------------------------------------- |
-| **`first`**         | `(positional-list<V P> → P)`              | Geeft de eerste positie van een niet-lege lijst terug.                 |
-| **`last`**          | `(positional-list<V P> → P)`              | Geeft de laatste positie van een niet-lege lijst terug.                |
+| **`first`**         | `(positional-list<V P> → P)`              | Geeft de **eerste positie** van een niet-lege lijst terug. (0)         |
+| **`last`**          | `(positional-list<V P> → P)`              | Geeft de **laatste positie** van een niet-lege lijst terug.            |
 | **`has-next?`**     | `(positional-list<V P> P`<br>`→ boolean)` | Controleert of er nog een positie volgt na de opgegeven positie.       |
 | **`has-previous?`** | `(positional-list<V P> P`<br>`→ boolean)` | Controleert of er nog een positie voorafgaat aan de opgegeven positie. |
 | **`next`**          | `(positional-list<V P> P → P)`            | Geeft de positie terug die volgt op de opgegeven positie.              |
@@ -76,14 +84,14 @@ Dit ADT heeft meerdere implementaties, maar de procedures blijven hetzelfde:
 
 ### 4. Zoeken, lezen & aanpassen
 
-| Procedure         | Proceduretype                                              | Beschrijving                                                                                                                                                |
-| :---------------- | :--------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **`find`**        | `(positional-list<V P> V`<br>`→ P ∪ {#f})`                 | Zoekt naar het opgegeven element met behulp van de opgeslagen gelijkheidsfunctie en geeft de bijhorende positie terug, of `#f` als het niet gevonden wordt. |
-| **`peek`**        | `(positional-list<V P> P → V)`                             | Leest de waarde op de opgegeven positie zonder die te verwijderen.                                                                                          |
-| **`update!`**     | `(positional-list<V P> P V`<br>`→ positional-list<V P>)`   | Overschrijft de waarde op de opgegeven positie met een nieuwe waarde.                                                                                       |
-| **`delete!`**     | `(positional-list<V P> P`<br>`→ positional-list<V P>)`     | Verwijdert de waarde (en positie) op de opgegeven plaats uit de lijst. (de rest schuift op)                                                                 |
-| **`add-before!`** | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal vooraan toe, of vóór een bepaalde positie als deze als parameter wordt meegegeven.                                                |
-| **`add-after!`**  | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal achteraan toe, of na een bepaalde positie als deze als parameter wordt meegegeven.                                                |
+| Procedure         | Proceduretype                                              | Beschrijving                                                                                                                                                    |
+| :---------------- | :--------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`find`**        | `(positional-list<V P> V`<br>`→ P ∪ {#f})`                 | Zoekt naar het opgegeven element met behulp van de opgeslagen gelijkheidsfunctie en geeft de bijhorende **positie** terug, of `#f` als het niet gevonden wordt. |
+| **`peek`**        | `(positional-list<V P> P → V)`                             | Leest de waarde op de opgegeven positie zonder die te verwijderen.                                                                                              |
+| **`update!`**     | `(positional-list<V P> P V`<br>`→ positional-list<V P>)`   | Overschrijft de waarde op de opgegeven positie met een nieuwe waarde.                                                                                           |
+| **`delete!`**     | `(positional-list<V P> P`<br>`→ positional-list<V P>)`     | Verwijdert de waarde (en positie) op de opgegeven plaats uit de lijst. (de rest schuift op)                                                                     |
+| **`add-before!`** | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal vooraan toe, of vóór een bepaalde positie als deze als parameter wordt meegegeven.                                                    |
+| **`add-after!`**  | `(positional-list<V P> V . P`<br>`→ positional-list<V P>)` | Voegt een waarde helemaal achteraan toe, of na een bepaalde positie als deze als parameter wordt meegegeven.                                                    |
 
 ---
 
@@ -1026,3 +1034,107 @@ Een lijst van $n$ datawaarden gebruikt:
 > Lijstimplementaties zijn een mooie illustratie van de klassieke afweging:
 >
 > $$\text{Geheugen} \leftrightharpoons \text{Uitvoeringstijd}$$
+
+
+---
+
+## Variaties op de Positionele Lijst
+
+> [!warning] Tekortkoming van positionele lijsten
+> Positionele lijsten lekken implementatiedetails uit naar de gebruiker van het ADT: interne posities (zoals vectorindices of knoopverwijzingen) worden naar buiten geëxporteerd. Ze kunnen **ongeldig of misleidend** worden zodra de lijst gewijzigd wordt — een groot probleem, want zo kan het ADT omzeild worden.
+
+Om dit op te lossen bestaan er twee variaties waarbij het abstracte positietype `P` volledig verdwijnt:
+
+---
+
+### Variatie 1: Lijst met een *current* (`list-with-current<V>`)
+
+> [!abstract] Kernidee: `list-with-current<V>`
+> Het positietype `P` verdwijnt uit het ADT. Posities worden niet meer blootgegeven aan de gebruiker; de lijst beheert zelf één ingekapselde interne ***current*** waarmee je verschillende posities kan manipuleren, en alle operaties gebeuren relatief ten opzichte van die *current*.
+
+#### Belangrijkste kenmerken
+
+- **Geen positietype `P` meer:** het ADT geeft geen posities meer terug aan de gebruiker (operaties zoals `first` verdwijnen).
+- **Eén interne *current*:** elke lijst bewaart intern één actieve positie die volledig afgeschermd blijft voor de gebruiker.
+- **Navigatie verplaatst *current*:** in plaats van posities op te vragen en door te geven, verplaats je de interne *current* met `set-current-to-...!`.
+- **Destructieve `find!`:** ook zoeken past de interne toestand aan — als het element gevonden wordt, wordt de *current* op dat element gezet.
+
+#### Ongeldige *current* (`has-current?`)
+
+Omdat de *current* niet altijd naar een bestaand of geldig element kan wijzen, kan hij **geïnvalideerd** raken, bijvoorbeeld:
+- wanneer de lijst leeg is (zoals meteen na het aanmaken);
+- wanneer `find!` het gezochte element niet vindt;
+- wanneer je het huidige element verwijdert met `delete!`.
+
+> [!note] Controle met `has-current?`
+> Daarom bevat het ADT het predicaat `has-current?` om te checken of de *current* op dat moment naar een betekenisvol element wijst.
+
+#### Procedures van `list-with-current<V>`
+
+**Constructie & verificatie**
+
+| Procedure | Proceduretype | Beschrijving |
+| :--- | :--- | :--- |
+| **`new`** | `((V V → boolean)`<br>`→ list-with-current<V>)` | Maakt een nieuwe, lege lijst aan met het meegegeven gelijkheidspredicaat (er is nog geen geldige *current*). |
+| **`from-scheme-list`** | `(pair (V V → boolean)`<br>`→ list-with-current<V>)` | Bouwt een `list-with-current` op basis van een gewone Scheme-lijst en een predicaat. |
+| **`list-with-current?`** | `(any → boolean)` | Checkt of een waarde een `list-with-current` is. |
+| **`length`** | `(list-with-current<V> → number)` | Geeft terug hoeveel elementen er in de lijst zitten. |
+| **`full?`** | `(list-with-current<V> → boolean)` | Checkt of de lijst vol zit. |
+| **`empty?`** | `(list-with-current<V> → boolean)` | Checkt of de lijst leeg is. |
+
+**Navigatie (verplaatst de interne *current*)**
+
+| Procedure | Proceduretype | Beschrijving |
+| :--- | :--- | :--- |
+| **`set-current-to-first!`** | `(list-with-current<V>`<br>`→ list-with-current<V>)` | Zet de interne *current* helemaal vooraan op het eerste element. |
+| **`set-current-to-last!`** | `(list-with-current<V>`<br>`→ list-with-current<V>)` | Zet de interne *current* helemaal achteraan op het laatste element. |
+| **`current-has-next?`** | `(list-with-current<V> → boolean)` | Kijkt of er nog een element volgt na de huidige *current*. |
+| **`current-has-previous?`** | `(list-with-current<V> → boolean)` | Kijkt of er nog een element vóór de huidige *current* staat. |
+| **`set-current-to-next!`** | `(list-with-current<V>`<br>`→ list-with-current<V>)` | Schuift de *current* één plaats verder naar het volgende element. |
+| **`set-current-to-previous!`** | `(list-with-current<V>`<br>`→ list-with-current<V>)` | Schuift de *current* één plaats terug naar het vorige element. |
+| **`has-current?`** | `(list-with-current<V> → boolean)` | Checkt of de *current* momenteel geldig is (en dus niet geïnvalideerd). |
+
+**Zoeken, lezen & aanpassen (steeds op of rond de *current*)**
+
+| Procedure | Proceduretype | Beschrijving |
+| :--- | :--- | :--- |
+| **`find!`** | `(list-with-current<V> V`<br>`→ list-with-current<V>)` | Zoekt een waarde en zet de *current* erop (destructief!); niet gevonden → *current* wordt ongeldig. |
+| **`peek`** | `(list-with-current<V> → V)` | Leest gewoon de waarde uit waar de *current* nu op staat. |
+| **`update!`** | `(list-with-current<V> V`<br>`→ list-with-current<V>)` | Overschrijft de waarde op de huidige *current* met een nieuwe waarde. |
+| **`delete!`** | `(list-with-current<V>`<br>`→ list-with-current<V>)` | Verwijdert het element op de huidige *current* (waardoor de *current* ongeldig wordt). |
+| **`add-before!`** | `(list-with-current<V> V`<br>`→ list-with-current<V>)` | Voegt een nieuwe waarde toe net vóór de huidige *current* (of vooraan). |
+| **`add-after!`** | `(list-with-current<V> V`<br>`→ list-with-current<V>)` | Voegt een nieuwe waarde toe net na de huidige *current* (of achteraan). |
+
+---
+
+### Variatie 2: Gerankte lijst (`ranked-list<V>`)
+
+> [!abstract] Kernidee: `ranked-list<V>`
+> Ook hier verdwijnt het abstracte positietype `P`. In plaats van met interne pointers of een *current* te werken, spreek je elementen rechtstreeks aan via hun **rangnummer (`number`)**. Daardoor zijn er geen navigatieprocedures (`first`, `next`, `previous`, ...) meer nodig.
+
+#### Procedures van `ranked-list<V>`
+
+**Constructie & verificatie**
+
+| Procedure | Proceduretype | Beschrijving |
+| :--- | :--- | :--- |
+| **`new`** | `((V V → boolean)`<br>`→ ranked-list<V>)` | Maakt een nieuwe, lege gerankte lijst aan met het meegegeven gelijkheidspredicaat. |
+| **`from-scheme-list`** | `(pair (V V → boolean)`<br>`→ ranked-list<V>)` | Zet een gewone Scheme-lijst om naar een `ranked-list` *(op de slide staat `any`, in de tekst staat `pair`)*. |
+| **`ranked-list?`** | `(any → boolean)` | Checkt of een waarde een `ranked-list` is. |
+| **`length`** | `(ranked-list<V> → number)` | Geeft terug hoeveel elementen er in de lijst zitten. |
+| **`full?`** | `(ranked-list<V> → boolean)` | Checkt of de lijst vol zit. |
+| **`empty?`** | `(ranked-list<V> → boolean)` | Checkt of de lijst leeg is. |
+
+**Zoeken, lezen & aanpassen (op basis van rangnummer)**
+
+| Procedure | Proceduretype | Beschrijving |
+| :--- | :--- | :--- |
+| **`find`** | `(ranked-list<V> V`<br>`→ number ∪ {#f})` | Zoekt een element en geeft zijn rangnummer terug, of `#f` als het er niet in zit. |
+| **`peek-at-rank`** | `(ranked-list<V> number → V)` | Leest gewoon de waarde uit op het meegegeven rangnummer. |
+| **`update-at-rank!`** | `(ranked-list<V> number V`<br>`→ ranked-list<V>)` | Overschrijft de waarde op dat rangnummer met een nieuwe waarde. |
+| **`delete-at-rank!`** | `(ranked-list<V> number`<br>`→ ranked-list<V>)` | Verwijdert het element op dat rangnummer (alle elementen erna schuiven qua rangnummer op). |
+| **`add-at-rank!`** | `(ranked-list<V> V . number`<br>`→ ranked-list<V>)` | Voegt een waarde toe op een bepaald rangnummer, of achteraan als je geen rangnummer meegeeft (optionele parameter `. number`). |
+
+---
+
+*← Vorige hoofdstuk: [[Samenvatting Algo en Data H2|Hoofdstuk 2: Strings & Patroonherkenning]] · [[AD1/index|Terug naar AD1-overzicht]]*
